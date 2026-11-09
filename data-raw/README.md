@@ -62,19 +62,28 @@ The foreign-pitcher study (`docs/foreign-pitcher-study.md`).
 | File | Made by | Edit it? |
 |---|---|---|
 | `roster_wikipedia.csv` | `scripts/02_seed_foreign_roster.R`, from Korean Wikipedia's ten "외국인 선수 목록" pages (CC BY-SA 4.0) plus Wikidata | No. It's rebuilt on every run |
-| `kbo_pitching.csv` | Seeded once by the same script, then **yours** | Yes. This is the study's KBO data |
-| `kbo_pitching_new_from_wikipedia.csv` | The script, when Wikipedia has rows your file lacks | Copy the rows you want, then delete it |
+| `moves_wikipedia.csv` | Same script, from the "<year>년 KBO 리그" season pages (2020–2024): new, re-signed and not-re-signed players, mid-season signings, and releases with reasons | No. It's rebuilt on every run |
+| `kbo_pitching.csv` | Created by the same script, then **yours**. Reruns only append rows Wikipedia has that your file lacks. Existing rows are never changed | Yes. This is the study's KBO data |
+
+`source` says where a row came from: `wikipedia` (team pages),
+`wikipedia-season-page`, or `...; role by Claude, verify` for the four
+pitchers whose pitcher/hitter role came from Claude's knowledge rather than
+a data source (Ronnie Williams, Dylan File, Ian McKinney, Jordan
+Balazovic). A row you delete comes back on the next run if Wikipedia still
+lists it, so to drop a pitcher from the study, filter it out in the
+analysis instead.
 
 ### Filling in kbo_pitching.csv
 
-One row per foreign pitcher per KBO team-season. Wikipedia covers
-2010–2019 well and recent seasons poorly, so:
+One row per foreign pitcher per KBO team-season. 2010–2024 is filled in
+from Wikipedia (20–31 pitchers a season). What's left:
 
-1. **Add the missing 2020–2025 pitchers.** Fill `season`, `team_code`,
-   `name_ko` and `name_en` (spelled as on MLB.com). Leave `mlbam_id` blank;
-   `scripts/03_fetch_mlb_history.R` looks it up, and tells you which names
-   it couldn't match. For those, take the number from the player's MLB.com
-   URL (mlb.com/player/merrill-kelly-**518876**).
+1. **Add the 2025 pitchers**, the one season Wikipedia doesn't cover. Fill
+   `season`, `team_code`, `name_ko` and `name_en` (spelled as on MLB.com).
+   Leave `mlbam_id` blank; `scripts/03_fetch_mlb_history.R` looks it up and
+   prints every name match for you to check. For names it can't match, take
+   the number from the player's MLB.com URL
+   (mlb.com/player/merrill-kelly-**518876**).
 2. **Fill the stat line for each pitcher's debut season first.** That's
    what the study needs. From the player's KBO record page (기록실 → 선수
    검색 → 연도별 기록), copy G, GS, IP, TBF (`bf`), SO, BB, HBP, HR and ER.

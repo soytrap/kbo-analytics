@@ -1,0 +1,323 @@
+season,section,list,team_code,name_ko,wiki_title,reason,qid,name_en,birth_date,mlbam_id,mlb_position,role
+2020,pre,new,OB,크리스 플렉센,크리스 플렉센,,Q22277801,Chris Flexen,1994-07-01,623167,P,P
+2020,pre,new,OB,라울 알칸타라,라울 알칸타라,,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2020,pre,new,WO,테일러 모터,테일러 모터,,Q24088514,Taylor Motter,1989-09-18,600301,2B,H
+2020,pre,new,SK,리카르도 핀토,리카르도 핀토,,Q30031335,Ricardo Pinto,1994-01-20,620982,P,P
+2020,pre,new,SK,닉 킹엄,닉 킹엄,,Q30039221,Nick Kingham,1991-11-08,592468,P,P
+2020,pre,new,LG,로베르토 라모스,로베르토 라모스,,Q85797568,Roberto Ramos,1994-12-28,657733,1B,H
+2020,pre,new,NC,마이크 라이트,마이크 라이트,,Q16761691,Mike Wright,1990-01-03,605541,P,P
+2020,pre,new,NC,애런 알테어,애런 알테어,,Q11285815,Aaron Altherr,1991-01-14,571437,RF,H
+2020,pre,new,KT,오드리사머 데스파이네,오드리사머 데스파이네,,Q16199679,Odrisamer Despaigne,1987-04-04,628333,P,P
+2020,pre,new,HT,애런 브룩스,애런 브룩스,,Q16233041,Aaron Brooks,1990-04-27,605156,P,P
+2020,pre,new,HT,드류 가뇽,드류 가뇽,,Q55584162,Drew Gagnon,1990-06-26,543193,P,P
+2020,pre,new,SS,타일러 살라디노,타일러 살라디노,,Q20667349,Tyler Saladino,1989-07-20,573135,3B,H
+2020,pre,new,SS,데이비드 뷰캐넌,데이비드 뷰캐넌,,Q16200660,David Buchanan,1989-05-11,571527,P,P
+2020,pre,new,LT,딕슨 마차도,딕슨 마차도,,Q20017990,Dixon Machado,1992-02-22,553988,2B,H
+2020,pre,new,LT,애드리안 샘슨,애드리안 샘슨,,Q18350308,Adrian Sampson,1991-10-07,592716,P,P
+2020,pre,new,LT,댄 스트레일리,댄 스트레일리,,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2020,pre,re-signed,OB,호세 미구엘 페르난데스,호세 미구엘 페르난데스,,Q11337706,José Miguel Fernández,1988-04-27,628336,1B,H
+2020,pre,re-signed,WO,에릭 요키시,에릭 요키시,,Q17811657,Eric Jokisch,1989-07-29,518852,P,P
+2020,pre,re-signed,WO,제이크 브리검,제이크 브리검,,Q6118410,Jacob Brigham,1988-02-10,502010,P,P
+2020,pre,re-signed,SK,제이미 로맥,제이미 로맥,,Q16223921,Jamie Romak,1985-09-30,457449,RF,H
+2020,pre,re-signed,LG,타일러 윌슨,타일러 윌슨,,Q16618502,Tyler Wilson,,,,P
+2020,pre,re-signed,LG,케이시 켈리,케이시 켈리,,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2020,pre,re-signed,NC,드류 루친스키,드류 루친스키,,Q17341915,Drew Rucinski,1988-12-30,607968,P,P
+2020,pre,re-signed,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2020,pre,re-signed,KT,멜 로하스 주니어,멜 로하스 주니어,,Q28919307,Mel Rojas Jr.,1990-05-24,592692,CF,H
+2020,pre,re-signed,HT,프레스턴 터커,프레스턴 터커,,Q16233633,Preston Tucker,1990-07-06,605512,LF,H
+2020,pre,re-signed,SS,벤 라이블리,벤 라이블리,,Q16929690,Ben Lively,1992-03-05,594902,P,P
+2020,pre,re-signed,HH,워릭 서폴드,워릭 서폴드,,Q7971188,Warwick Saupold,1990-01-16,599683,P,P
+2020,pre,re-signed,HH,채드 벨,채드 벨,,Q29791500,Chad Bell,1989-02-28,518445,P,P
+2020,pre,re-signed,HH,제러드 호잉,제러드 호잉,,Q24228419,Jared Hoying,1989-05-18,592419,LF,H
+2020,pre,not re-signed,OB,세스 프랭코프,세스 프랭코프,,Q30275926,Seth Frankoff,1988-08-27,571676,P,P
+2020,pre,not re-signed,OB,조쉬 린드블럼,조쉬 린드블럼,,Q3066301,Josh Lindblom,1987-06-15,458676,P,P
+2020,pre,not re-signed,WO,제리 샌즈,제리 샌즈,,Q2407225,Jerry Sands,1987-09-28,543742,LF,H
+2020,pre,not re-signed,SK,헨리 소사,헨리 소사,,Q487423,Henry Sosa,1985-07-28,464400,P,P
+2020,pre,not re-signed,SK,앙헬 산체스,앙헬 산체스,,Q37965926,Ángel Sánchez,1989-11-28,605795,P,P
+2020,pre,not re-signed,LG,카를로스 페게로,카를로스 페게로,,Q2939429,Carlos Peguero,1987-02-22,451713,LF,H
+2020,pre,not re-signed,NC,크리스천 프리드릭,크리스천 프리드릭,,Q5109625,Christian Friedrich,1987-07-08,543184,P,P
+2020,pre,not re-signed,NC,제이크 스몰린스키,제이크 스몰린스키,,Q17329328,Jake Smolinski,1989-02-09,519295,CF,H
+2020,pre,not re-signed,KT,라울 알칸타라,라울 알칸타라,,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2020,pre,not re-signed,HT,제이콥 터너,제이콥 터너,,Q3157599,Jacob Turner,1991-05-21,545363,P,P
+2020,pre,not re-signed,HT,조 윌랜드,조 윌랜드,,Q3180216,Joe Wieland,1990-01-21,543921,P,P
+2020,pre,not re-signed,SS,맥 윌리엄슨,맥 윌리엄슨,,Q16738091,Mac Williamson,1990-07-15,607776,LF,H
+2020,pre,not re-signed,SS,다린 러프,다린 러프,,Q3016124,Darin Ruf,1986-07-28,573131,1B,H
+2020,pre,not re-signed,LT,제이콥 윌슨,제이콥 윌슨,,Q64920706,Jacob Wilson,1990-07-29,607111,2B,H
+2020,pre,not re-signed,LT,브록 다익손,브록 다익손,,Q30179728,Brock Dykxhoorn,1994-07-02,621245,P,P
+2020,pre,not re-signed,LT,브룩스 레일리,브룩스 레일리,,Q2926173,Brooks Raley,1988-06-29,548384,P,P
+2020,mid,released,WO,테일러 모터,테일러 모터,성적 부진,Q24088514,Taylor Motter,1989-09-18,600301,2B,H
+2020,mid,released,SK,닉 킹엄,닉 킹엄,팔꿈치 부상,Q30039221,Nick Kingham,1991-11-08,592468,P,P
+2020,mid,released,HH,제러드 호잉,제러드 호잉,성적 부진,Q24228419,Jared Hoying,1989-05-18,592419,LF,H
+2020,mid,released,HH,채드 벨,채드 벨,팔꿈치 부상,Q29791500,Chad Bell,1989-02-28,518445,P,P
+2020,mid,released,SS,타일러 살라디노,타일러 살라디노,허리 부상,Q20667349,Tyler Saladino,1989-07-20,573135,3B,H
+2020,mid,new,WO,에디슨 러셀,에디슨 러셀,,Q4681280,Addison Russell,1994-01-23,608365,SS,H
+2020,mid,new,SK,타일러 화이트,타일러 화이트,,Q23664856,Tyler White,1990-10-29,643603,1B,H
+2020,mid,new,HH,브랜던 반스,브랜던 반스,,Q4956758,Brandon Barnes,,,,
+2020,mid,new,SS,다니엘 팔카,다니엘 팔카,,Q30099799,Daniel Palka,1991-10-28,594953,LF,H
+2021,pre,new,NC,웨스 파슨스,웨스 파슨스,,Q55238216,Wes Parsons,1992-09-06,641149,P,P
+2021,pre,new,OB,아리엘 미란다,아리엘 미란다,,Q25348602,Ariel Miranda,1989-01-10,664641,P,P
+2021,pre,new,OB,워커 로켓,워커 로켓,,Q54860667,Walker Lockett,1994-05-03,621141,P,P
+2021,pre,new,KT,조일로 알몬테,조일로 알몬테,,Q8073508,Zoilo Almonte,1989-06-10,501660,LF,H
+2021,pre,new,LG,앤드류 수아레즈,앤드류 수아레즈,,Q20710278,Andrew Suarez,1992-09-11,605498,P,P
+2021,pre,new,WO,조시 스미스,조시 스미스,,Q319313,Josh Smith,1985-12-05,,,
+2021,pre,new,WO,데이비드 프레이타스,데이비드 프레이타스,,Q38427961,David Freitas,1989-03-18,571679,C,H
+2021,pre,new,HT,대니얼 멩덴,대니얼 멩덴,,Q24549638,Daniel Mengden,1993-02-19,596043,P,P
+2021,pre,new,LT,앤더슨 프랑코,앤더슨 프랑코,,Q28925181,Enderson Franco,1992-12-29,575070,P,P
+2021,pre,new,SS,호세 피렐라,호세 피렐라,,Q17306393,José Pirela,1989-11-21,517369,LF,H
+2021,pre,new,SK,윌머 폰트,윌머 폰트,,Q3569204,Wilmer Font,1990-05-24,521655,P,P
+2021,pre,new,SK,아티 르위키,아티 르위키,,Q38291379,Artie Lewicki,1992-04-08,592499,P,P
+2021,pre,new,HH,닉 킹엄,닉 킹엄,,Q30039221,Nick Kingham,1991-11-08,592468,P,P
+2021,pre,new,HH,라이언 카펜터,라이언 카펜터,,Q55632144,Ryan Carpenter,1990-08-22,543001,P,P
+2021,pre,new,HH,라이언 힐리,라이언 힐리,,Q25915720,Ryon Healy,1992-01-10,592387,1B,H
+2021,pre,re-signed,NC,드류 루친스키,드류 루친스키,,Q17341915,Drew Rucinski,1988-12-30,607968,P,P
+2021,pre,re-signed,NC,애런 알테어,애런 알테어,,Q11285815,Aaron Altherr,1991-01-14,571437,RF,H
+2021,pre,re-signed,OB,호세 미구엘 페르난데스,호세 미구엘 페르난데스,,Q11337706,José Miguel Fernández,1988-04-27,628336,1B,H
+2021,pre,re-signed,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2021,pre,re-signed,KT,오드리사머 데스파이네,오드리사머 데스파이네,,Q16199679,Odrisamer Despaigne,1987-04-04,628333,P,P
+2021,pre,re-signed,LG,케이시 켈리,케이시 켈리,,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2021,pre,re-signed,LG,로베르토 라모스,로베르토 라모스,,Q85797568,Roberto Ramos,1994-12-28,657733,1B,H
+2021,pre,re-signed,WO,에릭 요키시,에릭 요키시,,Q17811657,Eric Jokisch,1989-07-29,518852,P,P
+2021,pre,re-signed,HT,애런 브룩스,애런 브룩스,,Q16233041,Aaron Brooks,1990-04-27,605156,P,P
+2021,pre,re-signed,HT,프레스턴 터커,프레스턴 터커,,Q16233633,Preston Tucker,1990-07-06,605512,LF,H
+2021,pre,re-signed,LT,딕슨 마차도,딕슨 마차도,,Q20017990,Dixon Machado,1992-02-22,553988,2B,H
+2021,pre,re-signed,LT,댄 스트레일리,댄 스트레일리,,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2021,pre,re-signed,SS,데이비드 뷰캐넌,데이비드 뷰캐넌,,Q16200660,David Buchanan,1989-05-11,571527,P,P
+2021,pre,re-signed,SS,벤 라이블리,벤 라이블리,,Q16929690,Ben Lively,1992-03-05,594902,P,P
+2021,pre,re-signed,SK,제이미 로맥,제이미 로맥,,Q16223921,Jamie Romak,1985-09-30,457449,RF,H
+2021,pre,not re-signed,NC,마이크 라이트,마이크 라이트,,Q16761691,Mike Wright,1990-01-03,605541,P,P
+2021,pre,not re-signed,OB,크리스 플렉센,크리스 플렉센,,Q22277801,Chris Flexen,1994-07-01,623167,P,P
+2021,pre,not re-signed,OB,라울 알칸타라,라울 알칸타라,,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2021,pre,not re-signed,KT,멜 로하스 주니어,멜 로하스 주니어,,Q28919307,Mel Rojas Jr.,1990-05-24,592692,CF,H
+2021,pre,not re-signed,LG,타일러 윌슨,타일러 윌슨,,Q16618502,Tyler Wilson,,,,P
+2021,pre,not re-signed,WO,제이크 브리검,제이크 브리검,,Q6118410,Jacob Brigham,1988-02-10,502010,P,P
+2021,pre,not re-signed,WO,에디슨 러셀,에디슨 러셀,,Q4681280,Addison Russell,1994-01-23,608365,SS,H
+2021,pre,not re-signed,HT,드류 가뇽,드류 가뇽,,Q55584162,Drew Gagnon,1990-06-26,543193,P,P
+2021,pre,not re-signed,LT,애드리안 샘슨,애드리안 샘슨,,Q18350308,Adrian Sampson,1991-10-07,592716,P,P
+2021,pre,not re-signed,SS,다니엘 팔카,다니엘 팔카,,Q30099799,Daniel Palka,1991-10-28,594953,LF,H
+2021,pre,not re-signed,SK,타일러 화이트,타일러 화이트,,Q23664856,Tyler White,1990-10-29,643603,1B,H
+2021,pre,not re-signed,SK,리카르도 핀토,리카르도 핀토,,Q30031335,Ricardo Pinto,1994-01-20,620982,P,P
+2021,pre,not re-signed,HH,채드 벨,채드 벨,,Q29791500,Chad Bell,1989-02-28,518445,P,P
+2021,pre,not re-signed,HH,브랜던 반스,브랜던 반스,,Q4956758,Brandon Barnes,,,,
+2021,pre,not re-signed,HH,워릭 서폴드,워릭 서폴드,,Q7971188,Warwick Saupold,1990-01-16,599683,P,P
+2021,mid,released,WO,조시 스미스,조시 스미스,,Q319313,Josh Smith,1985-12-05,,,
+2021,mid,released,WO,데이비드 프레이타스,데이비드 프레이타스,성적 부진,Q38427961,David Freitas,1989-03-18,571679,C,H
+2021,mid,released,WO,제이크 브리검,제이크 브리검,입국 지연,Q6118410,Jacob Brigham,1988-02-10,502010,P,P
+2021,mid,released,SS,벤 라이블리,벤 라이블리,어깨 부상,Q16929690,Ben Lively,1992-03-05,594902,P,P
+2021,mid,released,SK,아티 르위키,아티 르위키,가슴 근육 부상,Q38291379,Artie Lewicki,1992-04-08,592499,P,P
+2021,mid,released,KT,조일로 알몬테,조일로 알몬테,아킬레스건 부상,Q8073508,Zoilo Almonte,1989-06-10,501660,LF,H
+2021,mid,released,LG,로베르토 라모스,로베르토 라모스,허리 부상,Q85797568,Roberto Ramos,1994-12-28,657733,1B,H
+2021,mid,released,HH,라이언 힐리,라이언 힐리,성적 부진,Q25915720,Ryon Healy,1992-01-10,592387,1B,H
+2021,mid,released,HT,애런 브룩스,애런 브룩스,대마초 성분 전자 담배 적발,Q16233041,Aaron Brooks,1990-04-27,605156,P,P
+2021,mid,new,WO,제이크 브리검,제이크 브리검,,Q6118410,Jacob Brigham,1988-02-10,502010,P,P
+2021,mid,new,WO,윌 크레익,윌 크레익,,Q24248312,Will Craig,1994-11-16,643269,3B,H
+2021,mid,new,SS,마이크 몽고메리,마이크 몽고메리,,Q16232791,Mike Montgomery,1989-07-01,543557,P,P
+2021,mid,new,SK,샘 가빌리오,샘 가빌리오,,Q18637385,Sam Gaviglio,1990-05-22,543208,P,P
+2021,mid,new,KT,제러드 호잉,제러드 호잉,,Q24228419,Jared Hoying,1989-05-18,592419,LF,H
+2021,mid,new,LG,저스틴 보어,저스틴 보어,,Q17152218,Justin Bour,1988-05-28,571506,1B,H
+2021,mid,new,HH,에르난 페레즈,에르난 페레즈,,Q3134292,Hernán Pérez,1991-03-26,541650,SS,H
+2021,mid,new,HT,보 다카하시,보 다카하시,,Q66364828,Bo Takahashi,1997-01-23,649963,P,P
+2022,pre,new,KT,헨리 라모스,헨리 라모스,,Q108421770,Henry Ramos,1992-04-15,592656,RF,H
+2022,pre,new,OB,로버트 스탁,로버트 스탁,,Q47541647,Robert Stock,1989-11-21,476594,P,P
+2022,pre,new,SS,앨버트 수아레즈,앨버트 수아레즈,,Q24044787,Albert Suárez,1989-10-08,544150,P,P
+2022,pre,new,LG,아담 플럿코,아담 플럿코,,Q16234112,Adam Plutko,1991-10-03,592644,P,P
+2022,pre,new,LG,리오 루이즈,리오 루이즈,,Q17403410,Rio Ruiz,1994-05-22,547004,2B,H
+2022,pre,new,WO,야시엘 푸이그,야시엘 푸이그,,Q8049780,Yasiel Puig,1990-12-07,624577,RF,H
+2022,pre,new,WO,타일러 애플러,타일러 애플러,,Q60733772,Tyler Eppler,1993-01-05,621169,P,P
+2022,pre,new,SK,케빈 크론,케빈 크론,,Q17386657,Kevin Cron,1993-02-17,605196,1B,H
+2022,pre,new,SK,이반 노바,이반 노바,,Q1189671,Iván Nova,1987-01-12,467100,P,P
+2022,pre,new,NC,닉 마티니,닉 마티니,,Q54861622,Nick Martini,1990-06-27,605361,RF,H
+2022,pre,new,LT,DJ 피터스,DJ 피터스,,Q55050911,DJ Peters,1995-12-12,656847,P,P
+2022,pre,new,LT,글렌 스파크맨,글렌 스파크맨,,Q30099716,Glenn Sparkman,1992-05-11,642098,P,P
+2022,pre,new,LT,찰리 반즈,찰리 반즈,,Q107580229,Charlie Barnes,1995-10-01,656212,P,P
+2022,pre,new,HT,로니 윌리엄스,로니 윌리엄스,,Q110313559,Ronnie Williams,1996-01-06,,,
+2022,pre,new,HT,소크라테스 브리토,소크라테스 브리토,,Q20962336,Socrates Brito,1992-09-06,593647,RF,H
+2022,pre,new,HT,션 놀린,션 놀린,,Q13417042,Sean Nolin,1989-12-26,543594,P,P
+2022,pre,new,HH,마이크 터크먼,마이크 터크먼,,Q30978088,Mike Tauchman,1990-12-03,643565,RF,H
+2022,pre,re-signed,KT,오드리사머 데스파이네,오드리사머 데스파이네,,Q16199679,Odrisamer Despaigne,1987-04-04,628333,P,P
+2022,pre,re-signed,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2022,pre,re-signed,OB,아리엘 미란다,아리엘 미란다,,Q25348602,Ariel Miranda,1989-01-10,664641,P,P
+2022,pre,re-signed,OB,호세 미구엘 페르난데스,호세 미구엘 페르난데스,,Q11337706,José Miguel Fernández,1988-04-27,628336,1B,H
+2022,pre,re-signed,SS,데이비드 뷰캐넌,데이비드 뷰캐넌,,Q16200660,David Buchanan,1989-05-11,571527,P,P
+2022,pre,re-signed,SS,호세 피렐라,호세 피렐라,,Q17306393,José Pirela,1989-11-21,517369,LF,H
+2022,pre,re-signed,LG,케이시 켈리,케이시 켈리,,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2022,pre,re-signed,WO,에릭 요키시,에릭 요키시,,Q17811657,Eric Jokisch,1989-07-29,518852,P,P
+2022,pre,re-signed,SK,윌머 폰트,윌머 폰트,,Q3569204,Wilmer Font,1990-05-24,521655,P,P
+2022,pre,re-signed,NC,드류 루친스키,드류 루친스키,,Q17341915,Drew Rucinski,1988-12-30,607968,P,P
+2022,pre,re-signed,NC,웨스 파슨스,웨스 파슨스,,Q55238216,Wes Parsons,1992-09-06,641149,P,P
+2022,pre,re-signed,HH,닉 킹험,닉 킹엄,,Q30039221,Nick Kingham,1991-11-08,592468,P,P
+2022,pre,re-signed,HH,라이언 카펜터,라이언 카펜터,,Q55632144,Ryan Carpenter,1990-08-22,543001,P,P
+2022,pre,not re-signed,KT,제러드 호잉,제러드 호잉,,Q24228419,Jared Hoying,1989-05-18,592419,LF,H
+2022,pre,not re-signed,OB,워커 로켓,워커 로켓,,Q54860667,Walker Lockett,1994-05-03,621141,P,P
+2022,pre,not re-signed,SS,마이크 몽고메리,마이크 몽고메리,,Q16232791,Mike Montgomery,1989-07-01,543557,P,P
+2022,pre,not re-signed,LG,저스틴 보어,저스틴 보어,,Q17152218,Justin Bour,1988-05-28,571506,1B,H
+2022,pre,not re-signed,LG,앤드류 수아레즈,앤드류 수아레즈,,Q20710278,Andrew Suarez,1992-09-11,605498,P,P
+2022,pre,not re-signed,WO,윌 크레익,윌 크레익,,Q24248312,Will Craig,1994-11-16,643269,3B,H
+2022,pre,not re-signed,SK,제이미 로맥,제이미 로맥,,Q16223921,Jamie Romak,1985-09-30,457449,RF,H
+2022,pre,not re-signed,SK,샘 가빌리오,샘 가빌리오,,Q18637385,Sam Gaviglio,1990-05-22,543208,P,P
+2022,pre,not re-signed,NC,애런 알테어,애런 알테어,,Q11285815,Aaron Altherr,1991-01-14,571437,RF,H
+2022,pre,not re-signed,LT,딕슨 마차도,딕슨 마차도,,Q20017990,Dixon Machado,1992-02-22,553988,2B,H
+2022,pre,not re-signed,LT,앤더슨 프랑코,앤더슨 프랑코,,Q28925181,Enderson Franco,1992-12-29,575070,P,P
+2022,pre,not re-signed,LT,댄 스트레일리,댄 스트레일리,,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2022,pre,not re-signed,HT,프레스턴 터커,프레스턴 터커,,Q16233633,Preston Tucker,1990-07-06,605512,LF,H
+2022,pre,not re-signed,HT,보 다카하시,보 다카하시,,Q66364828,Bo Takahashi,1997-01-23,649963,P,P
+2022,pre,not re-signed,HT,대니얼 멩덴,대니얼 멩덴,,Q24549638,Daniel Mengden,1993-02-19,596043,P,P
+2022,pre,not re-signed,HH,에르난 페레즈,에르난 페레즈,,Q3134292,Hernán Pérez,1991-03-26,541650,SS,H
+2022,mid,released,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,팔꿈치 부상,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2022,mid,released,KT,헨리 라모스,헨리 라모스,발가락 부상,Q108421770,Henry Ramos,1992-04-15,592656,RF,H
+2022,mid,released,LG,리오 루이즈,리오 루이즈,성적 부진,Q17403410,Rio Ruiz,1994-05-22,547004,2B,H
+2022,mid,released,LG,로벨 가르시아,로벨 가르시아,성적 부진,Q65030639,Robel García,1993-03-28,596825,2B,H
+2022,mid,released,HH,라이언 카펜터,라이언 카펜터,팔꿈치 부상,Q55632144,Ryan Carpenter,1990-08-22,543001,P,P
+2022,mid,released,HH,닉 킹험,닉 킹엄,상완근 및 전완부 부상,Q30039221,Nick Kingham,1991-11-08,592468,P,P
+2022,mid,released,HT,로니 윌리엄스,로니 윌리엄스,성적 부진,Q110313559,Ronnie Williams,1996-01-06,,,
+2022,mid,released,SK,케빈 크론,케빈 크론,성적 부진,Q17386657,Kevin Cron,1993-02-17,605196,1B,H
+2022,mid,released,SK,이반 노바,이반 노바,성적 부진,Q1189671,Iván Nova,1987-01-12,467100,P,P
+2022,mid,released,OB,아리엘 미란다,아리엘 미란다,성적 부진 및 어깨 부상,Q25348602,Ariel Miranda,1989-01-10,664641,P,P
+2022,mid,released,LT,DJ 피터스,DJ 피터스,성적 부진,Q55050911,DJ Peters,1995-12-12,656847,P,P
+2022,mid,released,LT,글렌 스파크맨,글렌 스파크맨,성적 부진,Q30099716,Glenn Sparkman,1992-05-11,642098,P,P
+2022,mid,released,NC,웨스 파슨스,웨스 파슨스,허리 부상,Q55238216,Wes Parsons,1992-09-06,641149,P,P
+2022,mid,new,KT,웨스 벤자민,웨스 벤자민,,Q98277927,Wes Benjamin,1993-07-26,605138,P,P
+2022,mid,new,KT,앤서니 알포드,앤서니 알포드,,Q21620712,Anthony Alford,1994-07-20,546990,LF,H
+2022,mid,new,LG,로벨 가르시아,로벨 가르시아,,Q65030639,Robel García,1993-03-28,596825,2B,H
+2022,mid,new,HH,예프리 라미레즈,예프리 라미레즈,,Q30051700,Yefry Ramírez,1993-11-28,606162,P,P
+2022,mid,new,HH,펠릭스 페냐,펠릭스 페냐,,Q26405538,Félix Peña,1990-02-25,570240,P,P
+2022,mid,new,HT,토마스 파노니,토마스 파노니,,Q56043253,Thomas Pannone,1994-04-28,623381,P,P
+2022,mid,new,SK,후안 라가레스,후안 라가레스,,Q5360213,Juan Lagares,1989-03-17,501571,RF,H
+2022,mid,new,SK,숀 모리만도,숀 모리만도,,Q25320568,Shawn Morimando,1992-11-20,596049,P,P
+2022,mid,new,OB,브랜던 워델,브랜던 워델,,Q26924485,Brandon Waddell,1994-06-03,663399,P,P
+2022,mid,new,LT,잭 렉스,잭 렉스,,Q107315835,Zach Reks,1993-11-12,676646,OF,H
+2022,mid,new,LT,댄 스트레일리,댄 스트레일리,,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2022,mid,new,NC,맷 더모디,맷 더모디,,Q26775205,Matt Dermody,1990-07-04,571616,P,P
+2023,pre,new,SK,커크 맥카티,커크 맥카티,,Q111721134,Kirk McCarty,1995-10-12,668948,P,P
+2023,pre,new,SK,기예르모 에레디아,기예르모 에레디아,,Q11298097,Guillermo Heredia,1991-01-31,628338,LF,H
+2023,pre,new,SK,에니 로메로,에니 로메로,,Q5379244,Enny Romero,1991-01-24,544836,P,P
+2023,pre,new,WO,아리엘 후라도,아리엘 후라도,,Q53870505,Ariel Jurado,1996-01-30,642558,P,P
+2023,pre,new,WO,에디슨 러셀,에디슨 러셀,,Q4681280,Addison Russell,1994-01-23,608365,SS,H
+2023,pre,new,LG,오스틴 딘,오스틴 딘,,Q56222073,Austin Dean,1993-10-14,621573,LF,H
+2023,pre,new,KT,보 슐서,보 슐서,,Q111721117,Beau Sulser,1994-05-05,676641,P,P
+2023,pre,new,HT,숀 앤더슨,숀 앤더슨,,Q33414107,Shaun Anderson,1994-10-29,641312,P,P
+2023,pre,new,HT,아도니스 메디나,아도니스 메디나,,Q55585037,Adonis Medina,1996-12-18,658431,P,P
+2023,pre,new,NC,제이슨 마틴,제이슨 마틴,,Q63378330,Jason Martin,1995-09-05,641829,CF,H
+2023,pre,new,NC,에릭 페디,에릭 페디,,Q16745280,Erick Fedde,1993-02-25,607200,P,P
+2023,pre,new,NC,테일러 와이드너,테일러 와이드너,,Q97721607,Taylor Widener,1994-10-24,642203,P,P
+2023,pre,new,OB,호세 로하스,호세 로하스,,Q9014771,José Rojas,,,,
+2023,pre,new,OB,딜런 파일,딜런 파일,,Q111967071,Dylan File,1996-06-04,,,
+2023,pre,new,OB,라울 알칸타라,라울 알칸타라,,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2023,pre,new,HH,버치 스미스,버치 스미스,,Q13305493,Burch Smith,1990-04-12,572143,P,P
+2023,pre,new,HH,브라이언 오그레디,브라이언 오그레디,,Q66154915,Brian O'Grady,1992-05-17,657434,RF,H
+2023,pre,re-signed,WO,에릭 요키시,에릭 요키시,,Q17811657,Eric Jokisch,1989-07-29,518852,P,P
+2023,pre,re-signed,LG,아담 플럿코,아담 플럿코,,Q16234112,Adam Plutko,1991-10-03,592644,P,P
+2023,pre,re-signed,LG,케이시 켈리,케이시 켈리,,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2023,pre,re-signed,KT,앤서니 알포드,앤서니 알포드,,Q21620712,Anthony Alford,1994-07-20,546990,LF,H
+2023,pre,re-signed,KT,웨스 벤자민,웨스 벤자민,,Q98277927,Wes Benjamin,1993-07-26,605138,P,P
+2023,pre,re-signed,HT,소크라테스 브리토,소크라테스 브리토,,Q20962336,Socrates Brito,1992-09-06,593647,RF,H
+2023,pre,re-signed,SS,앨버트 수아레즈,앨버트 수아레즈,,Q24044787,Albert Suárez,1989-10-08,544150,P,P
+2023,pre,re-signed,SS,호세 피렐라,호세 피렐라,,Q17306393,José Pirela,1989-11-21,517369,LF,H
+2023,pre,re-signed,SS,데이비드 뷰캐넌,데이비드 뷰캐넌,,Q16200660,David Buchanan,1989-05-11,571527,P,P
+2023,pre,re-signed,LT,댄 스트레일리,댄 스트레일리,,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2023,pre,re-signed,LT,잭 렉스,잭 렉스,,Q107315835,Zach Reks,1993-11-12,676646,OF,H
+2023,pre,re-signed,LT,찰리 반즈,찰리 반즈,,Q107580229,Charlie Barnes,1995-10-01,656212,P,P
+2023,pre,re-signed,HH,펠릭스 페냐,펠릭스 페냐,,Q26405538,Félix Peña,1990-02-25,570240,P,P
+2023,pre,not re-signed,SK,후안 라가레스,후안 라가레스,,Q5360213,Juan Lagares,1989-03-17,501571,RF,H
+2023,pre,not re-signed,SK,숀 모리만도,숀 모리만도,,Q25320568,Shawn Morimando,1992-11-20,596049,P,P
+2023,pre,not re-signed,SK,윌머 폰트,윌머 폰트,,Q3569204,Wilmer Font,1990-05-24,521655,P,P
+2023,pre,not re-signed,WO,타일러 애플러,타일러 애플러,,Q60733772,Tyler Eppler,1993-01-05,621169,P,P
+2023,pre,not re-signed,WO,야시엘 푸이그,야시엘 푸이그,,Q8049780,Yasiel Puig,1990-12-07,624577,RF,H
+2023,pre,not re-signed,KT,오드리사머 데스파이네,오드리사머 데스파이네,,Q16199679,Odrisamer Despaigne,1987-04-04,628333,P,P
+2023,pre,not re-signed,HT,션 놀린,션 놀린,,Q13417042,Sean Nolin,1989-12-26,543594,P,P
+2023,pre,not re-signed,HT,토마스 파노니,토마스 파노니,,Q56043253,Thomas Pannone,1994-04-28,623381,P,P
+2023,pre,not re-signed,NC,닉 마티니,닉 마티니,,Q54861622,Nick Martini,1990-06-27,605361,RF,H
+2023,pre,not re-signed,NC,맷 더모디,맷 더모디,,Q26775205,Matt Dermody,1990-07-04,571616,P,P
+2023,pre,not re-signed,NC,드류 루친스키,드류 루친스키,,Q17341915,Drew Rucinski,1988-12-30,607968,P,P
+2023,pre,not re-signed,OB,호세 미겔 페르난데스,호세 미겔 페르난데스,,Q11337706,José Miguel Fernández,1988-04-27,628336,1B,H
+2023,pre,not re-signed,OB,로버트 스탁,로버트 스탁,,Q47541647,Robert Stock,1989-11-21,476594,P,P
+2023,pre,not re-signed,OB,브랜던 워델,브랜던 워델,,Q26924485,Brandon Waddell,1994-06-03,663399,P,P
+2023,pre,not re-signed,HH,예프리 라미레즈,예프리 라미레즈,,Q30051700,Yefry Ramírez,1993-11-28,606162,P,P
+2023,pre,not re-signed,HH,마이크 터크먼,마이크 터크먼,,Q30978088,Mike Tauchman,1990-12-03,643565,RF,H
+2023,mid,released,HH,버치 스미스,버치 스미스,어깨 부상,Q13305493,Burch Smith,1990-04-12,572143,P,P
+2023,mid,released,HH,브라이언 오그레디,브라이언 오그레디,성적 부진 및 옆구리 부상,Q66154915,Brian O'Grady,1992-05-17,657434,RF,H
+2023,mid,released,SK,에니 로메로,에니 로메로,어깨 부상,Q5379244,Enny Romero,1991-01-24,544836,P,P
+2023,mid,released,OB,딜런 파일,딜런 파일,팔꿈치 부상,Q111967071,Dylan File,1996-06-04,,,
+2023,mid,released,KT,보 슐서,보 슐서,성적 부진,Q111721117,Beau Sulser,1994-05-05,676641,P,P
+2023,mid,released,WO,에릭 요키시,에릭 요키시,허벅지 부상,Q17811657,Eric Jokisch,1989-07-29,518852,P,P
+2023,mid,released,WO,에디슨 러셀,에디슨 러셀,손목 부상,Q4681280,Addison Russell,1994-01-23,608365,SS,H
+2023,mid,released,HT,아도니스 메디나,아도니스 메디나,성적 부진,Q55585037,Adonis Medina,1996-12-18,658431,P,P
+2023,mid,released,HT,숀 앤더슨,숀 앤더슨,기복있는 모습,Q33414107,Shaun Anderson,1994-10-29,641312,P,P
+2023,mid,released,LT,잭 렉스,잭 렉스,무릎 부상,Q107315835,Zach Reks,1993-11-12,676646,OF,H
+2023,mid,released,LT,댄 스트레일리,댄 스트레일리,성적 부진,Q3013224,Dan Straily,1988-12-01,573185,P,P
+2023,mid,released,NC,테일러 와이드너,테일러 와이드너,기복있는 모습,Q97721607,Taylor Widener,1994-10-24,642203,P,P
+2023,mid,released,SS,앨버트 수아레즈,앨버트 수아레즈,종아리 부상,Q24044787,Albert Suárez,1989-10-08,544150,P,P
+2023,mid,new,HH,리카르도 산체스,리카르도 산체스,,Q72907340,Ricardo Sanchez,1997-04-11,645307,P,P
+2023,mid,new,HH,닉 윌리엄스,닉 윌리엄스,,Q30031438,Nick Williams,1993-09-08,608384,RF,H
+2023,mid,new,SK,로에니스 엘리아스,로에니스 엘리아스,,Q16199687,Roenis Elías,1988-08-01,606273,P,P
+2023,mid,new,OB,브랜던 워델,브랜던 워델,,Q26924485,Brandon Waddell,1994-06-03,663399,P,P
+2023,mid,new,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2023,mid,new,WO,이언 매키니,이언 매키니,,Q123156739,Ian McKinney,1994-11-18,,,
+2023,mid,new,WO,로니 도슨,로니 도슨,,Q39071334,Ronnie Dawson,1995-05-19,669008,LF,H
+2023,mid,new,HT,마리오 산체스,마리오 산체스,,Q120696853,Mario Sanchez,1994-01-01,532936,P,P
+2023,mid,new,HT,토마스 파노니,토마스 파노니,,Q56043253,Thomas Pannone,1994-04-28,623381,P,P
+2023,mid,new,LT,니코 구드럼,니코 구드럼,,Q38458200,Niko Goodrum,1992-02-28,592348,1B,H
+2023,mid,new,LT,애런 윌커슨,애런 윌커슨,,Q24852484,Aaron Wilkerson,1989-05-24,658792,P,P
+2023,mid,new,NC,태너 털리,태너 털리,,Q111668088,Tanner Tully,1994-11-30,668684,P,P
+2023,mid,new,SS,테일러 와이드너,테일러 와이드너,,Q97721607,Taylor Widener,1994-10-24,642203,P,P
+2024,pre,new,LG,디트릭 엔스,디트릭 엔스,,Q36310955,Dietrich Enns,1991-05-16,608650,P,P
+2024,pre,new,KT,멜 로하스 주니어,멜 로하스 주니어,,Q28919307,Mel Rojas Jr.,1990-05-24,592692,CF,H
+2024,pre,new,SK,로버트 더거,로버트 더거,,Q66309777,Robert Dugger,1995-07-03,667498,P,P
+2024,pre,new,NC,다니엘 카스타노,다니엘 카스타노,,Q98380796,Daniel Castano,1994-09-17,641447,P,P
+2024,pre,new,NC,카일 하트,카일 하트,,Q98593641,Kyle Hart,1992-11-23,606996,P,P
+2024,pre,new,NC,맷 데이비드슨,맷 데이비드슨,,Q6788538,Matt Davidson,1991-03-26,571602,DH,H
+2024,pre,new,OB,헨리 라모스,헨리 라모스,,Q108421770,Henry Ramos,1992-04-15,592656,RF,H
+2024,pre,new,HT,윌 크로우,윌 크로우,,Q62393055,Wil Crowe,1994-09-09,640444,P,P
+2024,pre,new,HT,제임스 네일,제임스 네일,,Q112842963,James Naile,1993-02-08,664942,P,P
+2024,pre,new,LT,빅터 레예스,빅터 레예스,,Q28057700,Víctor Reyes,1994-10-05,622682,CF,H
+2024,pre,new,SS,데이비드 맥키넌,데이비드 맥키넌,,Q124039293,David MacKinnon,1994-12-15,676950,1B,H
+2024,pre,new,SS,코너 시볼드,코너 시볼드,,Q70973081,Connor Seabold,1996-01-24,657756,P,P
+2024,pre,new,SS,데니 레예스,데니 레예스,,Q72831705,Denyi Reyes,1996-11-02,660593,P,P
+2024,pre,new,HH,요나단 페라자,요나단 페라자,,Q123500076,Yonathan Perlaza,1998-11-10,666632,2B,H
+2024,pre,new,WO,엔마누엘 데 헤수스,엔마누엘 데 헤수스,,Q122342424,Enmanuel De Jesus,1996-12-10,646241,P,P
+2024,pre,re-signed,LG,오스틴 딘,오스틴 딘,,Q56222073,Austin Dean,1993-10-14,621573,LF,H
+2024,pre,re-signed,LG,케이시 켈리,케이시 켈리,,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2024,pre,re-signed,KT,윌리엄 쿠에바스,윌리엄 쿠에바스,,Q23897552,William Cuevas,1990-10-14,571035,P,P
+2024,pre,re-signed,KT,웨스 벤자민,웨스 벤자민,,Q98277927,Wes Benjamin,1993-07-26,605138,P,P
+2024,pre,re-signed,SK,기예르모 에레디아,기예르모 에레디아,,Q11298097,Guillermo Heredia,1991-01-31,628338,LF,H
+2024,pre,re-signed,SK,로에니스 엘리아스,로에니스 엘리아스,,Q16199687,Roenis Elías,1988-08-01,606273,P,P
+2024,pre,re-signed,OB,라울 알칸타라,라울 알칸타라,,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2024,pre,re-signed,OB,브랜던 워델,브랜던 워델,,Q26924485,Brandon Waddell,1994-06-03,663399,P,P
+2024,pre,re-signed,HT,소크라테스 브리토,소크라테스 브리토,,Q20962336,Socrates Brito,1992-09-06,593647,RF,H
+2024,pre,re-signed,LT,애런 윌커슨,애런 윌커슨,,Q24852484,Aaron Wilkerson,1989-05-24,658792,P,P
+2024,pre,re-signed,LT,찰리 반즈,찰리 반즈,,Q107580229,Charlie Barnes,1995-10-01,656212,P,P
+2024,pre,re-signed,HH,펠릭스 페냐,펠릭스 페냐,,Q26405538,Félix Peña,1990-02-25,570240,P,P
+2024,pre,re-signed,HH,리카르도 산체스,리카르도 산체스,,Q72907340,Ricardo Sanchez,1997-04-11,645307,P,P
+2024,pre,re-signed,WO,로니 도슨,로니 도슨,,Q39071334,Ronnie Dawson,1995-05-19,669008,LF,H
+2024,pre,re-signed,WO,아리엘 후라도,아리엘 후라도,,Q53870505,Ariel Jurado,1996-01-30,642558,P,P
+2024,pre,not re-signed,LG,아담 플럿코,아담 플럿코,,Q16234112,Adam Plutko,1991-10-03,592644,P,P
+2024,pre,not re-signed,KT,앤서니 알포드,앤서니 알포드,,Q21620712,Anthony Alford,1994-07-20,546990,LF,H
+2024,pre,not re-signed,SK,커크 맥카티,커크 맥카티,,Q111721134,Kirk McCarty,1995-10-12,668948,P,P
+2024,pre,not re-signed,NC,태너 털리,태너 털리,,Q111668088,Tanner Tully,1994-11-30,668684,P,P
+2024,pre,not re-signed,NC,제이슨 마틴,제이슨 마틴,,Q63378330,Jason Martin,1995-09-05,641829,CF,H
+2024,pre,not re-signed,NC,에릭 페디,에릭 페디,,Q16745280,Erick Fedde,1993-02-25,607200,P,P
+2024,pre,not re-signed,OB,호세 로하스,호세 로하스,,Q9014771,José Rojas,,,,
+2024,pre,not re-signed,HT,마리오 산체스,마리오 산체스,,Q120696853,Mario Sanchez,1994-01-01,532936,P,P
+2024,pre,not re-signed,HT,토마스 파노니,토마스 파노니,,Q56043253,Thomas Pannone,1994-04-28,623381,P,P
+2024,pre,not re-signed,LT,니코 구드럼,니코 구드럼,,Q38458200,Niko Goodrum,1992-02-28,592348,1B,H
+2024,pre,not re-signed,SS,테일러 와이드너,테일러 와이드너,,Q97721607,Taylor Widener,1994-10-24,642203,P,P
+2024,pre,not re-signed,SS,호세 피렐라,호세 피렐라,,Q17306393,José Pirela,1989-11-21,517369,LF,H
+2024,pre,not re-signed,SS,데이비드 뷰캐넌,데이비드 뷰캐넌,,Q16200660,David Buchanan,1989-05-11,571527,P,P
+2024,pre,not re-signed,HH,닉 윌리엄스,닉 윌리엄스,,Q30031438,Nick Williams,1993-09-08,608384,RF,H
+2024,pre,not re-signed,WO,이언 매키니,이언 매키니,,Q123156739,Ian McKinney,1994-11-18,,,
+2024,mid,released,SK,로버트 더거,로버트 더거,성적 부진,Q66309777,Robert Dugger,1995-07-03,667498,P,P
+2024,mid,released,HH,펠릭스 페냐,펠릭스 페냐,성적 부진 및 손바닥 부상,Q26405538,Félix Peña,1990-02-25,570240,P,P
+2024,mid,released,OB,라울 알칸타라,라울 알칸타라,성적 부진,Q7073967,Raúl Alcántara,1992-12-04,593417,P,P
+2024,mid,released,SS,데이비드 맥키넌,데이비드 맥키넌,장타력 저하,Q124039293,David MacKinnon,1994-12-15,676950,1B,H
+2024,mid,released,LG,케이시 켈리,케이시 켈리,성적 부진,Q2940988,Casey Kelly,1989-10-04,543391,P,P
+2024,mid,released,OB,헨리 라모스,헨리 라모스,인성 부족,Q108421770,Henry Ramos,1992-04-15,592656,RF,H
+2024,mid,released,NC,다니엘 카스타노,다니엘 카스타노,성적 부진,Q98380796,Daniel Castano,1994-09-17,641447,P,P
+2024,mid,released,HH,리카르도 산체스,리카르도 산체스,성적 저하 및 팔꿈치 부상,Q72907340,Ricardo Sanchez,1997-04-11,645307,P,P
+2024,mid,released,SS,루벤 카데나스,루벤 카디네스,허리 부상 여파 및 인성 부족,Q127378752,Ruben Cardenas,1997-10-10,665180,OF,H
+2024,mid,new,SK,드류 앤더슨,드류 앤더슨,,Q34927109,Drew Anderson,1994-03-22,623454,P,P
+2024,mid,new,HH,하이메 바리아,하이메 바리아,,Q50818821,Jaime Barría,1996-07-18,642545,P,P
+2024,mid,new,HH,라이언 와이스,라이언 와이스,,Q112193277,Ryan Weiss,1996-12-10,680802,P,P
+2024,mid,new,OB,조던 발라조빅,조던 발라조빅,,Q76445236,Jordan Balazovic,1998-09-17,,,
+2024,mid,new,OB,제러드 영,제러드 영,,Q63386089,Jared Young,1995-07-09,676724,1B,H
+2024,mid,new,SS,루벤 카데나스,루벤 카데나스,,Q127378752,Ruben Cardenas,1997-10-10,665180,OF,H
+2024,mid,new,LG,엘리에이저 에르난데스,엘리에이저 에르난데스,,Q50807865,Elieser Hernández,1995-05-03,622694,P,P
+2024,mid,new,SS,르윈 디아즈,르윈 디아즈,,Q98439703,Lewin Díaz,1996-11-19,650331,1B,H

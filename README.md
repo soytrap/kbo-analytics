@@ -34,9 +34,10 @@ What in a pitcher's MLB and Triple-A record predicts his first KBO season,
 and who in this offseason's pool fits the profile? The design, data rules
 and milestones are in [`docs/foreign-pitcher-study.md`](docs/foreign-pitcher-study.md).
 
-1. `scripts/02_seed_foreign_roster.R` builds the roster from Korean
-   Wikipedia and links players to MLB IDs through Wikidata (already run).
-2. Fill in `data-raw/foreign_players/kbo_pitching.csv`: add the 2020–2025
+1. `scripts/02_seed_foreign_roster.R` builds the 2010–2024 roster from
+   Korean Wikipedia's team and season pages, and links players to MLB IDs
+   through Wikidata (already run).
+2. Fill in `data-raw/foreign_players/kbo_pitching.csv`: add the 2025
    pitchers and the debut-season stat lines. See `data-raw/README.md`.
 3. `scripts/03_fetch_mlb_history.R` fetches each pitcher's MLB and
    minor-league history into DuckDB. Rerun it after adding pitchers; only
