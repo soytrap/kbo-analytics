@@ -1,0 +1,17 @@
+{
+  "_comment": "Synthetic response shaped like the MLB Stats API yearByYear output. Numbers are made up.",
+  "stats": [{
+    "splits": [
+      {"season": "2016", "sport": {"id": 11, "abbreviation": "AAA"}, "team": {"name": "Test Bisons"},
+       "stat": {"gamesPlayed": 25, "gamesStarted": 24, "inningsPitched": "140.2", "battersFaced": 600,
+                "hits": 130, "homeRuns": 12, "baseOnBalls": 45, "intentionalWalks": 2, "hitByPitch": 5,
+                "strikeOuts": 135, "runs": 60, "earnedRuns": 55, "groundOuts": 180, "airOuts": 120}},
+      {"season": "2016", "sport": {"id": 1, "abbreviation": "MLB"}, "team": {"name": "Test Jays"},
+       "stat": {"gamesPlayed": 5, "gamesStarted": 1, "inningsPitched": "10.1", "battersFaced": 48,
+                "hits": 12, "homeRuns": 3, "baseOnBalls": 6, "intentionalWalks": 0, "hitByPitch": 1,
+                "strikeOuts": 8, "runs": 9, "earnedRuns": 8, "groundOuts": 10, "airOuts": 12}},
+      {"season": "2016", "sport": {"id": 21, "abbreviation": "Minors"},
+       "stat": {"gamesPlayed": 25, "inningsPitched": "140.2", "battersFaced": 600}}
+    ]
+  }]
+}

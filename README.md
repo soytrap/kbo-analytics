@@ -28,11 +28,26 @@ data-raw/*.csv  ──(scripts/01_load_team_seasons.R)──►  data/kbo.duckdb
 3. Open `analysis/2025-pythag-luck.qmd` and click **Render**. Charts are
    saved to `figures/`.
 
+### Main project: foreign pitchers in the KBO
+
+What in a pitcher's MLB and Triple-A record predicts his first KBO season,
+and who in this offseason's pool fits the profile? The design, data rules
+and milestones are in [`docs/foreign-pitcher-study.md`](docs/foreign-pitcher-study.md).
+
+1. `scripts/02_seed_foreign_roster.R` builds the roster from Korean
+   Wikipedia and links players to MLB IDs through Wikidata (already run).
+2. Fill in `data-raw/foreign_players/kbo_pitching.csv`: add the 2020–2025
+   pitchers and the debut-season stat lines. See `data-raw/README.md`.
+3. `scripts/03_fetch_mlb_history.R` fetches each pitcher's MLB and
+   minor-league history into DuckDB. Rerun it after adding pitchers; only
+   new players are fetched.
+
 ## Layout
 
 | Path | What's there |
 |---|---|
-| `R/` | Shared functions: team lookup, Pythagorean math, CSV checks, DuckDB, chart theme |
+| `R/` | Shared functions: team lookup, Pythagorean math, CSV checks, DuckDB, chart theme, Wikipedia/Wikidata/MLB API clients, roster parser, pre-KBO features |
+| `docs/` | Study designs |
 | `data-raw/` | Hand-entered source data and the data-sourcing rules (read its README) |
 | `data/` | `kbo.duckdb`, rebuilt from `data-raw/`, not in git |
 | `scripts/` | Numbered steps that build the database |

@@ -14,6 +14,9 @@ Checked 2026-11-09:
 | mykbostats.com, fangraphs.com | Bot check blocks scripts | Don't try to get around it. |
 | baseball-reference.com | Blocks scripts (HTTP 403) | Use it in a browser to cross-check numbers. |
 | Wikipedia | Allowed (MediaWiki API) | Content is CC BY-SA 4.0. Credit it. |
+| Wikidata | Allowed (API) | CC0. |
+| statsapi.mlb.com (MLB Stats API) | No robots.txt. Terms: "individual, non-commercial, non-bulk use" only | Fetch only the players you need, cache, never commit or republish the raw data. Monetized use needs MLBAM's permission. |
+| baseballsavant.mlb.com | robots.txt allows everything | Same MLBAM terms as above. |
 
 Reading a page yourself and typing numbers into a CSV is ordinary use.
 Writing a program that pulls the same pages is exactly what these sites
@@ -51,3 +54,33 @@ Korean text when it saves a CSV.
 The load script checks your typing: league runs scored must equal league
 runs allowed, wins must equal losses, and W + L + D must equal G. A typo
 stops the load with a message that says which check failed.
+
+## foreign_players/
+
+The foreign-pitcher study (`docs/foreign-pitcher-study.md`).
+
+| File | Made by | Edit it? |
+|---|---|---|
+| `roster_wikipedia.csv` | `scripts/02_seed_foreign_roster.R`, from Korean Wikipedia's ten "외국인 선수 목록" pages (CC BY-SA 4.0) plus Wikidata | No. It's rebuilt on every run |
+| `kbo_pitching.csv` | Seeded once by the same script, then **yours** | Yes. This is the study's KBO data |
+| `kbo_pitching_new_from_wikipedia.csv` | The script, when Wikipedia has rows your file lacks | Copy the rows you want, then delete it |
+
+### Filling in kbo_pitching.csv
+
+One row per foreign pitcher per KBO team-season. Wikipedia covers
+2010–2019 well and recent seasons poorly, so:
+
+1. **Add the missing 2020–2025 pitchers.** Fill `season`, `team_code`,
+   `name_ko` and `name_en` (spelled as on MLB.com). Leave `mlbam_id` blank;
+   `scripts/03_fetch_mlb_history.R` looks it up, and tells you which names
+   it couldn't match. For those, take the number from the player's MLB.com
+   URL (mlb.com/player/merrill-kelly-**518876**).
+2. **Fill the stat line for each pitcher's debut season first.** That's
+   what the study needs. From the player's KBO record page (기록실 → 선수
+   검색 → 연도별 기록), copy G, GS, IP, TBF (`bf`), SO, BB, HBP, HR and ER.
+   Put the ERA KBO shows in `era_listed`. IP can be written `153 1/3` or
+   `153.1`.
+3. Set `released` to TRUE if the club let him go during the season.
+
+The checks catch typos: the ERA must match ER and IP, SO + BB + HBP can't
+exceed batters faced, and GS can't exceed G.

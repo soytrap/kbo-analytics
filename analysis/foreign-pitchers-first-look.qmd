@@ -1,0 +1,165 @@
+---
+title: "Foreign pitchers: a first look"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  first_season: 2012
+  last_season: 2019
+  min_aaa_bf: 150
+---
+
+```{r}
+#| label: setup
+invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+library(ggplot2)
+
+con <- kbo_connect(read_only = TRUE)
+kbo    <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM kbo_foreign_pitching"))
+pro    <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM mlb_milb_pitching"))
+people <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM mlb_people"))
+DBI::dbDisconnect(con)
+
+debuts <- kbo_debuts(kbo)
+feats  <- pre_kbo_features(debuts, pro, people)
+
+study <- feats |>
+  dplyr::filter(
+    debut_season >= params$first_season, debut_season <= params$last_season,
+    !is.na(aaa_bf), aaa_bf >= params$min_aaa_bf,
+    !is.na(era_listed), dplyr::coalesce(g, 0L) >= 5
+  )
+
+n_study <- nrow(study)
+rho <- stats::cor(study$aaa_kbb_pct, study$era_listed, method = "spearman")
+caption <- paste0(
+  "KBO ERA and releases: Korean Wikipedia (CC BY-SA). Pre-KBO stats: MLB Stats API. ",
+  "Debuts ", params$first_season, "–", params$last_season, ", ",
+  params$min_aaa_bf, "+ batters faced in AAA in the two seasons before."
+)
+```
+
+## What this is
+
+This is the first check that the pipeline works end to end. It covers
+**`r n_study` foreign pitchers** who debuted in the KBO between
+`r params$first_season` and `r params$last_season`. Each had at least
+`r params$min_aaa_bf` batters faced in Triple-A in the two seasons before
+coming to Korea.
+
+The KBO outcome here is the debut-season **ERA** from Wikipedia. ERA is
+noisy over a single season, and these rows aren't yet weighted by innings.
+Treat this as a sanity check, not a finding. The real study uses K%, BB% and
+FIP once the KBO stat lines are filled in.
+
+## Does Triple-A K-BB% say anything about KBO ERA?
+
+```{r}
+#| label: fig-kbb-era
+#| fig-width: 13.33
+#| fig-height: 7.5
+# Title follows the data: with ~70 pitchers, |rho| < 0.2 is noise.
+kbb_title <- if (abs(rho) < 0.2) {
+  "Triple-A K-BB% barely predicts KBO debut ERA"
+} else if (rho < 0) {
+  "Better Triple-A K-BB%, lower KBO debut ERA"
+} else {
+  "Better Triple-A K-BB%, higher KBO debut ERA: a surprise worth checking"
+}
+
+p <- ggplot(study, aes(aaa_kbb_pct, era_listed)) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = "grey40", fill = "grey85",
+              mapping = aes(weight = g)) +
+  geom_point(aes(size = g, colour = released), alpha = 0.8) +
+  scale_colour_manual(values = c(`FALSE` = kbo_colors[["lucky"]], `TRUE` = kbo_colors[["unlucky"]]),
+                      labels = c(`FALSE` = "Kept all season", `TRUE` = "Released mid-season"),
+                      name = NULL) +
+  scale_size_area(max_size = 7, name = "KBO games") +
+  scale_x_continuous(labels = scales::label_percent(accuracy = 1)) +
+  labs(
+    title = kbb_title,
+    subtitle = sprintf("Spearman correlation %.2f across %d debut seasons. Line weighted by KBO games.",
+                       rho, n_study),
+    x = "Triple-A K-BB% (two seasons before KBO debut)",
+    y = "KBO debut-season ERA",
+    caption = caption
+  ) +
+  theme_kbo()
+p
+invisible(save_kbo_plot(p, "foreign-pitchers-aaa-kbb-vs-era.png"))
+```
+
+One season of ERA swings a lot with defense, ballpark and luck, so a weak
+link here doesn't mean K-BB% is useless. It means ERA is the wrong yardstick
+for about 70 pitchers. That's the reason the study needs the KBO K%, BB%
+and HR lines.
+
+## Who gets released?
+
+```{r}
+#| label: fig-release
+#| fig-width: 13.33
+#| fig-height: 7.5
+by_tier <- study |>
+  dplyr::mutate(tier = dplyr::ntile(aaa_kbb_pct, 3)) |>
+  dplyr::group_by(tier) |>
+  dplyr::summarise(
+    n = dplyr::n(),
+    released = mean(released),
+    kbb_range = sprintf("%.0f%% to %.0f%%", 100 * min(aaa_kbb_pct), 100 * max(aaa_kbb_pct)),
+    .groups = "drop"
+  ) |>
+  dplyr::mutate(label = sprintf("Tier %d: AAA K-BB%% %s (n = %d)", tier, kbb_range, n))
+
+p2 <- ggplot(by_tier, aes(released, reorder(label, -tier))) +
+  geom_col(fill = kbo_colors[["unlucky"]], width = 0.6) +
+  geom_text(aes(label = scales::percent(released, accuracy = 1)), hjust = -0.2,
+            size = 6, family = kbo_font()) +
+  scale_x_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = "Share of foreign pitchers released in their debut season",
+    subtitle = "Split into thirds by Triple-A K-BB% before coming to Korea",
+    x = NULL, y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(panel.grid.major.y = element_blank())
+p2
+invisible(save_kbo_plot(p2, "foreign-pitchers-release-by-kbb.png"))
+```
+
+## Which pre-KBO numbers line up with KBO ERA?
+
+```{r}
+#| label: tbl-cors
+candidates <- c(
+  "AAA K%" = "aaa_k_pct", "AAA BB%" = "aaa_bb_pct", "AAA K-BB%" = "aaa_kbb_pct",
+  "AAA HR per batter" = "aaa_hr_pct", "AAA ground-ball rate" = "aaa_gb_rate",
+  "AAA ERA" = "aaa_era", "Career MLB innings" = "mlb_career_ip", "Age" = "age"
+)
+purrr::imap(candidates, function(col, label) {
+  ok <- !is.na(study[[col]])
+  tibble::tibble(
+    `Pre-KBO number` = label,
+    n = sum(ok),
+    `Spearman ρ with KBO ERA` = stats::cor(study[[col]][ok], study$era_listed[ok], method = "spearman")
+  )
+}) |>
+  purrr::list_rbind() |>
+  dplyr::arrange(`Spearman ρ with KBO ERA`) |>
+  gt::gt() |>
+  gt::fmt_number(columns = 3, decimals = 2) |>
+  gt::tab_source_note("Negative means a higher value goes with a lower (better) KBO ERA. With this n, |ρ| below about 0.2 is indistinguishable from noise.")
+```
+
+## What comes next
+
+- Fill in the KBO stat lines and switch the outcome from ERA to K%, BB%
+  and FIP, weighted by batters faced.
+- Add the 2020–2025 debuts.
+- Then the model, with time-split validation, as set out in
+  `docs/foreign-pitcher-study.md`.

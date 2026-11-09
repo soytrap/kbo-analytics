@@ -28,6 +28,12 @@ write_team_season <- function(con, df) {
   invisible(nrow(df))
 }
 
+# Replaces a whole table. For tables that are fully rebuilt by a script.
+db_replace <- function(con, name, df) {
+  DBI::dbWriteTable(con, name, as.data.frame(df), overwrite = TRUE)
+  invisible(nrow(df))
+}
+
 read_team_season <- function(con, season) {
   DBI::dbGetQuery(
     con,
