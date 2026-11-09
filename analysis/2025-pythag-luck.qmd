@@ -1,0 +1,193 @@
+---
+title: "Which KBO team was the unluckiest?"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  season: 2025
+  db_path: ""
+  fig_dir: ""
+---
+
+```{r}
+#| label: setup
+invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+library(ggplot2)
+
+season  <- as.integer(params$season)
+db_path <- if (nzchar(params$db_path)) params$db_path else kbo_db_path()
+fig_dir <- if (nzchar(params$fig_dir)) params$fig_dir else here::here("figures")
+
+if (!file.exists(db_path)) {
+  stop("No database at ", db_path, ". Run scripts/01_load_team_seasons.R first.")
+}
+con <- kbo_connect(db_path, read_only = TRUE)
+raw <- read_team_season(con, season)
+DBI::dbDisconnect(con)
+
+if (!nrow(raw)) stop("No team-season rows for ", season, " in the database.")
+missing_runs <- raw$team_code[is.na(raw$r) | is.na(raw$ra)]
+if (length(missing_runs)) {
+  stop("R/RA still blank for ", paste(missing_runs, collapse = ", "),
+       ". Fill in data-raw/team_season/", season, ".csv (see data-raw/README.md), ",
+       "then rerun scripts/01_load_team_seasons.R.")
+}
+
+teams <- raw |>
+  add_pythag() |>
+  dplyr::left_join(kbo_teams, by = c("team_code" = "code")) |>
+  dplyr::arrange(dplyr::desc(luck_w))
+
+luckiest   <- teams[1, ]
+unluckiest <- teams[nrow(teams), ]
+more_fewer <- function(x) if (x >= 0) "more" else "fewer"
+wins_txt   <- function(x) sprintf("%.1f", abs(x))
+caption    <- paste0(
+  "Pythagenpat expectation (exponent = ((RS+RA)/G)^0.287), draws excluded as in KBO standings. ",
+  "Data: KBO team records; standings via Wikipedia (CC BY-SA)."
+)
+```
+
+## The `r season` answer
+
+**`r unluckiest$team`** (`r unluckiest$team_ko_full`) won
+**`r wins_txt(unluckiest$luck_w)` `r more_fewer(unluckiest$luck_w)`** games than
+its runs scored and allowed predict. At the other end,
+**`r luckiest$team`** won `r wins_txt(luckiest$luck_w)`
+`r more_fewer(luckiest$luck_w)` than expected.
+
+## The method
+
+Teams that outscore their opponents win, and the relationship is steady
+enough to predict a team's winning percentage from runs alone:
+
+$$\text{expected win\%} = \frac{RS^x}{RS^x + RA^x}$$
+
+The exponent $x$ comes from Pythagenpat, which raises it in higher-scoring
+leagues. KBO teams combined for about
+`r round(mean((teams$r + teams$ra) / teams$g), 1)` runs per game in `r season`, so
+$x \approx$ `r sprintf("%.2f", mean(teams$exponent))`. KBO standings
+ignore draws, so expected wins are spread over decisions (W + L), not all
+`r teams$g[1]` games.
+
+**Luck = actual wins − expected wins.**
+
+```{r}
+#| label: fig-luck
+#| fig-width: 13.33
+#| fig-height: 7.5
+plot_df <- teams |>
+  dplyr::mutate(
+    team = stats::reorder(team, luck_w),
+    side = ifelse(luck_w >= 0, "lucky", "unlucky")
+  )
+
+p_luck <- ggplot(plot_df, aes(y = team)) +
+  geom_segment(
+    aes(x = x_w, xend = w, yend = team, colour = side),
+    linewidth = 1.3,
+    arrow = arrow(length = unit(9, "pt"), type = "closed")
+  ) +
+  geom_point(aes(x = x_w), colour = kbo_colors[["neutral"]], size = 3.8) +
+  geom_text(
+    aes(x = w, label = sprintf("%+.1f", luck_w), colour = side,
+        hjust = ifelse(luck_w >= 0, -0.4, 1.4)),
+    size = 5.5, fontface = "bold", family = kbo_font()
+  ) +
+  scale_colour_manual(values = kbo_colors[c("lucky", "unlucky")], guide = "none") +
+  scale_x_continuous(expand = expansion(mult = 0.1)) +
+  labs(
+    title    = sprintf("%s won %s %s games than their runs predict",
+                       unluckiest$team, wins_txt(unluckiest$luck_w),
+                       more_fewer(unluckiest$luck_w)),
+    subtitle = sprintf("%d KBO regular season. Grey dot = expected wins, arrow tip = actual wins.", season),
+    x = "Wins", y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = rel(1.1)))
+
+p_luck
+invisible(save_kbo_plot(p_luck, sprintf("%d-pythag-luck.png", season), dir = fig_dir))
+```
+
+```{r}
+#| label: fig-scatter
+#| fig-width: 13.33
+#| fig-height: 7.5
+lims <- range(c(teams$win_pct, teams$x_win_pct)) + c(-0.02, 0.02)
+
+p_scatter <- ggplot(teams, aes(x = x_win_pct, y = win_pct)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_point(aes(colour = ifelse(luck_w >= 0, "lucky", "unlucky")), size = 4.5) +
+  ggrepel::geom_text_repel(aes(label = team), family = kbo_font(), size = 5,
+                           seed = 1, box.padding = 0.6, min.segment.length = 0.3) +
+  annotate("text", x = lims[1], y = lims[2], hjust = 0, vjust = 1, size = 5,
+           colour = kbo_colors[["lucky"]], family = kbo_font(),
+           label = "Above the line: won more than runs predict") +
+  annotate("text", x = lims[2], y = lims[1], hjust = 1, vjust = 0, size = 5,
+           colour = kbo_colors[["unlucky"]], family = kbo_font(),
+           label = "Below the line: won fewer") +
+  scale_colour_manual(values = kbo_colors[c("lucky", "unlucky")], guide = "none") +
+  scale_x_continuous(labels = fmt_rate, limits = lims) +
+  scale_y_continuous(labels = fmt_rate, limits = lims) +
+  labs(
+    title    = "Expected vs actual winning percentage",
+    subtitle = sprintf("%d KBO regular season. Distance from the dashed line is luck.", season),
+    x = "Expected win% (from runs)", y = "Actual win%", caption = caption
+  ) +
+  theme_kbo()
+
+p_scatter
+invisible(save_kbo_plot(p_scatter, sprintf("%d-pythag-scatter.png", season), dir = fig_dir))
+```
+
+## The full table
+
+```{r}
+#| label: tbl-luck
+max_luck <- max(abs(teams$luck_w))
+
+teams |>
+  dplyr::transmute(
+    Team = team, `팀` = team_ko,
+    Record = sprintf("%d-%d-%d", w, l, d),
+    RS = r, RA = ra, `Run diff` = run_diff,
+    `Win%` = win_pct, `Exp. win%` = x_win_pct,
+    `Exp. W` = x_w, Luck = luck_w
+  ) |>
+  gt::gt() |>
+  gt::fmt(columns = c(`Win%`, `Exp. win%`), fns = fmt_rate) |>
+  gt::fmt_number(columns = `Exp. W`, decimals = 1) |>
+  gt::fmt_number(columns = Luck, decimals = 1, force_sign = TRUE) |>
+  gt::fmt_number(columns = `Run diff`, decimals = 0, force_sign = TRUE) |>
+  gt::data_color(
+    columns = Luck, method = "numeric",
+    palette = c(kbo_colors[["unlucky"]], "white", kbo_colors[["lucky"]]),
+    domain = c(-max_luck, max_luck)
+  ) |>
+  gt::cols_align("center", columns = -Team) |>
+  gt::tab_source_note(caption)
+```
+
+## Before calling it "luck"
+
+- **A few wins either way is normal noise.** In MLB, the typical gap
+  between actual and Pythagorean wins is around ±4 games over a season.
+  Treat anything smaller than that as noise, not a story.
+- **The gap usually comes from close games.** Winning a lot of one-run
+  games, losing blowouts, and bullpen timing all push a team off its
+  expected record. Checking that needs game-by-game scores, which this
+  report doesn't use yet.
+- **It rarely carries over.** Teams far above their Pythagorean record
+  tend to fall back toward it the next year. Comparing several KBO seasons
+  would test that.
+- **Ten teams is a small sample.** The exponent here is the Pythagenpat
+  default. With more seasons loaded, `fit_pythag_exponent()` can estimate a
+  KBO-specific one.
+
+Charts are saved at 1920×1080 in `figures/`.

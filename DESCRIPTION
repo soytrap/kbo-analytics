@@ -1,0 +1,28 @@
+Type: project
+Package: kboanalytics
+Title: KBO baseball analysis in R
+Version: 0.1.0
+Description: Question-driven KBO analysis. Data lives in DuckDB, analyses
+    are Quarto reports, and charts are exported at 1920x1080 for video.
+    This file only lists the packages the project uses, so renv knows
+    what to install. It is not an installable package.
+Imports:
+    cli,
+    DBI,
+    dplyr,
+    duckdb,
+    ggplot2,
+    ggrepel,
+    gt,
+    here,
+    knitr,
+    purrr,
+    ragg,
+    readr,
+    rmarkdown,
+    scales,
+    systemfonts,
+    testthat,
+    tibble,
+    tidyverse,
+    withr
