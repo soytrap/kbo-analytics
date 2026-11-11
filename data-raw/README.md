@@ -37,12 +37,14 @@ One row per team per season. Columns:
 | `r` | Runs scored (타자 기록의 R / 득점) |
 | `ra` | Runs allowed (투수 기록의 R / 실점, all runs, not just earned) |
 
-### 2025: what still needs filling in
+### 2025: complete
 
-- **W/L/D:** done. Taken from Wikipedia's
+- **W/L/D:** from Wikipedia's
   [2025 KBO League season](https://en.wikipedia.org/wiki/2025_KBO_League_season)
   final standings (CC BY-SA 4.0), which cite KBO's TeamRankDaily page.
-- **R and RA:** blank. Copy them from KBO's team record pages in your browser:
+- **R and RA:** from the user's screenshots of KBO's team record pages
+  (2026-11-11). Both sum to 6,813, matching the 합계 row. For another
+  season, the same pages are:
   - Runs scored: 기록실 → 팀기록 → 타자 → the **R** column
     (https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx, set the season to 2025)
   - Runs allowed: 기록실 → 팀기록 → 투수 → the **R** column, not ER
@@ -93,3 +95,27 @@ from Wikipedia (20–31 pitchers a season). What's left:
 
 The checks catch typos: the ERA must match ER and IP, SO + BB + HBP can't
 exceed batters faced, and GS can't exceed G.
+
+### 2025 rows
+
+Entered from the user's screenshot of a 2025 foreign-pitcher table
+(2026-11-11): G, SO and ERA only. IP, BF, BB, HBP, HR and ER still need
+the player's KBO record page. `released` is blank for 2025; fill it in for
+pitchers let go mid-season. "데이비슨(1991)" on NC is Matt Davidson, a first
+baseman who pitched once, so he's left out. Rows marked `English name by
+Claude, verify` had their English name supplied from Claude's knowledge.
+감보아 and 가라비토 need an English name.
+
+## league_season/kbo_league_pitching.csv
+
+One row per season: the league total (합계) row of KBO's team pitching
+table (기록실 → 팀기록 → 투수). Columns: `season, bf, ip, h, hr, bb, hbp,
+so, r, er, era_listed`.
+
+`bf` (batters faced) isn't on the pitching table. Take the league **PA**
+from the team batting table (기록실 → 팀기록 → 타자, 합계 row); every
+plate appearance is a batter faced. The two tables' H, HR and R totals
+should also agree, which is a free typo check.
+
+The load script checks that ERA matches ER and IP, SO + BB + HBP ≤ BF, and
+ER ≤ R. 2025 is entered; 2012–2024 are still to do.

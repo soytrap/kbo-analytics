@@ -407,7 +407,7 @@ season,team_code,name_ko,name_en,mlbam_id,g,gs,ip,bf,so,bb,hbp,hr,er,era_listed,
 2024,KT,윌리엄 쿠에바스,William Cuevas,571035,31,,,,,,,,,4.1,FALSE,wikipedia
 2024,LT,애런 윌커슨,Aaron Wilkerson,658792,,,,,,,,,,,FALSE,wikipedia
 2024,LT,찰리 반즈,Charlie Barnes,656212,,,,,,,,,,,FALSE,wikipedia
-2025,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,,,,,,,,5.4,TRUE,wikipedia
+2025,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,,,60,,,,,5.4,TRUE,wikipedia
 2020,HH,워릭 서폴드,Warwick Saupold,599683,,,,,,,,,,,FALSE,wikipedia-season-page
 2020,HH,채드 벨,Chad Bell,518445,,,,,,,,,,,TRUE,wikipedia-season-page
 2020,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,FALSE,wikipedia-season-page
@@ -492,3 +492,30 @@ season,team_code,name_ko,name_en,mlbam_id,g,gs,ip,bf,so,bb,hbp,hr,er,era_listed,
 2023,OB,딜런 파일,Dylan File,,,,,,,,,,,,TRUE,"wikipedia-season-page; role by Claude, verify"
 2023,WO,이언 매키니,Ian McKinney,,,,,,,,,,,,FALSE,"wikipedia-season-page; role by Claude, verify"
 2024,OB,조던 발라조빅,Jordan Balazovic,,,,,,,,,,,,FALSE,"wikipedia-season-page; role by Claude, verify"
+2025,NC,라일리 톰슨,Riley Thompson,,30,,,,216,,,,,3.45,,"user screenshot 2025; English name by Claude, verify"
+2025,HH,코디 폰세,Cody Ponce,,29,,,,252,,,,,1.89,,"user screenshot 2025; English name by Claude, verify"
+2025,HH,라이언 와이스,Ryan Weiss,680802,30,,,,207,,,,,2.87,,user screenshot 2025
+2025,SS,아리엘 후라도,Ariel Jurado,642558,30,,,,142,,,,,2.60,,user screenshot 2025
+2025,LG,요니 치리노스,Yonny Chirinos,,30,,,,137,,,,,3.31,,"user screenshot 2025; English name by Claude, verify"
+2025,SK,드류 앤더슨,Drew Anderson,623454,30,,,,245,,,,,2.25,,user screenshot 2025
+2025,HT,아담 올러,Adam Oller,,26,,,,169,,,,,3.62,,"user screenshot 2025; English name by Claude, verify"
+2025,SK,미치 화이트,Mitch White,,24,,,,137,,,,,2.87,,"user screenshot 2025; English name by Claude, verify"
+2025,OB,잭 로그,Zach Logue,,30,,,,156,,,,,2.81,,"user screenshot 2025; English name by Claude, verify"
+2025,LT,터커 데이비슨,Tucker Davidson,,22,,,,119,,,,,3.65,,"user screenshot 2025; English name by Claude, verify"
+2025,KT,엔마누엘 데 헤수스,Enmanuel De Jesus,646241,32,,,,165,,,,,3.96,,user screenshot 2025
+2025,OB,콜 어빈,Cole Irvin,,28,,,,128,,,,,4.48,,"user screenshot 2025; English name by Claude, verify"
+2025,HT,제임스 네일,James Naile,664942,27,,,,152,,,,,2.25,,user screenshot 2025
+2025,WO,라울 알칸타라,Raúl Alcántara,593417,19,,,,92,,,,,3.27,,user screenshot 2025
+2025,NC,로건 앨런,Logan Allen,,32,,,,149,,,,,4.53,,"user screenshot 2025; English name by Claude, verify"
+2025,LT,감보아,,,19,,,,117,,,,,3.58,,user screenshot 2025; add English name
+2025,LG,앤더스 톨허스트,Anders Tolhurst,,8,,,,45,,,,,2.86,,"user screenshot 2025; English name by Claude, verify"
+2025,SS,가라비토,,,15,,,,84,,,,,2.64,,user screenshot 2025; add English name
+2025,LG,엘리에이저 에르난데스,Elieser Hernández,622694,14,,,,73,,,,,4.23,,user screenshot 2025
+2025,WO,케니 로젠버그,Kenny Rosenberg,,13,,,,80,,,,,3.23,,"user screenshot 2025; English name by Claude, verify"
+2025,SS,데니 레예스,Denyi Reyes,660593,10,,,,35,,,,,4.14,,user screenshot 2025
+2025,KT,패트릭 머피,Patrick Murphy,,15,,,,45,,,,,3.12,,"user screenshot 2025; English name by Claude, verify"
+2025,LT,찰리 반즈,Charlie Barnes,656212,8,,,,38,,,,,5.32,,user screenshot 2025
+2025,WO,메르세데스,C.C. Mercedes,,8,,,,41,,,,,4.47,,"user screenshot 2025; English name by Claude, verify"
+2025,LT,빈스 벨라스케즈,Vince Velasquez,,11,,,,28,,,,,8.23,,"user screenshot 2025; English name by Claude, verify"
+2025,LG,코엔 윈,Coen Wynne,,5,,,,8,,,,,7.04,,"user screenshot 2025; English name by Claude, verify"
+2025,WO,라클란 웰스,Lachlan Wells,,4,,,,16,,,,,3.15,,"user screenshot 2025; English name by Claude, verify"
