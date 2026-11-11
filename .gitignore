@@ -16,3 +16,6 @@ analysis/*_files/
 .quarto/
 
 .DS_Store
+
+# Generated to-do list (scripts/04_data_todo.R)
+data-raw/TODO.md
