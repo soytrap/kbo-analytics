@@ -65,6 +65,19 @@ test_that("debut season is the first KBO season, and trades in that year are sum
   expect_equal(d$team_code, "OB/LT")
 })
 
+test_that("rows with 0 games don't set the debut season", {
+  kbo <- dplyr::bind_rows(
+    kbo_row(season = 2014L, team_code = "KT", g = 0L, gs = 0L, bf = 0L, so = 0L,
+            bb = 0L, hbp = 0L, hr = 0L, er = 0L, ip = "0"),
+    kbo_row(season = 2015L, team_code = "KT", g = 17L, gs = 17L, bf = 400L, so = 70L,
+            bb = 30L, hbp = 3L, hr = 10L, er = 50L, ip = "90", era_listed = 5.00)
+  ) |>
+    validate_kbo_pitching()
+  d <- kbo_debuts(kbo)
+  expect_equal(d$debut_season, 2015L)
+  expect_equal(d$bf, 400)
+})
+
 test_that("MLB API splits parse and team-less total rows are dropped", {
   json <- jsonlite::read_json(test_path("fixtures", "mlb_pitching.json"), simplifyVector = FALSE)
   p <- parse_mlb_pitching(json, 123)

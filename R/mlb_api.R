@@ -95,10 +95,15 @@ mlb_free_agents <- function(season) {
     purrr::list_rbind()
 }
 
+# Levels people/search covers. Without sportIds it skips many players who
+# never reached MLB (Lachlan Wells, Ronnie Williams, Coen Wynne).
+# 1 MLB, 11 AAA, 12 AA, 13 High-A, 14 Single-A, 16 Rookie, 17 Winter Leagues.
+mlb_search_sports <- "1,11,12,13,14,16,17"
+
 # English name -> MLB ID, only when the search finds exactly one pitcher.
 # Anything else comes back NA, for a person to resolve by hand.
 mlb_find_pitcher <- function(name_en) {
-  j <- mlb_get("people/search", list(names = name_en))
+  j <- mlb_get("people/search", list(names = name_en, sportIds = mlb_search_sports))
   hits <- purrr::keep(j$people %||% list(), function(p) identical(p$primaryPosition$abbreviation, "P"))
   if (length(hits) == 1) as.integer(hits[[1]]$id) else NA_integer_
 }

@@ -30,7 +30,11 @@ kbo_ids <- kbo |>
     db_kbo |> dplyr::select(season, team_code, name_ko, id_db = mlbam_id, id_source),
     by = c("season", "team_code", "name_ko")
   ) |>
-  dplyr::mutate(mlbam_id = dplyr::coalesce(mlbam_id, id_db))
+  dplyr::mutate(
+    # An ID typed into the CSV since the last 03 run is no longer a name match to check.
+    id_source = dplyr::if_else(!is.na(mlbam_id), "file", id_source),
+    mlbam_id  = dplyr::coalesce(mlbam_id, id_db)
+  )
 
 debuts <- kbo_debuts(kbo_ids)
 feats  <- pre_kbo_features(debuts, pro, people)
@@ -61,8 +65,16 @@ line_items <- function(df) {
   out
 }
 
+# Pitchers someone checked and found no MLB or minor-league record for.
+no_record_path <- here::here("data-raw", "foreign_players", "no_mlb_record.csv")
+no_record <- if (file.exists(no_record_path)) {
+  readr::read_csv(no_record_path, col_types = readr::cols(.default = "c"))
+} else {
+  tibble::tibble(name_ko = character())
+}
+
 no_id <- kbo_ids |>
-  dplyr::filter(season >= study_start, is.na(mlbam_id)) |>
+  dplyr::filter(season >= study_start, is.na(mlbam_id), !name_ko %in% no_record$name_ko) |>
   dplyr::distinct(name_ko, name_en, .keep_all = TRUE) |>
   dplyr::arrange(dplyr::desc(season))
 by_name <- kbo_ids |>
@@ -71,7 +83,18 @@ by_name <- kbo_ids |>
   dplyr::arrange(dplyr::desc(season))
 no_en <- kbo |> dplyr::filter(season >= study_start, is.na(name_en))
 rel_2025 <- kbo |> dplyr::filter(season == 2025, is.na(released))
+# Team-seasons with fewer than two foreign pitchers: Wikipedia's team lists stop
+# early for some clubs (SK's at 2017), so whole seasons can be missing.
+first_season <- c(NC = 2013L, KT = 2015L)
+roster_gaps <- tidyr::expand_grid(season = study_start:2025, team_code = kbo_teams$code) |>
+  dplyr::filter(season >= dplyr::coalesce(unname(first_season[team_code]), study_start)) |>
+  dplyr::left_join(dplyr::count(kbo, season, team_code), by = c("season", "team_code")) |>
+  dplyr::mutate(n = dplyr::coalesce(n, 0L)) |>
+  dplyr::filter(n < 2) |>
+  dplyr::arrange(season, team_code)
+
 league_missing <- setdiff(study_start:2025, league$season)
+league_no_bf <- league$season[league$season >= study_start & is.na(league$bf)]
 
 md <- c(
   "# Data to find",
@@ -85,6 +108,11 @@ md <- c(
   "listed columns from his KBO record page. `kbo_pitching.csv` column ← KBO column:",
   "`ip` ← IP, `bf` ← TBF, `so` ← SO, `bb` ← BB, `hbp` ← HBP, `hr` ← HR, `er` ← ER.",
   "If `g` or `era_listed` is blank, fill those too (← G, ERA).",
+  "",
+  "On koreabaseball.com, search his surname. If nothing comes up, try his first name: the",
+  "KBO registered some players that way (라일리 Thompson, 로건 Allen, 패트릭 Murphy, and",
+  "헤이수스 for Enmanuel De Jesus). Failing that: 기록실 → 선수기록 → 투수, pick the season",
+  "and team, and click his name. Screenshot the 통산기록 tab, with his birth date in view.",
   "",
   sprintf("### Priority 1: %d pitchers with Triple-A history (the model uses these)", nrow(priority1)),
   line_items(priority1),
@@ -102,7 +130,13 @@ md <- c(
   "기록실 → 팀기록 → 투수, 합계 row: IP, H, HR, BB, HBP, SO, R, ER, ERA.",
   "Then 기록실 → 팀기록 → 타자, 합계 row: **PA** goes in `bf`.",
   "",
-  if (length(league_missing)) paste0("- [ ] ", league_missing) else "All done.",
+  if (length(league_missing)) paste0("- [ ] ", league_missing) else NULL,
+  if (length(league_no_bf)) c(
+    sprintf("- [ ] `bf` only, for %s: the **PA** in the 합계 row of 기록실 → 팀기록 → 타자.",
+            paste(league_no_bf, collapse = ", ")),
+    "  (If the pitching table's second page, ▶ next to 기록보기, shows TBF, that works too.)"
+  ) else NULL,
+  if (!length(league_missing) && !length(league_no_bf)) "All done." else NULL,
   "",
   "## 3. MLB IDs to add by hand",
   "",
@@ -111,8 +145,16 @@ md <- c(
   "Pick the one whose birth date and teams fit (birth year is on the player's KBO page).",
   "Put the number in `mlbam_id` on **every** row of that player.",
   "",
+  "mlb.com's search box finds news, not every player. If you can't find someone, try",
+  "his other surname (C.C. Mercedes is Cristopher Crisostomo), then ask Claude to search",
+  "MLB's player database. If he's not there either (he came from Japan or Taiwan, say),",
+  "add him to `data-raw/foreign_players/no_mlb_record.csv` and he drops off this list.",
+  "He stays out of the model, which needs a US record.",
+  "",
   if (nrow(no_id)) sprintf("- [ ] %s · %s (%d %s)", no_id$name_ko, dplyr::coalesce(no_id$name_en, "English name unknown"),
                            no_id$season, no_id$team_code) else "All done.",
+  if (nrow(no_record)) c("", sprintf("Checked, no MLB record (%d): %s", nrow(no_record),
+                                     paste(no_record$name_ko, collapse = ", "))) else NULL,
   "",
   "## 4. MLB IDs matched by name: check each one",
   "",
@@ -131,6 +173,14 @@ md <- c(
     "- [ ] 2025 `released`: TRUE for each pitcher his club let go mid-season, FALSE otherwise:",
     paste0("  ", paste(rel_2025$name_ko, collapse = ", "))
   ) else NULL,
+  "",
+  "## 6. Team-seasons that may be missing pitchers",
+  "",
+  "These have fewer than two foreign pitchers in `kbo_pitching.csv`. Wikipedia's team lists",
+  "stop early for some clubs. On koreabaseball.com: 기록실 → 선수기록 → 투수, pick the season",
+  "and team, and screenshot the 통산기록 page of any foreign pitcher not already listed.",
+  "",
+  if (nrow(roster_gaps)) sprintf("- [ ] %d %s (%d listed)", roster_gaps$season, roster_gaps$team_code, roster_gaps$n) else "None.",
   ""
 )
 
@@ -138,5 +188,6 @@ out_path <- here::here("data-raw", "TODO.md")
 writeLines(md, out_path, useBytes = TRUE)
 cli::cli_alert_success(paste(
   "Wrote {.path {out_path}}: {nrow(priority1)} priority-1 stat lines, {nrow(priority2)} priority-2,",
-  "{length(league_missing)} league season{?s}, {nrow(no_id)} ID{?s} to add, {nrow(by_name)} ID{?s} to check."
+  "{length(league_missing)} league season{?s} missing, {length(league_no_bf)} without bf,",
+  "{nrow(no_id)} ID{?s} to add, {nrow(by_name)} ID{?s} to check."
 ))

@@ -92,9 +92,12 @@ validate_kbo_pitching <- function(df, source = "kbo_pitching") {
 }
 
 # A pitcher's first KBO season (any team). Players without an MLB ID are
-# keyed by their Korean name.
+# keyed by their Korean name. Rows recorded with 0 games don't count: a
+# player signed and released before pitching, KT's 2014 Futures League
+# year, or the earlier team in a combined mid-season line.
 kbo_debuts <- function(kbo) {
   kbo |>
+    dplyr::filter(is.na(g) | g > 0) |>
     dplyr::mutate(player_key = dplyr::coalesce(as.character(mlbam_id), name_ko)) |>
     dplyr::group_by(player_key) |>
     dplyr::mutate(debut_season = min(season)) |>
