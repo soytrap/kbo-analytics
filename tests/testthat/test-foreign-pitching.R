@@ -65,6 +65,15 @@ test_that("debut season is the first KBO season, and trades in that year are sum
   expect_equal(d$team_code, "OB/LT")
 })
 
+test_that("an unknown release flag stays unknown in the debut", {
+  d <- kbo_debuts(validate_kbo_pitching(kbo_row(released = NA)))
+  expect_true(is.na(d$released))
+  two <- dplyr::bind_rows(kbo_row(team_code = "OB", released = NA),
+                          kbo_row(team_code = "LT", released = TRUE)) |>
+    validate_kbo_pitching()
+  expect_true(kbo_debuts(two)$released)
+})
+
 test_that("rows with 0 games don't set the debut season", {
   kbo <- dplyr::bind_rows(
     kbo_row(season = 2014L, team_code = "KT", g = 0L, gs = 0L, bf = 0L, so = 0L,
@@ -86,6 +95,17 @@ test_that("MLB API splits parse and team-less total rows are dropped", {
   aaa <- p[p$level == "AAA", ]
   expect_equal(aaa$outs, 422L)
   expect_equal(aaa$so, 135)
+})
+
+test_that("Mexican League seasons filed under AAA get their own level", {
+  json <- jsonlite::read_json(test_path("fixtures", "mlb_pitching.json"), simplifyVector = FALSE)
+  lmb <- json$stats[[1]]$splits[[1]]
+  lmb$league <- list(id = 125L, name = "Mexican League")
+  lmb$team$name <- "Sultanes de Monterrey"
+  json$stats[[1]]$splits <- c(json$stats[[1]]$splits, list(lmb))
+  p <- parse_mlb_pitching(json, 123)
+  expect_equal(sum(p$level == "AAA"), 1)
+  expect_equal(p$level[p$team == "Sultanes de Monterrey"], "LMB")
 })
 
 test_that("a player with no MLB or minor-league pitching gives zero rows", {

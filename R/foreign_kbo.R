@@ -111,7 +111,8 @@ kbo_debuts <- function(kbo) {
       team_code  = paste(unique(team_code), collapse = "/"),
       dplyr::across(c(g, gs, outs, bf, so, bb, hbp, hr, er), ~ sum(.x)),
       era_listed = if (dplyr::n() == 1) dplyr::first(era_listed) else NA_real_,
-      released   = any(released %in% TRUE),
+      # Unknown stays unknown: only a row marked TRUE or FALSE settles it.
+      released   = if (any(released %in% TRUE)) TRUE else if (all(is.na(released))) NA else FALSE,
       .groups = "drop"
     )
 }

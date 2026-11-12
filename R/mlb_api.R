@@ -24,17 +24,24 @@ ip_to_outs <- function(ip) {
 # One row per player, season, level and team. The API also returns total
 # rows without a team (multi-team or all-levels sums); those are dropped so
 # nothing is counted twice.
+# MLB files the Mexican League (LMB) under sport 11, "AAA", through 2020.
+# It's an independent league with a very different run environment, so
+# its seasons get their own level and stay out of the Triple-A features.
+mexican_league_id <- 125L
+
 parse_mlb_pitching <- function(json, mlbam_id) {
   # Players with no MLB/MiLB pitching at all come back with an empty "stats".
   splits <- purrr::pluck(json, "stats", 1, "splits", .default = list())
   purrr::map(splits, function(s) {
     if (is.null(s$team)) return(NULL)
     st <- s$stat
+    league_id <- as.integer(s$league$id %||% NA_integer_)
     tibble::tibble(
       mlbam_id = as.integer(mlbam_id),
       season   = as.integer(s$season),
       sport_id = as.integer(s$sport$id),
-      level    = json_chr(s$sport$abbreviation),
+      level    = if (identical(league_id, mexican_league_id)) "LMB" else json_chr(s$sport$abbreviation),
+      league   = json_chr(s$league$name),
       team     = json_chr(s$team$name),
       g        = json_num(st$gamesPlayed),
       gs       = json_num(st$gamesStarted),
