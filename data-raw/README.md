@@ -66,6 +66,7 @@ The foreign-pitcher study (`docs/foreign-pitcher-study.md`).
 | `roster_wikipedia.csv` | `scripts/02_seed_foreign_roster.R`, from Korean Wikipedia's ten "외국인 선수 목록" pages (CC BY-SA 4.0) plus Wikidata | No. It's rebuilt on every run |
 | `moves_wikipedia.csv` | Same script, from the "<year>년 KBO 리그" season pages (2020–2024): new, re-signed and not-re-signed players, mid-season signings, and releases with reasons | No. It's rebuilt on every run |
 | `kbo_pitching.csv` | Created by the same script, then **yours**. Reruns only append rows Wikipedia has that your file lacks. Existing rows are never changed | Yes. This is the study's KBO data |
+| `no_mlb_record.csv` | By hand: pitchers checked and found to have no MLB or minor-league record, so `scripts/04_data_todo.R` stops asking for their ID | Yes. Add a row when a search comes up empty |
 
 `source` says where a row came from: `wikipedia` (team pages),
 `wikipedia-season-page`, or `...; role by Claude, verify` for the four
@@ -93,6 +94,62 @@ from Wikipedia (20–31 pitchers a season). What's left:
    `153.1`.
 3. Set `released` to TRUE if the club let him go during the season.
 
+### What the KBO player pages taught us (2026-11-11)
+
+- **Some players are registered by first name:** 라일리 (Thompson), 로건
+  (Allen), 패트릭 (Murphy), 코너 (Seabold), 태너 (Tully), 딜런 (File), and
+  헤이수스 for Enmanuel De Jesus.
+- **A mid-season team change shows as one combined line** under the final
+  team. Dykhoff's 2019 (SK, then 롯데) is one 29-game line listed under 롯데.
+  The full season goes in the final team's row. The earlier team's row, if
+  there is one, gets zeros (Widener's 2023 NC row), so the season isn't counted
+  twice.
+- **Wikipedia's team lists stop early for some clubs** (SK's at 2017, LG's
+  and 두산's at 2018), so whole team-seasons were missing. Rows found on KBO
+  pages are added with `source` starting `added`. `scripts/04_data_todo.R`
+  lists team-seasons with fewer than two foreign pitchers.
+- **Where Wikipedia and the KBO disagree, the KBO page wins** (Sulser 2023,
+  Barnes 2022), and `source` records both.
+
+### KBO Encyclopedia 2015 (기록대백과)
+
+The 2012–2014 lines come from the KBO's own record book, *KBO ENCYCLOPEDIA
+2015*: a PDF the user converted to Markdown, read locally. It isn't kept in
+this repo. Its 2012 league totals match `kbo_league_pitching.csv` exactly. The
+pitchers were matched by English name and exact birth date (Chris Seddon's
+differs by two months between the KBO and MLB, and `source` notes it). Every
+line passed the ERA and batters-faced checks.
+
+Five pitchers aren't in it and got a zero line (`g` = 0):
+- **Released before pitching a KBO game:** Graman (KIA 2012), Richmond
+  (롯데 2013), Slaten (SK 2013).
+- **KT's 2014 Futures League year:** Loree and Sisco.
+
+`kbo_debuts()` ignores rows with 0 games, so these don't set a debut.
+
+### When you can't find a pitcher's MLB ID
+
+mlb.com's search box finds news and videos, and often misses players who
+never reached the majors. MLB's player database, which the scripts use, does
+cover minor leaguers. `mlb_find_pitcher()` searches it with the minor
+leagues included. When it finds two pitchers with the same name (two Mitch
+Whites, two Logan Allens), it returns nothing. In that case, pick the one
+whose birth date matches and whose minor-league or MLB seasons stop when the
+KBO career starts.
+
+Try other names before giving up. Latin American players often appear
+under a different surname. C.C. Mercedes is "Cristopher Crisostomo" in MLB's
+database (ID 608571). His Baseball-Reference register ID, `crisos000chr`,
+gave it away: those IDs start with the first letters of the surname. Reading
+Baseball-Reference in a browser is fine for checking who someone is. Don't
+script it, because it blocks automated requests.
+
+A pitcher who truly has no record in MLB's database pitched only in Japan,
+Taiwan, independent leagues or Australia, never in the US-affiliated minors.
+There's no US record for the model to learn from, so add him to
+`no_mlb_record.csv` and leave `mlbam_id` blank. The study plan already sets
+these pitchers aside to analyze separately.
+
 The checks catch typos: the ERA must match ER and IP, SO + BB + HBP can't
 exceed batters faced, and GS can't exceed G.
 
@@ -104,7 +161,10 @@ the player's KBO record page. `released` is blank for 2025; fill it in for
 pitchers let go mid-season. "데이비슨(1991)" on NC is Matt Davidson, a first
 baseman who pitched once, so he's left out. Rows marked `English name by
 Claude, verify` had their English name supplied from Claude's knowledge.
-감보아 and 가라비토 need an English name.
+Rows marked `English name and MLB ID checked against MLB Stats API` were
+matched on 2026-11-11 by name, birth date and a US record that stops when
+the KBO career starts. C.C. Mercedes (메르세데스) is listed there as
+Cristopher Crisostomo.
 
 ## league_season/kbo_league_pitching.csv
 
@@ -118,4 +178,10 @@ plate appearance is a batter faced. The two tables' H, HR and R totals
 should also agree, which is a free typo check.
 
 The load script checks that ERA matches ER and IP, SO + BB + HBP ≤ BF, and
-ER ≤ R. 2025 is entered; 2012–2024 are still to do.
+ER ≤ R.
+
+2012–2025 are entered from the user's screenshots of the team pitching
+table (2026-11-11). For every season, the team rows add up to the 합계 row
+in every column, and the ERA matches ER and IP. `bf` is the batting
+table's 합계 PA. The team PAs add up to it, and the batting table's R, H and
+HR totals equal the pitching table's.

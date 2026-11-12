@@ -145,7 +145,7 @@ republish the raw tables, and get permission before any monetized use.
 | # | Milestone | Who | Status |
 |---|---|---|---|
 | 1 | Roster 2010–2025 (Wikipedia team and season pages, plus a 2025 table from the user), MLB IDs, MLB/MiLB history in DuckDB, entry CSV with checks | Claude | **Done** (2026-11-11): 236 debuts since 2010, 180 with Triple-A history |
-| 2 | Fill debut-season lines (IP, BF, SO, BB, HBP, HR, ER); league pitching totals for 2012–2024 (2025 done) | You, about 3–4 hours | Next |
+| 2 | Fill debut-season lines (IP, BF, SO, BB, HBP, HR, ER); league pitching totals for 2012–2025 | You and Claude | **Done** (2026-11-12): league totals 2012–2025; 160 debuts with a full KBO line and 100+ Triple-A batters faced. Sources: KBO player pages (screenshots) and the KBO Encyclopedia 2015 |
 | 3 | First-look report: AAA K-BB% vs KBO K-BB%, and release rate by profile | | |
 | 4 | Model with time-split validation | | |
 | 5 | Statcast stuff features: does stuff add predictive value? | | |

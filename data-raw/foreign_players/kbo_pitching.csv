@@ -175,347 +175,356 @@ season,team_code,name_ko,name_en,mlbam_id,g,gs,ip,bf,so,bb,hbp,hr,er,era_listed,
 2011,SS,저스틴 저마노,Justin Germano,430683,8,,,,,,,,,2.78,FALSE,wikipedia
 2011,SS,카도쿠라 켄,Ken Kadokura,,16,,,,,,,,,4.07,TRUE,wikipedia
 2011,WO,브랜든 나이트,Brandon Knight,150284,30,,,,,,,,,4.7,FALSE,wikipedia
-2012,HH,데니 바티스타,Denny Bautista,429714,44,,,,,,,,,3.56,FALSE,wikipedia
-2012,HH,브라이언 배스,Brian Bass,430654,2,,,,,,,,,48.6,TRUE,wikipedia
-2012,HH,션 헨,Sean Henn,430675,14,,,,,,,,,8.4,TRUE,wikipedia
-2012,HT,알렉스 그라만,Alex Graman,407800,,,,,,,,,,,TRUE,wikipedia
-2012,HT,앤서니 르루,Anthony Lerew,434679,32,,,,,,,,,3.83,FALSE,wikipedia
-2012,HT,헨리 소사,Henry Sosa,464400,,,,,,,,,,3.54,FALSE,wikipedia
-2012,HT,호라시오 라미레스,Horacio Ramírez,400141,10,,,,,,,,,3.86,TRUE,wikipedia
-2012,LG,레다메스 리즈,Radhames Liz,467785,32,,,,,,,,,3.69,FALSE,wikipedia
-2012,LG,벤자민 주키치,Ben Jukich,502308,30,,,,,,,,,3.45,FALSE,wikipedia
-2012,LT,라이언 사도스키,Ryan Sadowski,455961,29,,,,,,,,,4.32,FALSE,wikipedia
-2012,LT,쉐인 유먼,Shane Youman,456558,29,,,,,,,,,2.55,FALSE,wikipedia
-2012,OB,더스틴 니퍼트,Dustin Nippert,430962,29,,,,,,,,,3.2,FALSE,wikipedia
-2012,OB,스콧 프록터,Scott Proctor,429984,57,,,,,,,,,1.79,FALSE,wikipedia
-2012,SK,데이브 부시,Dave Bush,433657,17,,,,,,,,,4.43,FALSE,wikipedia
-2012,SK,마리오 산티아고,Mario Santiago,489289,18,,,,,,,,,3.4,FALSE,wikipedia
-2012,SK,아킬리노 로페스,Aquilino López,425658,5,,,,,,,,,3.86,TRUE,wikipedia
-2012,SS,미치 탈보트,Mitch Talbot,452676,25,,,,,,,,,3.97,FALSE,wikipedia
-2012,SS,브라이언 고든,Brian Gordon,430950,25,,,,,,,,,3.94,FALSE,wikipedia
-2012,WO,브랜든 나이트,Brandon Knight,150284,30,,,,,,,,,2.2,FALSE,wikipedia
-2012,WO,앤디 밴 헤켄,Andy Van Hekken,407843,28,,,,,,,,,3.28,FALSE,wikipedia
-2013,HH,대나 이브랜드,Dana Eveland,445968,32,,,,,,,,,5.54,FALSE,wikipedia
-2013,HH,데니 바티스타,Denny Bautista,429714,29,,,,,,,,,4.2,FALSE,wikipedia
-2013,HT,듀웨인 빌로우,Duane Below,502102,11,,,,,,,,,4.02,FALSE,wikipedia
-2013,HT,앤서니 르루,Anthony Lerew,434679,30,,,,,,,,,4.5,TRUE,wikipedia
-2013,HT,헨리 소사,Henry Sosa,464400,29,,,,,,,,,5.47,FALSE,wikipedia
-2013,LG,레다메스 리즈,Radhames Liz,467785,32,,,,,,,,,3.06,FALSE,wikipedia
-2013,LG,벤자민 주키치,Ben Jukich,502308,15,,,,,,,,,6.3,FALSE,wikipedia
-2013,LT,쉐인 유먼,Shane Youman,456558,31,,,,,,,,,3.54,FALSE,wikipedia
-2013,LT,스콧 리치먼드,Scott Richmond,446341,,,,,,,,,,,TRUE,wikipedia
-2013,LT,크리스 옥스프링,Chris Oxspring,430684,30,,,,,,,,,3.29,FALSE,wikipedia
-2013,NC,아담 윌크,Adam Wilk,573244,17,,,,,,,,,4.12,TRUE,wikipedia
-2013,NC,에릭 해커,Eric Hacker,459345,27,,,,,,,,,3.63,FALSE,wikipedia
-2013,NC,찰리 쉬렉,Charlie Shirek,457654,29,,,,,,,,,2.48,FALSE,wikipedia
-2013,OB,개릿 올슨,Garrett Olson,457796,10,,,,,,,,,6.52,TRUE,wikipedia
-2013,OB,더스틴 니퍼트,Dustin Nippert,430962,19,,,,,,,,,3.58,FALSE,wikipedia
-2013,OB,데릭 핸킨스,Derek Hankins,458534,12,,,,,,,,,6.23,FALSE,wikipedia
-2013,SK,더그 슬래튼,Doug Slaten,460657,,,,,,,,,,,TRUE,wikipedia
-2013,SK,조조 레이예스,Jo-Jo Reyes,457456,30,,,,,,,,,4.84,FALSE,wikipedia
-2013,SK,크리스 세든,Chris Seddon,434629,30,,,,,,,,,2.98,FALSE,wikipedia
-2013,SS,릭 반덴허크,Rick van den Hurk,462995,24,,,,,,,,,3.95,FALSE,wikipedia
-2013,SS,아네우리 로드리게스,Aneury Rodríguez,444553,11,,,,,,,,,4.4,TRUE,wikipedia
-2013,SS,에스마일린 카리다드,Esmailin Caridad,534428,3,,,,,,,,,27,FALSE,wikipedia
-2013,WO,브랜든 나이트,Brandon Knight,150284,30,,,,,,,,,4.43,FALSE,wikipedia
-2013,WO,앤디 밴 헤켄,Andy Van Hekken,407843,29,,,,,,,,,3.73,FALSE,wikipedia
-2014,HH,라이언 타투스코,Ryan Tatusko,519338,14,,,,,,,,,7.07,TRUE,wikipedia
-2014,HH,앤드루 앨버스,Andrew Albers,452027,28,,,,,,,,,5.89,FALSE,wikipedia
-2014,HH,케일럽 클레이,Caleb Clay,502175,10,,,,,,,,,8.33,TRUE,wikipedia
-2014,HT,D.J. 홀튼,D. J. Houlton,434885,17,,,,,,,,,4.8,TRUE,wikipedia
-2014,HT,저스틴 토마스,Justin Thomas,476206,10,,,,,,,,,4.44,FALSE,wikipedia
-2014,HT,하이로 어센시오,Jairo Asencio,446003,46,,,,,,,,,4.05,FALSE,wikipedia
-2014,KT,마이크 로리,Mike Loree,518951,,,,,,,,,,,FALSE,wikipedia
-2014,KT,앤드루 시스코,Andrew Sisco,434878,,,,,,,,,,,FALSE,wikipedia
-2014,LG,에버렛 티포드,Everett Teaford,501870,20,,,,,,,,,5.24,FALSE,wikipedia
-2014,LG,코리 리오단,Cory Riordan,476225,28,,,,,,,,,3.96,FALSE,wikipedia
-2014,LT,쉐인 유먼,Shane Youman,456558,28,,,,,,,,,5.93,FALSE,wikipedia
-2014,LT,크리스 옥스프링,Chris Oxspring,430684,32,,,,,,,,,4.2,FALSE,wikipedia
-2014,NC,에릭 해커,Eric Hacker,459345,30,,,,,,,,,4.01,FALSE,wikipedia
-2014,NC,찰리 쉬렉,Charlie Shirek,457654,28,,,,,,,,,3.81,FALSE,wikipedia
-2014,NC,테드 웨버,Thad Weber,519403,24,,,,,,,,,4.58,FALSE,wikipedia
-2014,OB,더스틴 니퍼트,Dustin Nippert,430962,30,,,,,,,,,3.81,FALSE,wikipedia
-2014,OB,유네스키 마야,Yunesky Maya,493337,11,,,,,,,,,4.86,FALSE,wikipedia
-2014,OB,크리스 볼스테드,Chris Volstad,458690,17,,,,,,,,,6.21,TRUE,wikipedia
-2014,SK,로스 울프,Ross Wolf,448693,23,,,,,,,,,4.85,TRUE,wikipedia
-2014,SK,조조 레이예스,Jo-Jo Reyes,457456,13,,,,,,,,,6.55,TRUE,wikipedia
-2014,SK,트레비스 밴와트,Travis Banwart,518432,11,,,,,,,,,3.11,FALSE,wikipedia
-2014,SS,J.D. 마틴,J. D. Martin,455605,23,,,,,,,,,4.78,FALSE,wikipedia
-2014,SS,릭 반덴허크,Rick van den Hurk,462995,25,,,,,,,,,3.18,FALSE,wikipedia
-2014,WO,브랜든 나이트,Brandon Knight,150284,6,,,,,,,,,5.52,TRUE,wikipedia
-2014,WO,앤디 밴 헤켄,Andy Van Hekken,407843,31,,,,,,,,,3.73,FALSE,wikipedia
-2014,WO,헨리 소사,Henry Sosa,464400,20,,,,,,,,,4.61,FALSE,wikipedia
+2012,HH,데니 바티스타,Denny Bautista,429714,44,10,86,375,110,52,12,7,34,3.56,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1980-08-23)
+2012,HH,브라이언 배스,Brian Bass,430654,2,1,1 2/3,15,1,1,1,1,9,48.60,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-01-06)
+2012,HH,션 헨,Sean Henn,430675,14,1,15,73,19,6,0,2,14,8.40,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1981-04-23)
+2012,HT,알렉스 그라만,Alex Graman,407800,0,0,0,0,0,0,0,0,0,,TRUE,wikipedia; zero line: signed but released before pitching a KBO game (not in KBO Encyclopedia 2015)
+2012,HT,앤서니 르루,Anthony Lerew,434679,32,27,171 2/3,745,94,67,7,15,73,3.83,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-28)
+2012,HT,헨리 소사,Henry Sosa,464400,23,23,147 1/3,614,104,39,8,9,58,3.54,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-07-28)
+2012,HT,호라시오 라미레스,Horacio Ramírez,400141,10,0,11 2/3,51,5,3,0,1,5,3.86,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-11-24)
+2012,LG,레다메스 리즈,Radhames Liz,467785,32,25,151 1/3,656,144,68,9,6,62,3.69,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-06)
+2012,LG,벤자민 주키치,Ben Jukich,502308,30,29,177 1/3,750,96,54,4,6,68,3.45,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-17)
+2012,LT,라이언 사도스키,Ryan Sadowski,455961,29,28,150,656,98,69,6,9,72,4.32,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-04)
+2012,LT,쉐인 유먼,Shane Youman,456558,29,28,179 2/3,726,142,56,1,10,51,2.55,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-10-11)
+2012,OB,더스틴 니퍼트,Dustin Nippert,430962,29,28,194,785,126,68,8,15,69,3.20,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1981-05-06)
+2012,OB,스콧 프록터,Scott Proctor,429984,57,0,55 1/3,229,46,21,1,0,11,1.79,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1977-01-02)
+2012,SK,데이브 부시,Dave Bush,433657,17,15,81 1/3,356,45,31,8,8,40,4.43,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-11-09)
+2012,SK,마리오 산티아고,Mario Santiago,489289,18,18,95 1/3,401,49,39,5,6,36,3.40,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-12-16)
+2012,SK,아킬리노 로페스,Aquilino López,425658,5,5,28,110,13,3,1,3,12,3.86,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1975-04-21)
+2012,SS,미치 탈보트,Mitch Talbot,452676,25,25,138 1/3,584,68,54,5,8,61,3.97,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-17)
+2012,SS,브라이언 고든,Brian Gordon,430950,25,24,128,552,80,38,2,10,56,3.94,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1978-08-16)
+2012,WO,브랜든 나이트,Brandon Knight,150284,30,30,208 2/3,832,102,53,7,6,51,2.20,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1975-10-01)
+2012,WO,앤디 밴 헤켄,Andy Van Hekken,407843,28,28,170,716,132,60,3,16,62,3.28,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-07-31)
+2013,HH,대나 이브랜드,Dana Eveland,445968,32,30,172 1/3,758,129,65,10,7,106,5.54,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-29)
+2013,HH,데니 바티스타,Denny Bautista,429714,29,24,143 2/3,640,150,70,13,9,67,4.20,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1980-08-23)
+2013,HT,듀웨인 빌로우,Duane Below,502102,11,8,47,208,38,26,1,1,21,4.02,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-11-15)
+2013,HT,앤서니 르루,Anthony Lerew,434679,30,0,36,159,25,15,3,1,18,4.50,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-28)
+2013,HT,헨리 소사,Henry Sosa,464400,29,28,164 2/3,748,143,68,9,11,100,5.47,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-07-28)
+2013,LG,레다메스 리즈,Radhames Liz,467785,32,32,202 2/3,837,188,88,20,11,69,3.06,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-06)
+2013,LG,벤자민 주키치,Ben Jukich,502308,15,15,75 2/3,341,49,28,4,6,53,6.30,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-17)
+2013,LT,쉐인 유먼,Shane Youman,456558,31,31,193 1/3,829,141,78,5,19,76,3.54,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-10-11)
+2013,LT,스콧 리치먼드,Scott Richmond,446341,0,0,0,0,0,0,0,0,0,,TRUE,wikipedia; zero line: signed but released before pitching a KBO game (not in KBO Encyclopedia 2015)
+2013,LT,크리스 옥스프링,Chris Oxspring,430684,30,30,183 1/3,774,144,69,11,10,67,3.29,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1977-05-13)
+2013,NC,아담 윌크,Adam Wilk,573244,17,16,91 2/3,383,70,27,1,12,42,4.12,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1987-12-09)
+2013,NC,에릭 해커,Eric Hacker,459345,27,26,178 1/3,744,127,50,17,12,72,3.63,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-03-26)
+2013,NC,찰리 쉬렉,Charlie Shirek,457654,29,29,189,790,116,60,14,6,52,2.48,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-10-25)
+2013,OB,개릿 올슨,Garrett Olson,457796,10,10,38 2/3,180,35,27,5,2,28,6.52,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-18)
+2013,OB,더스틴 니퍼트,Dustin Nippert,430962,19,19,118,482,104,34,4,7,47,3.58,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1981-05-06)
+2013,OB,데릭 핸킨스,Derek Hankins,458534,12,10,60 2/3,273,30,21,3,5,42,6.23,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-07-01)
+2013,SK,더그 슬래튼,Doug Slaten,460657,0,0,0,0,0,0,0,0,0,,TRUE,wikipedia; zero line: signed but released before pitching a KBO game (not in KBO Encyclopedia 2015)
+2013,SK,조조 레이예스,Jo-Jo Reyes,457456,30,29,173,751,135,91,7,15,93,4.84,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-11-20)
+2013,SK,크리스 세든,Chris Seddon,434629,30,30,187 1/3,780,160,73,11,14,62,2.98,FALSE,"wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB born 1983-10-13, KBO 1983-08-03"
+2013,SS,릭 반덴허크,Rick van den Hurk,462995,24,24,143 2/3,612,137,48,11,11,63,3.95,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-05-22)
+2013,SS,아네우리 로드리게스,Aneury Rodríguez,444553,11,11,57 1/3,249,46,30,2,6,28,4.40,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1987-12-13)
+2013,SS,에스마일린 카리다드,Esmailin Caridad,534428,3,1,2 1/3,21,1,6,0,0,7,27.00,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-10-28)
+2013,WO,브랜든 나이트,Brandon Knight,150284,30,30,172 2/3,769,129,79,14,10,85,4.43,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1975-10-01)
+2013,WO,앤디 밴 헤켄,Andy Van Hekken,407843,29,29,161 2/3,705,137,58,10,11,67,3.73,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-07-31)
+2014,HH,라이언 타투스코,Ryan Tatusko,519338,14,12,63 2/3,299,49,45,6,7,50,7.07,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-03-27)
+2014,HH,앤드루 앨버스,Andrew Albers,452027,28,28,151 1/3,673,107,40,4,18,99,5.89,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-10-06)
+2014,HH,케일럽 클레이,Caleb Clay,502175,10,10,40,204,20,25,3,8,37,8.33,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1988-02-15)
+2014,HT,D.J. 홀튼,D. J. Houlton,434885,17,17,93 2/3,417,58,48,3,10,50,4.80,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-08-12)
+2014,HT,저스틴 토마스,Justin Thomas,476206,10,9,46 2/3,210,51,19,1,3,23,4.44,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-01-18)
+2014,HT,하이로 어센시오,Jairo Asencio,446003,46,0,46 2/3,207,56,14,2,5,21,4.05,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-05-30)
+2014,KT,마이크 로리,Mike Loree,518951,0,0,0,0,0,0,0,0,0,,FALSE,"wikipedia; zero line: KT's 2014 Futures League season, no first-team KBO games (not in KBO Encyclopedia 2015)"
+2014,KT,앤드루 시스코,Andrew Sisco,434878,0,0,0,0,0,0,0,0,0,,FALSE,"wikipedia; zero line: KT's 2014 Futures League season, no first-team KBO games (not in KBO Encyclopedia 2015)"
+2014,LG,에버렛 티포드,Everett Teaford,501870,20,19,99 2/3,455,85,51,6,9,58,5.24,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-05-15)
+2014,LG,코리 리오단,Cory Riordan,476225,28,28,168,707,77,37,10,13,74,3.96,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1986-05-25)
+2014,LT,쉐인 유먼,Shane Youman,456558,28,28,151 2/3,701,84,63,3,20,100,5.93,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1979-10-11)
+2014,LT,크리스 옥스프링,Chris Oxspring,430684,32,31,184 1/3,781,130,63,5,20,86,4.20,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1977-05-13)
+2014,NC,에릭 해커,Eric Hacker,459345,30,29,172 2/3,749,112,62,14,14,77,4.01,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-03-26)
+2014,NC,찰리 쉬렉,Charlie Shirek,457654,28,28,165 1/3,718,92,55,9,13,70,3.81,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-10-25)
+2014,NC,테드 웨버,Thad Weber,519403,24,23,118,512,85,42,3,13,60,4.58,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-09-28)
+2014,OB,더스틴 니퍼트,Dustin Nippert,430962,30,28,179 1/3,760,158,48,6,17,76,3.81,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1981-05-06)
+2014,OB,유네스키 마야,Yunesky Maya,493337,11,11,63,278,54,24,4,6,34,4.86,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1981-08-28)
+2014,OB,크리스 볼스테드,Chris Volstad,458690,17,17,87,410,32,37,7,8,60,6.21,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1986-09-23)
+2014,SK,로스 울프,Ross Wolf,448693,23,13,85 1/3,364,41,27,6,10,46,4.85,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1982-10-18)
+2014,SK,조조 레이예스,Jo-Jo Reyes,457456,13,13,78 1/3,369,41,38,3,10,57,6.55,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1984-11-20)
+2014,SK,트레비스 밴와트,Travis Banwart,518432,11,11,66 2/3,282,56,26,5,6,23,3.11,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1986-02-14)
+2014,SS,J.D. 마틴,J. D. Martin,455605,23,22,128,562,84,31,7,10,68,4.78,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1983-01-02)
+2014,SS,릭 반덴허크,Rick van den Hurk,462995,25,25,152 2/3,622,180,45,5,15,54,3.18,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-05-22)
+2014,WO,브랜든 나이트,Brandon Knight,150284,6,6,29 1/3,142,19,22,1,5,18,5.52,TRUE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1975-10-01)
+2014,WO,앤디 밴 헤켄,Andy Van Hekken,407843,31,31,187,788,178,53,3,9,73,3.51,FALSE,"wikipedia; line from KBO Encyclopedia 2015 (기록대백과) (Wikipedia had G 31, ERA 3.73); MLB ID checked (born 1979-07-31)"
+2014,WO,헨리 소사,Henry Sosa,464400,20,20,125,537,98,45,3,18,64,4.61,FALSE,wikipedia; line from KBO Encyclopedia 2015 (기록대백과); MLB ID checked (born 1985-07-28)
 2015,HH,미치 탈보트,Mitch Talbot,452676,30,,,,,,,,,4.72,FALSE,wikipedia
 2015,HH,셰인 유먼,Shane Youman,456558,17,,,,,,,,,4.52,TRUE,wikipedia
-2015,HH,에스밀 로저스,Esmil Rogers,469134,10,,,,,,,,,2.97,FALSE,wikipedia
-2015,HT,에반 믹,Evan Meek,457425,12,,,,,,,,,4.44,FALSE,wikipedia
-2015,HT,조쉬 스틴슨,Josh Stinson,502139,32,,,,,,,,,4.96,FALSE,wikipedia
-2015,HT,필립 험버,Philip Humber,458950,12,,,,,,,,,6.75,TRUE,wikipedia
+2015,HH,에스밀 로저스,Esmil Rogers,469134,10,,75 2/3,296,60,20,4,2,25,2.97,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-14)
+2015,HT,에반 믹,Evan Meek,457425,16,,26 1/3,115,25,13,1,0,13,4.44,FALSE,wikipedia; line from user's screenshot of KBO player page (KBO page: 16 G; Wikipedia had 12); MLB ID checked (born 1983-05-12)
+2015,HT,조쉬 스틴슨,Josh Stinson,502139,32,,167,756,93,64,14,15,92,4.96,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-03-14)
+2015,HT,필립 험버,Philip Humber,458950,12,,50 2/3,244,35,32,5,11,38,6.75,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1982-12-21)
 2015,KT,앤드루 시스코,Andrew Sisco,434878,17,,,,,,,,,6.23,TRUE,wikipedia
 2015,KT,저스틴 저마노,Justin Germano,430683,15,,,,,,,,,4.93,FALSE,wikipedia
 2015,KT,크리스 옥스프링,Chris Oxspring,430684,31,,,,,,,,,4.48,FALSE,wikipedia
-2015,KT,필 어윈,Phil Irwin,572947,12,,,,,,,,,8.68,TRUE,wikipedia
-2015,LG,루카스 하렐,Lucas Harrell,449173,,,,,,,,,,,FALSE,wikipedia
+2015,KT,필 어윈,Phil Irwin,572947,12,,56,271,41,21,2,10,54,8.68,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-02-25)
+2015,LG,루카스 하렐,Lucas Harrell,449173,33,,171 2/3,785,151,108,14,11,94,4.93,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1985-06-03)
 2015,LG,헨리 소사,Henry Sosa,464400,,,,,,,,,,4.03,FALSE,wikipedia
-2015,LT,브룩스 레일리,Brooks Raley,548384,31,,,,,,,,,3.91,FALSE,wikipedia
-2015,LT,조쉬 린드블럼,Josh Lindblom,458676,32,,,,,,,,,3.56,FALSE,wikipedia
+2015,LT,브룩스 레일리,Brooks Raley,548384,31,,179 1/3,768,134,57,15,20,78,3.91,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-06-29)
+2015,LT,조쉬 린드블럼,Josh Lindblom,458676,32,,210,861,180,52,12,28,83,3.56,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-06-15)
 2015,NC,에릭 해커,Eric Hacker,459345,31,,,,,,,,,3.13,FALSE,wikipedia
-2015,NC,재크 스튜어트,Zach Stewart,543819,19,,,,,,,,,2.68,FALSE,wikipedia
+2015,NC,재크 스튜어트,Zach Stewart,543819,19,,117 2/3,488,109,26,6,7,35,2.68,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1986-09-28)
 2015,NC,찰리 쉬렉,Charlie Shirek,457654,12,,,,,,,,,5.74,TRUE,wikipedia
 2015,OB,더스틴 니퍼트,Dustin Nippert,430962,20,,,,,,,,,5.1,FALSE,wikipedia
 2015,OB,앤서니 스와잭,Anthony Swarzak,461872,20,,,,,,,,,5.26,FALSE,wikipedia
 2015,OB,유네스키 마야,Yunesky Maya,493337,13,,,,,,,,,8.17,TRUE,wikipedia
-2015,SK,메릴 켈리,Merrill Kelly,518876,30,,,,,,,,,4.13,FALSE,wikipedia
+2015,SK,메릴 켈리,Merrill Kelly,518876,30,,181,775,139,54,5,16,83,4.13,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-10-14)
 2015,SK,크리스 세든,Chris Seddon,434629,14,,,,,,,,,4.99,FALSE,wikipedia
 2015,SK,트레비스 밴와트,Travis Banwart,518432,12,,,,,,,,,4.63,TRUE,wikipedia
-2015,SS,알프레도 피가로,Alfredo Fígaro,451628,25,,,,,,,,,3.38,FALSE,wikipedia
-2015,SS,타일러 클로이드,Tyler Cloyd,543031,28,,,,,,,,,5.2,FALSE,wikipedia
-2015,WO,라이언 피어밴드,Ryan Feierabend,456387,30,,,,,,,,,4.67,FALSE,wikipedia
+2015,SS,알프레도 피가로,Alfredo Fígaro,451628,25,,165,688,117,51,7,16,62,3.38,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1984-07-07)
+2015,SS,타일러 클로이드,Tyler Cloyd,543031,28,,159 2/3,705,123,38,12,24,92,5.19,FALSE,wikipedia; line from user's screenshot of KBO player page (KBO page: ERA 5.19; Wikipedia had 5.20); MLB ID checked (born 1987-05-16)
+2015,WO,라이언 피어밴드,Ryan Feierabend,456387,30,,177 1/3,774,137,61,12,23,92,4.67,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-22)
 2015,WO,앤디 밴 헤켄,Andy Van Hekken,407843,32,,,,,,,,,3.62,FALSE,wikipedia
-2016,HH,알렉산드로 마에스트리,Alessandro Maestri,493256,9,,,,,,,,,9.42,TRUE,wikipedia
-2016,HH,에릭 서캠프,Eric Surkamp,474668,17,,,,,,,,,6.31,FALSE,wikipedia
-2016,HH,에스밀 로저스,Esmil Rogers,469134,6,,,,,,,,,4.3,TRUE,wikipedia
-2016,HH,파비오 카스티요,Fabio Castillo,503566,20,,,,,,,,,6.43,FALSE,wikipedia
-2016,HT,지크 스프루일,Zeke Spruill,543809,30,,,,,,,,,5.27,FALSE,wikipedia
-2016,HT,헥터 노에시,Héctor Noesí,456051,31,,,,,,,,,3.4,FALSE,wikipedia
-2016,KT,라이언 피어밴드,Ryan Feierabend,456387,13,,,,,,,,,4.9,FALSE,wikipedia
-2016,KT,슈가 마리몬,Sugar Ray Marimón,516970,12,,,,,,,,,5.23,TRUE,wikipedia
-2016,KT,요한 피노,Yohan Pino,464416,12,,,,,,,,,7.15,TRUE,wikipedia
-2016,KT,조쉬 로위,Josh Lowey,628240,14,,,,,,,,,6.3,FALSE,wikipedia
-2016,KT,트래비스 밴와트,Travis Banwart,518432,28,,,,,,,,,5.95,FALSE,wikipedia
-2016,LG,데이비드 허프,David Huff,453307,,,,,,,,,,,FALSE,wikipedia
-2016,LG,스캇 코프랜드,Scott Copeland,571577,,,,,,,,,,,TRUE,wikipedia
-2016,LG,헨리 소사,Henry Sosa,464400,,,,,,,,,,,FALSE,wikipedia
-2016,LT,브룩스 레일리,Brooks Raley,548384,31,,,,,,,,,4.34,FALSE,wikipedia
-2016,LT,조쉬 린드블럼,Josh Lindblom,458676,30,,,,,,,,,5.28,FALSE,wikipedia
-2016,NC,에릭 해커,Eric Hacker,459345,23,,,,,,,,,3.45,FALSE,wikipedia
-2016,NC,재크 스튜어트,Zach Stewart,543819,27,,,,,,,,,4.56,FALSE,wikipedia
-2016,OB,더스틴 니퍼트,Dustin Nippert,430962,28,,,,,,,,,2.95,FALSE,wikipedia
-2016,OB,마이클 보우덴,Michael Bowden,476601,30,,,,,,,,,3.8,FALSE,wikipedia
-2016,SK,메릴 켈리,Merrill Kelly,518876,31,,,,,,,,,3.79,FALSE,wikipedia
-2016,SK,브라울리오 라라,Braulio Lara,,17,,,,,,,,,6.7,FALSE,wikipedia
-2016,SK,크리스 세든,Chris Seddon,434629,12,,,,,,,,,5.37,TRUE,wikipedia
-2016,SS,아놀드 레온,Arnold Leon,504186,2,,,,,,,,,11.25,FALSE,wikipedia
-2016,SS,앨런 웹스터,Allen Webster,543903,12,,,,,,,,,5.7,TRUE,wikipedia
-2016,SS,요한 플란데,Yohan Flande,456071,13,,,,,,,,,7.5,FALSE,wikipedia
-2016,SS,콜린 벨레스터,Collin Balester,444446,3,,,,,,,,,8.03,TRUE,wikipedia
-2016,WO,라이언 피어밴드,Ryan Feierabend,456387,19,,,,,,,,,4.34,TRUE,wikipedia
-2016,WO,로버트 코엘로,Robert Coello,445193,12,,,,,,,,,3.77,TRUE,wikipedia
-2016,WO,스콧 맥그레거,Scott McGregor,,14,,,,,,,,,5.2,FALSE,wikipedia
-2016,WO,앤디 밴 헤켄,Andy Van Hekken,407843,12,,,,,,,,,3.38,FALSE,wikipedia
-2017,HH,알렉시 오간도,Alexi Ogando,468396,,,,,,,,,,,FALSE,wikipedia
-2017,HH,카를로스 비야누에바,Carlos Villanueva,453646,,,,,,,,,,,FALSE,wikipedia
-2017,HT,팻 딘,Pat Dean,534737,30,,,,,,,,,4.14,FALSE,wikipedia
-2017,HT,헥터 노에시,Héctor Noesí,456051,30,,,,,,,,,3.48,FALSE,wikipedia
-2017,KT,돈 로치,Donn Roach,543698,28,,,,,,,,,4.69,FALSE,wikipedia
-2017,KT,라이언 피어밴드,Ryan Feierabend,456387,26,,,,,,,,,3.04,FALSE,wikipedia
-2017,LG,데이비드 허프,David Huff,453307,,,,,,,,,,,FALSE,wikipedia
-2017,LG,헨리 소사,Henry Sosa,464400,,,,,,,,,,,FALSE,wikipedia
-2017,LT,닉 에디튼,Nick Additon,502836,15,,,,,,,,,5.91,TRUE,wikipedia
-2017,LT,브룩스 레일리,Brooks Raley,548384,30,,,,,,,,,3.8,FALSE,wikipedia
-2017,LT,조쉬 린드블럼,Josh Lindblom,458676,12,,,,,,,,,3.72,FALSE,wikipedia
-2017,LT,파커 마켈,Parker Markel,571917,,,,,,,,,,,TRUE,wikipedia
-2017,NC,에릭 해커,Eric Hacker,459345,26,,,,,,,,,3.42,FALSE,wikipedia
-2017,NC,제프 맨쉽,Jeff Manship,453249,21,,,,,,,,,3.67,FALSE,wikipedia
-2017,OB,더스틴 니퍼트,Dustin Nippert,430962,30,,,,,,,,,4.06,FALSE,wikipedia
-2017,OB,마이클 보우덴,Michael Bowden,476601,17,,,,,,,,,4.64,FALSE,wikipedia
-2017,SK,메릴 켈리,Merrill Kelly,518876,30,,,,,,,,,3.6,FALSE,wikipedia
-2017,SK,스캇 다이아몬드,Scott Diamond,539438,24,,,,,,,,,4.42,FALSE,wikipedia
-2017,SS,앤서니 레나도,Anthony Ranaudo,519168,11,,,,,,,,,6.8,FALSE,wikipedia
-2017,SS,재크 페트릭,Zach Petrick,623967,25,,,,,,,,,6.18,FALSE,wikipedia
-2017,WO,션 오설리반,Sean O'Sullivan,457711,3,,,,,,,,,15.75,TRUE,wikipedia
-2017,WO,앤디 밴 헤켄,Andy Van Hekken,407843,24,,,,,,,,,3.77,FALSE,wikipedia
-2017,WO,제이크 브리검,Jacob Brigham,502010,24,,,,,,,,,4.38,FALSE,wikipedia
-2018,HH,데이비드 헤일,David Hale,571735,,,,,,,,,,,FALSE,wikipedia
-2018,HH,제이슨 휠러,Jason Wheeler,605528,,,,,,,,,,,TRUE,wikipedia
-2018,HH,키버스 샘슨,Keyvius Sampson,572102,,,,,,,,,,,FALSE,wikipedia
-2018,HT,팻 딘,Pat Dean,534737,36,,,,,,,,,6.26,FALSE,wikipedia
-2018,HT,헥터 노에시,Héctor Noesí,456051,29,,,,,,,,,4.6,FALSE,wikipedia
+2016,HH,알렉산드로 마에스트리,Alessandro Maestri,493256,9,,,,23,,,,,9.42,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,HH,에릭 서캠프,Eric Surkamp,474668,17,,41 1/3,194,36,17,5,5,29,6.31,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-07-16)"
+2016,HH,에스밀 로저스,Esmil Rogers,469134,6,,37 2/3,160,24,12,2,3,18,4.30,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-14)"
+2016,HH,파비오 카스티요,Fabio Castillo,503566,20,,84,393,60,40,10,7,60,6.43,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-02-19)"
+2016,HT,지크 스프루일,Zeke Spruill,543809,30,,152,705,125,68,5,16,89,5.27,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-09-11)"
+2016,HT,헥터 노에시,Héctor Noesí,456051,31,,206 2/3,868,139,51,6,7,78,3.40,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-01-26)"
+2016,KT,라이언 피어밴드,Ryan Feierabend,456387,31,,182,803,144,48,10,23,90,4.45,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table (combined 넥센 then KT line; Wikipedia had KT 13 G, 4.90); line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-22)"
+2016,KT,슈가 마리몬,Sugar Ray Marimón,516970,12,,62,275,45,29,6,3,36,5.23,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-09-30)"
+2016,KT,요한 피노,Yohan Pino,464416,12,,39,191,23,15,4,4,31,7.15,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1983-12-26)"
+2016,KT,조쉬 로위,Josh Lowey,628240,14,,60,295,68,39,5,6,42,6.30,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1984-12-26)"
+2016,KT,트래비스 밴와트,Travis Banwart,518432,28,,,,92,,,,,5.95,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,LG,데이비드 허프,David Huff,453307,13,,74 2/3,299,46,9,1,2,26,3.13,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1984-08-22)"
+2016,LG,스캇 코프랜드,Scott Copeland,571577,13,,63 1/3,314,34,42,7,8,39,5.54,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-12-15)"
+2016,LG,헨리 소사,Henry Sosa,464400,33,,,,107,,,,,5.16,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,LT,브룩스 레일리,Brooks Raley,548384,31,,184 2/3,808,147,51,17,21,89,4.34,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-06-29)"
+2016,LT,조쉬 린드블럼,Josh Lindblom,458676,30,,177 1/3,791,148,77,9,28,104,5.28,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-06-15)"
+2016,NC,에릭 해커,Eric Hacker,459345,23,,,,119,,,,,3.45,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,NC,재크 스튜어트,Zach Stewart,543819,27,,150,653,118,55,8,11,76,4.56,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1986-09-28)"
+2016,OB,더스틴 니퍼트,Dustin Nippert,430962,28,,,,142,,,,,2.95,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,OB,마이클 보우덴,Michael Bowden,476601,30,,180,742,160,54,6,17,76,3.80,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1986-09-09)"
+2016,SK,메릴 켈리,Merrill Kelly,518876,31,,200 1/3,846,152,60,7,15,82,3.68,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table (Wikipedia had G 31, ERA 3.79); line from user's screenshot of KBO player page; MLB ID checked (born 1988-10-14)"
+2016,SK,브라울리오 라라,Braulio Lara,542316,17,,48 1/3,232,40,30,1,5,36,6.70,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-20)"
+2016,SK,크리스 세든,Chris Seddon,434629,12,,,,43,,,,,5.37,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2016,SS,아놀드 레온,Arnold Leon,504186,2,,8,40,7,1,1,2,10,11.25,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-09-06)"
+2016,SS,앨런 웹스터,Allen Webster,543903,12,,71,325,59,47,3,10,45,5.70,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1990-02-10)"
+2016,SS,요한 플란데,Yohan Flande,456071,13,,68 2/3,330,56,33,1,13,58,7.60,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table (Wikipedia had G 13, ERA 7.5); line from user's screenshot of KBO player page; MLB ID checked (born 1986-01-27)"
+2016,SS,콜린 벨레스터,Collin Balester,444446,3,,12 1/3,66,5,12,0,1,11,8.03,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1986-06-06)"
+2016,WO,라이언 피어밴드,Ryan Feierabend,456387,0,0,0,0,0,0,0,0,0,,TRUE,"wikipedia; zero line: the 2016 table gives one combined line under KT, kept in the KT row (Wikipedia had 넥센 19 G, 4.34)"
+2016,WO,로버트 코엘로,Robert Coello,445193,12,,62,271,46,42,2,6,26,3.77,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1984-11-23)"
+2016,WO,스콧 맥그레거,Scott McGregor,543520,14,,90,385,61,20,2,13,52,5.20,FALSE,"wikipedia; MLB ID checked against MLB Stats API; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table; line from user's screenshot of KBO player page"
+2016,WO,앤디 밴 헤켄,Andy Van Hekken,407843,12,,,,81,,,,,3.38,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2016 foreign-pitcher season table"
+2017,HH,알렉시 오간도,Alexi Ogando,468396,19,,,,74,,,,,3.93,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,HH,카를로스 비야누에바,Carlos Villanueva,453646,20,,,,68,,,,,4.18,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,HT,팻 딘,Pat Dean,534737,30,,176,770,143,39,16,22,81,4.14,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-05-25)"
+2017,HT,헥터 노에시,Héctor Noesí,456051,30,,201 2/3,854,149,45,5,21,78,3.48,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-01-26)"
+2017,KT,돈 로치,Donn Roach,543698,28,,165,743,99,60,13,18,86,4.69,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-12-14)"
+2017,KT,라이언 피어밴드,Ryan Feierabend,456387,26,,160,657,132,31,7,20,54,3.04,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-22)"
+2017,LG,데이비드 허프,David Huff,453307,19,,124 2/3,490,98,14,2,7,33,2.38,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1984-08-22)"
+2017,LG,헨리 소사,Henry Sosa,464400,30,,,,153,,,,,3.88,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,LT,닉 에디튼,Nick Additon,502836,15,,70,324,60,25,5,7,46,5.91,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-12-16)"
+2017,LT,브룩스 레일리,Brooks Raley,548384,30,,187 1/3,798,156,44,17,19,79,3.80,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-06-29)"
+2017,LT,조쉬 린드블럼,Josh Lindblom,458676,12,,72 2/3,296,76,18,2,10,30,3.72,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-06-15)"
+2017,LT,파커 마켈,Parker Markel,571917,0,0,0,0,0,0,0,0,0,,TRUE,wikipedia; zero line: signed but released before pitching a KBO game (absent from the 2017 foreign-pitcher table)
+2017,NC,에릭 해커,Eric Hacker,459345,26,,,,97,,,,,3.42,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,NC,제프 맨쉽,Jeff Manship,453249,21,,112 2/3,478,86,33,7,7,46,3.67,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1985-01-16)"
+2017,OB,더스틴 니퍼트,Dustin Nippert,430962,30,,,,161,,,,,4.06,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,OB,마이클 보우덴,Michael Bowden,476601,17,,87 1/3,389,51,38,6,15,45,4.64,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1986-09-09)"
+2017,SK,메릴 켈리,Merrill Kelly,518876,30,,190,815,189,45,11,16,76,3.60,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-10-14)"
+2017,SK,스캇 다이아몬드,Scott Diamond,539438,24,,134 1/3,581,59,35,9,11,66,4.42,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1986-07-30)"
+2017,SS,앤서니 레나도,Anthony Ranaudo,519168,11,,49,243,28,27,6,11,37,6.80,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-09-09)"
+2017,SS,재크 페트릭,Zach Petrick,623967,25,,134,619,87,52,6,18,92,6.18,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1989-07-29)"
+2017,WO,션 오설리반,Sean O'Sullivan,457711,3,,8,43,6,2,1,2,14,15.75,TRUE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1987-09-01)"
+2017,WO,앤디 밴 헤켄,Andy Van Hekken,407843,24,,,,139,,,,,3.77,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table"
+2017,WO,제이크 브리검,Jacob Brigham,502010,24,,144,619,98,26,13,17,70,4.38,FALSE,"wikipedia; G, SO, ERA from user's screenshot of a 2017 foreign-pitcher season table; line from user's screenshot of KBO player page; MLB ID checked (born 1988-02-10)"
+2018,HH,데이비드 헤일,David Hale,571735,12,,66 1/3,277,55,17,4,8,32,4.34,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-09-27)
+2018,HH,제이슨 휠러,Jason Wheeler,605528,19,,101 2/3,459,94,34,10,12,58,5.13,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-27)
+2018,HH,키버스 샘슨,Keyvius Sampson,572102,30,,161 2/3,703,195,79,5,17,84,4.68,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1991-01-06)
+2018,HT,팻 딘,Pat Dean,534737,36,,129 1/3,588,101,27,4,23,90,6.26,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-05-25)
+2018,HT,헥터 노에시,Héctor Noesí,456051,29,,174,753,137,36,4,25,89,4.60,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-01-26)
 2018,KT,더스틴 니퍼트,Dustin Nippert,430962,,,,,,,,,,,FALSE,wikipedia
-2018,KT,라이언 피어밴드,Ryan Feierabend,456387,,,,,,,,,,,FALSE,wikipedia
-2018,LG,타일러 윌슨,Tyler Wilson,,,,,,,,,,,,FALSE,wikipedia
-2018,LT,브룩스 레일리,Brooks Raley,548384,30,,,,,,,,,4.74,FALSE,wikipedia
-2018,LT,펠릭스 듀브론트,Félix Doubront,467094,25,,,,,,,,,4.92,TRUE,wikipedia
-2018,NC,로건 베렛,Logan Verrett,548337,29,,,,,,,,,5.28,FALSE,wikipedia
-2018,NC,왕웨이중,Wang Wei-Chung,623913,25,,,,,,,,,4.26,FALSE,wikipedia
-2018,OB,세스 후랭코프,,,28,,,,,,,,,3.74,FALSE,wikipedia
-2018,OB,조쉬 린드블럼,Josh Lindblom,458676,26,,,,,,,,,2.88,FALSE,wikipedia
-2018,SS,리살베르토 보니야,Lisalverto Bonilla,570810,29,,,,,,,,,5.3,FALSE,wikipedia
-2018,SS,팀 애들먼,Tim Adleman,534947,31,,,,,,,,,5.05,FALSE,wikipedia
+2018,KT,라이언 피어밴드,Ryan Feierabend,456387,27,,163 1/3,707,141,38,6,24,78,4.30,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-22)
+2018,LG,타일러 윌슨,Tyler Wilson,592869,26,,170,689,149,35,6,11,58,3.07,FALSE,wikipedia; MLB ID checked against MLB Stats API; line from user's screenshot of KBO player page
+2018,LT,브룩스 레일리,Brooks Raley,548384,30,,178 1/3,775,178,54,18,24,94,4.74,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-06-29)
+2018,LT,펠릭스 듀브론트,Félix Doubront,467094,25,,137 1/3,629,109,62,8,13,75,4.92,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-10-23)
+2018,NC,로건 베렛,Logan Verrett,548337,29,,155,698,144,59,9,24,91,5.28,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-06-19)
+2018,NC,왕웨이중,Wang Wei-Chung,623913,25,,141 2/3,615,108,40,2,16,67,4.26,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-04-25)
+2018,OB,세스 후랭코프,Seth Frankoff,571676,28,,149 1/3,621,134,55,22,12,62,3.74,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-08-27)
+2018,OB,조쉬 린드블럼,Josh Lindblom,458676,26,,168 2/3,681,157,38,8,16,54,2.88,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-06-15)
+2018,SS,리살베르토 보니야,Lisalverto Bonilla,570810,29,,168,752,151,63,12,23,99,5.30,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-06-18)
+2018,SS,팀 애들먼,Tim Adleman,534947,31,,171,758,137,54,11,20,96,5.05,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-11-13)
 2018,WO,에릭 해커,Eric Hacker,459345,14,,,,,,,,,5.2,FALSE,wikipedia
-2018,WO,에스밀 로저스,Esmil Rogers,469134,13,,,,,,,,,3.8,TRUE,wikipedia
-2018,WO,제이크 브리검,Jacob Brigham,502010,31,,,,,,,,,3.84,FALSE,wikipedia
-2019,HH,워릭 서폴드,Warwick Saupold,599683,,,,,,,,,,,FALSE,wikipedia
-2019,HH,채드 벨,Chad Bell,518445,,,,,,,,,,,FALSE,wikipedia
-2019,HT,제이콥 터너,Jacob Turner,545363,,,,,,,,,,,FALSE,wikipedia
+2018,WO,에스밀 로저스,Esmil Rogers,469134,13,,83,345,65,16,5,7,35,3.80,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1985-08-14)
+2018,WO,제이크 브리검,Jacob Brigham,502010,31,,199,829,175,50,19,19,85,3.84,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-02-10)
+2019,HH,워릭 서폴드,Warwick Saupold,599683,31,,192 1/3,810,135,54,8,8,75,3.51,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-01-16)
+2019,HH,채드 벨,Chad Bell,518445,29,,177 1/3,749,134,63,10,14,69,3.50,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-02-28)
+2019,HT,제이콥 터너,Jacob Turner,545363,28,,153 1/3,714,121,58,17,12,93,5.46,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1991-05-21)
 2019,HT,조 윌랜드,Joe Wieland,543921,,,,,,,,,,,FALSE,wikipedia
-2019,KT,라울 알칸타라,Raúl Alcántara,593417,,,,,,,,,,,FALSE,wikipedia
-2019,KT,윌리엄 쿠에바스,William Cuevas,571035,,,,,,,,,,,FALSE,wikipedia
-2019,LT,브록 다익손,Brock Dykxhoorn,621245,29,,,,,,,,,4.34,FALSE,wikipedia
-2019,LT,브룩스 레일리,Brooks Raley,548384,30,,,,,,,,,3.88,FALSE,wikipedia
-2019,LT,제이크 톰슨,Jake Thompson,622097,11,,,,,,,,,4.74,TRUE,wikipedia
-2019,NC,드류 루친스키,Drew Rucinski,607968,,,,,,,,,,,FALSE,wikipedia
-2019,NC,에디 버틀러,Eddie Butler,572750,13,,,,,,,,,,TRUE,wikipedia
+2019,KT,라울 알칸타라,Raúl Alcántara,593417,27,,172 2/3,724,100,27,8,15,77,4.01,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-04)
+2019,KT,윌리엄 쿠에바스,William Cuevas,571035,30,,184,760,135,63,12,18,74,3.62,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2019,LT,브록 다익손,Brock Dykxhoorn,621245,29,,149 1/3,649,117,40,6,15,72,4.34,FALSE,"wikipedia; line from user's screenshot of KBO player page (KBO page gives one combined 2019 line, SK then 롯데, listed under 롯데); MLB ID checked (born 1994-07-02)"
+2019,LT,브룩스 레일리,Brooks Raley,548384,30,,181,791,140,65,8,10,78,3.88,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-06-29)
+2019,LT,제이크 톰슨,Jake Thompson,622097,11,,62 2/3,267,60,23,5,4,33,4.74,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1994-01-31)
+2019,NC,드류 루친스키,Drew Rucinski,607968,30,,177 1/3,731,119,45,11,13,60,3.05,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-30)
+2019,NC,에디 버틀러,Eddie Butler,572750,13,,73 2/3,326,49,28,2,6,39,4.76,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1991-03-13)
 2019,NC,크리스천 프리드릭,Christian Friedrich,543184,12,,,,,,,,,2.75,TRUE,wikipedia
-2019,SS,덱 맥과이어,Deck McGuire,592547,21,,,,,,,,,5.05,FALSE,wikipedia
+2019,SS,덱 맥과이어,Deck McGuire,592547,21,,112 1/3,512,100,66,6,13,63,5.05,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-06-23)
 2019,SS,맥 윌리엄슨,Mac Williamson,607776,40,,,,,,,,,,FALSE,wikipedia
-2019,SS,벤 라이블리,Ben Lively,594902,9,,,,,,,,,3.95,FALSE,wikipedia
-2019,SS,저스틴 헤일리,Justin Haley,595234,19,,,,,,,,,5.75,TRUE,wikipedia
-2019,WO,에릭 요키시,Eric Jokisch,518852,30,,,,,,,,,3.13,FALSE,wikipedia
-2019,WO,제이크 브리검,Jacob Brigham,502010,28,,,,,,,,,2.96,FALSE,wikipedia
-2020,HT,드류 가뇽,Drew Gagnon,543193,,,,,,,,,,,FALSE,wikipedia
-2020,HT,애런 브룩스,Aaron Brooks,605156,,,,,,,,,,,FALSE,wikipedia
-2020,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,,,,,,,,,,,FALSE,wikipedia
-2020,KT,윌리엄 쿠에바스,William Cuevas,571035,,,,,,,,,,,FALSE,wikipedia
-2020,LT,댄 스트레일리,Dan Straily,573185,31,,,,,,,,,2.5,FALSE,wikipedia
-2020,LT,애드리안 샘슨,Adrian Sampson,592716,25,,,,,,,,,5.4,FALSE,wikipedia
-2020,NC,드류 루친스키,Drew Rucinski,607968,,,,,,,,,,,FALSE,wikipedia
-2020,NC,마이크 라이트,Mike Wright,605541,29,,,,,,,,,4.68,FALSE,wikipedia
+2019,SS,벤 라이블리,Ben Lively,594902,9,,57,236,58,13,5,4,25,3.95,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-03-05)
+2019,SS,저스틴 헤일리,Justin Haley,595234,19,,87 2/3,386,84,34,6,5,56,5.75,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1991-06-16)
+2019,WO,에릭 요키시,Eric Jokisch,518852,30,,181 1/3,746,141,39,11,9,63,3.13,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-07-29)
+2019,WO,제이크 브리검,Jacob Brigham,502010,28,,158 1/3,669,130,46,12,5,52,2.96,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-02-10)
+2020,HT,드류 가뇽,Drew Gagnon,543193,28,,159 2/3,702,141,64,9,7,77,4.34,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-06-26)
+2020,HT,애런 브룩스,Aaron Brooks,605156,23,,151 1/3,586,130,24,3,4,42,2.50,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-04-27)
+2020,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,35,,207 2/3,906,152,68,8,18,100,4.33,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-04-04)
+2020,KT,윌리엄 쿠에바스,William Cuevas,571035,27,,158,668,110,46,9,16,72,4.10,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2020,LT,댄 스트레일리,Dan Straily,573185,31,,194 2/3,777,205,51,7,10,54,2.50,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-01)
+2020,LT,애드리안 샘슨,Adrian Sampson,592716,25,,130,590,87,36,6,14,78,5.40,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1991-10-07)
+2020,NC,드류 루친스키,Drew Rucinski,607968,30,,183,770,167,57,11,14,62,3.05,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-30)
+2020,NC,마이크 라이트,Mike Wright,605541,29,,157 2/3,696,125,63,10,12,82,4.68,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-01-03)
 2020,SS,데이비드 뷰캐넌,David Buchanan,571527,27,,,,,,,,,3.45,FALSE,wikipedia
-2020,SS,벤 라이블리,Ben Lively,594902,21,,,,,,,,,4.26,FALSE,wikipedia
-2020,WO,에릭 요키시,Eric Jokisch,518852,27,,,,,,,,,2.14,FALSE,wikipedia
-2020,WO,제이크 브리검,Jacob Brigham,502010,21,,,,,,,,,3.62,FALSE,wikipedia
-2021,HT,대니얼 멩덴,Daniel Mengden,596043,,,,,,,,,,,FALSE,wikipedia
-2021,HT,애런 브룩스,Aaron Brooks,605156,,,,,,,,,,,FALSE,wikipedia
-2021,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,,,,,,,,,,,FALSE,wikipedia
-2021,KT,윌리엄 쿠에바스,William Cuevas,571035,,,,,,,,,,,FALSE,wikipedia
-2021,LT,댄 스트레일리,Dan Straily,573185,31,,,,,,,,,4.07,FALSE,wikipedia
-2021,LT,앤더슨 프랑코,Enderson Franco,575070,37,,,,,,,,,5.4,FALSE,wikipedia
-2021,NC,드류 루친스키,Drew Rucinski,607968,,,,,,,,,,,FALSE,wikipedia
-2021,NC,웨스 파슨스,Wes Parsons,641149,,,,,,,,,,,TRUE,wikipedia
+2020,SS,벤 라이블리,Ben Lively,594902,21,,112,478,95,39,12,11,53,4.26,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-03-05)
+2020,WO,에릭 요키시,Eric Jokisch,518852,27,,159 2/3,640,115,25,6,6,38,2.14,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-07-29)
+2020,WO,제이크 브리검,Jacob Brigham,502010,21,,107,456,105,42,5,6,43,3.62,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-02-10)
+2021,HT,대니얼 멩덴,Daniel Mengden,596043,21,,120,502,104,35,8,12,48,3.60,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1993-02-19)
+2021,HT,애런 브룩스,Aaron Brooks,605156,13,,78,333,55,16,1,4,29,3.35,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-04-27)
+2021,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,33,,188 2/3,819,165,78,7,10,71,3.39,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-04-04)
+2021,KT,윌리엄 쿠에바스,William Cuevas,571035,23,,133 1/3,580,137,51,3,11,61,4.12,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2021,LT,댄 스트레일리,Dan Straily,573185,31,,165 2/3,714,164,67,7,12,75,4.07,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-01)
+2021,LT,앤더슨 프랑코,Enderson Franco,575070,37,,150,677,124,75,20,20,90,5.40,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-29)
+2021,NC,드류 루친스키,Drew Rucinski,607968,30,,178 2/3,754,177,55,10,12,63,3.17,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-30)
+2021,NC,웨스 파슨스,Wes Parsons,641149,24,,133,577,148,63,11,9,55,3.72,FALSE,"wikipedia; line from user's screenshot of KBO player page (released set to FALSE: Wikipedia said TRUE, but he pitched 24 G and returned to NC in 2022); MLB ID checked (born 1992-09-06)"
 2021,SS,데이비드 뷰캐넌,David Buchanan,571527,30,,,,,,,,,3.1,FALSE,wikipedia
 2021,SS,마이크 몽고메리,Mike Montgomery,543557,11,,,,,,,,,5.37,FALSE,wikipedia
-2021,SS,벤 라이블리,Ben Lively,594902,6,,,,,,,,,4.05,FALSE,wikipedia
-2021,WO,에릭 요키시,Eric Jokisch,518852,21,,,,,,,,,2.5,FALSE,wikipedia
-2021,WO,제이크 브리검,Jacob Brigham,502010,10,,,,,,,,,2.95,FALSE,wikipedia
-2021,WO,조시 스미스,Josh Smith,595001,2,,,,,,,,,6.3,TRUE,wikipedia
-2022,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,30,,,,,,,,,4.53,FALSE,wikipedia
-2022,KT,웨스 벤자민,Wes Benjamin,605138,17,,,,,,,,,2.7,FALSE,wikipedia
-2022,KT,윌리엄 쿠에바스,William Cuevas,571035,2,,,,,,,,,2.45,TRUE,wikipedia
+2021,SS,벤 라이블리,Ben Lively,594902,6,,33 1/3,140,38,13,5,4,15,4.05,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1992-03-05)
+2021,WO,에릭 요키시,Eric Jokisch,518852,31,,181 1/3,739,131,46,4,12,59,2.93,FALSE,"wikipedia; line from user's screenshot of KBO player page (KBO page: 31 G, 2.93 ERA; Wikipedia had 21 G, 2.50); MLB ID checked (born 1989-07-29)"
+2021,WO,제이크 브리검,Jacob Brigham,502010,10,,61,250,49,26,4,6,20,2.95,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-02-10)
+2021,WO,조시 스미스,Josh Smith,595001,2,,10,43,5,5,0,1,7,6.30,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-08-07)
+2022,KT,오드리사머 데스파이네,Odrisamer Despaigne,628333,30,,163,725,123,48,9,14,82,4.53,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1987-04-04)
+2022,KT,웨스 벤자민,Wes Benjamin,605138,17,,96 2/3,385,77,24,4,11,29,2.70,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1993-07-26)
+2022,KT,윌리엄 쿠에바스,William Cuevas,571035,2,,11,40,8,5,1,1,3,2.45,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
 2022,LT,글렌 스파크맨,Glenn Sparkman,642098,19,,,,,,,,,5.31,TRUE,wikipedia
-2022,LT,댄 스트레일리,Dan Straily,573185,11,,,,,,,,,2.31,FALSE,wikipedia
-2022,LT,찰리 반스,Charlie Barnes,656212,11,,,,,,,,,2.31,FALSE,wikipedia
+2022,LT,댄 스트레일리,Dan Straily,573185,11,,62 1/3,260,55,22,6,5,16,2.31,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-01)
+2022,LT,찰리 반스,Charlie Barnes,656212,31,,186 1/3,788,160,47,18,8,75,3.62,FALSE,"wikipedia; line from user's screenshot of KBO player page (KBO page: 31 G, 3.62 ERA; Wikipedia had 11 G, 2.31); MLB ID checked (born 1995-10-01)"
 2022,SS,데이비드 뷰캐넌,David Buchanan,571527,,,,,,,,,,,FALSE,wikipedia
 2022,SS,앨버트 수아레즈,Albert Suárez,544150,,,,,,,,,,,FALSE,wikipedia
-2023,KT,보 슐서,Beau Sulser,676641,10,,,,,,,,,5.62,TRUE,wikipedia
-2023,KT,웨스 벤자민,Wes Benjamin,605138,29,,,,,,,,,3.54,FALSE,wikipedia
-2023,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,,,,,,,,2.6,FALSE,wikipedia
-2023,LT,댄 스트레일리,Dan Straily,573185,16,,,,,,,,,4.37,TRUE,wikipedia
-2023,LT,애런 윌커슨,Aaron Wilkerson,658792,13,,,,,,,,,2.26,FALSE,wikipedia
-2023,LT,찰리 반즈,Charlie Barnes,656212,30,,,,,,,,,3.28,FALSE,wikipedia
-2024,KT,웨스 벤자민,Wes Benjamin,605138,28,,,,,,,,,4.63,FALSE,wikipedia
-2024,KT,윌리엄 쿠에바스,William Cuevas,571035,31,,,,,,,,,4.1,FALSE,wikipedia
-2024,LT,애런 윌커슨,Aaron Wilkerson,658792,,,,,,,,,,,FALSE,wikipedia
-2024,LT,찰리 반즈,Charlie Barnes,656212,,,,,,,,,,,FALSE,wikipedia
-2025,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,,,60,,,,,5.4,TRUE,wikipedia
-2020,HH,워릭 서폴드,Warwick Saupold,599683,,,,,,,,,,,FALSE,wikipedia-season-page
-2020,HH,채드 벨,Chad Bell,518445,,,,,,,,,,,TRUE,wikipedia-season-page
-2020,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,FALSE,wikipedia-season-page
-2020,LG,타일러 윌슨,Tyler Wilson,,,,,,,,,,,,FALSE,wikipedia-season-page
-2020,OB,라울 알칸타라,Raúl Alcántara,593417,,,,,,,,,,,FALSE,wikipedia-season-page
-2020,OB,크리스 플렉센,Chris Flexen,623167,,,,,,,,,,,FALSE,wikipedia-season-page
-2020,SK,닉 킹엄,Nick Kingham,592468,,,,,,,,,,,TRUE,wikipedia-season-page
-2020,SK,리카르도 핀토,Ricardo Pinto,620982,,,,,,,,,,,FALSE,wikipedia-season-page
-2021,HH,닉 킹엄,Nick Kingham,592468,,,,,,,,,,,FALSE,wikipedia-season-page
-2021,HH,라이언 카펜터,Ryan Carpenter,543001,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,KT,보 슐서,Beau Sulser,676641,9,,49 2/3,221,35,14,0,6,31,5.62,TRUE,wikipedia; line from user's screenshot of KBO player page (G 9 per KBO; Wikipedia said 10); MLB ID checked (born 1994-05-05)
+2023,KT,웨스 벤자민,Wes Benjamin,605138,29,,160,684,157,45,3,12,63,3.54,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1993-07-26)
+2023,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,114 1/3,460,100,24,2,4,33,2.60,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2023,LT,댄 스트레일리,Dan Straily,573185,16,,80 1/3,364,70,37,10,6,39,4.37,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-01)
+2023,LT,애런 윌커슨,Aaron Wilkerson,658792,13,,79 2/3,327,81,20,2,3,20,2.26,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-05-24)
+2023,LT,찰리 반즈,Charlie Barnes,656212,30,,170 1/3,734,147,56,15,6,62,3.28,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1995-10-01)
+2024,KT,웨스 벤자민,Wes Benjamin,605138,28,,149 2/3,639,156,48,4,28,77,4.63,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1993-07-26)
+2024,KT,윌리엄 쿠에바스,William Cuevas,571035,31,,173 1/3,737,154,59,7,17,79,4.10,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2024,LT,애런 윌커슨,Aaron Wilkerson,658792,32,,196 2/3,816,167,27,2,18,84,3.84,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1989-05-24)
+2024,LT,찰리 반즈,Charlie Barnes,656212,25,,150 2/3,624,171,46,5,18,56,3.35,FALSE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1995-10-01)
+2025,KT,윌리엄 쿠에바스,William Cuevas,571035,18,,98 1/3,445,60,46,5,13,59,5.40,TRUE,wikipedia; line from user's screenshot of KBO player page; MLB ID checked (born 1990-10-14)
+2020,HH,워릭 서폴드,Warwick Saupold,599683,28,,165,734,97,42,13,19,90,4.91,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1990-01-16)
+2020,HH,채드 벨,Chad Bell,518445,16,,77,346,61,35,5,10,51,5.96,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-02-28)
+2020,LG,케이시 켈리,Casey Kelly,543391,28,,173 1/3,705,134,40,11,16,64,3.32,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-10-04)
+2020,LG,타일러 윌슨,Tyler Wilson,592869,25,,144 2/3,628,109,39,8,13,71,4.42,FALSE,wikipedia-season-page; MLB ID checked against MLB Stats API; line from user's screenshot of KBO player page
+2020,OB,라울 알칸타라,Raúl Alcántara,593417,31,,198 2/3,795,182,30,9,12,56,2.54,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-04)
+2020,OB,크리스 플렉센,Chris Flexen,623167,21,,116 2/3,472,132,30,2,6,39,3.01,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-07-01)
+2020,SK,닉 킹엄,Nick Kingham,592468,2,,10 2/3,52,6,4,0,1,8,6.75,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1991-11-08)
+2020,SK,리카르도 핀토,Ricardo Pinto,620982,30,,162,766,112,90,11,19,111,6.17,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-01-20)
+2021,HH,닉 킹엄,Nick Kingham,592468,25,,144,591,131,41,5,11,51,3.19,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1991-11-08)
+2021,HH,라이언 카펜터,Ryan Carpenter,543001,31,,170,746,179,72,19,16,75,3.97,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1990-08-22)
 2021,HT,보 다카하시,Bo Takahashi,649963,,,,,,,,,,,FALSE,wikipedia-season-page
-2021,LG,앤드류 수아레즈,Andrew Suarez,605498,,,,,,,,,,,FALSE,wikipedia-season-page
-2021,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,FALSE,wikipedia-season-page
+2021,LG,앤드류 수아레즈,Andrew Suarez,605498,23,,115 1/3,473,126,41,4,4,28,2.18,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-09-11)
+2021,LG,케이시 켈리,Casey Kelly,543391,30,,177,744,142,60,11,12,62,3.15,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-10-04)
 2021,OB,아리엘 미란다,Ariel Miranda,664641,,,,,,,,,,,FALSE,wikipedia-season-page
-2021,OB,워커 로켓,Walker Lockett,621141,,,,,,,,,,,FALSE,wikipedia-season-page
+2021,OB,워커 로켓,Walker Lockett,621141,21,,124,540,112,42,12,5,41,2.98,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-05-03)
 2021,SK,샘 가빌리오,Sam Gaviglio,543208,,,,,,,,,,,FALSE,wikipedia-season-page
 2021,SK,아티 르위키,Artie Lewicki,592499,,,,,,,,,,,TRUE,wikipedia-season-page
 2021,SK,윌머 폰트,Wilmer Font,521655,,,,,,,,,,,FALSE,wikipedia-season-page
 2022,HH,닉 킹험,Nick Kingham,592468,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,HH,라이언 카펜터,Ryan Carpenter,543001,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,HH,예프리 라미레즈,Yefry Ramírez,606162,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,HH,펠릭스 페냐,Félix Peña,570240,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,HT,션 놀린,Sean Nolin,543594,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,HT,토마스 파노니,Thomas Pannone,623381,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,HH,라이언 카펜터,Ryan Carpenter,543001,4,,18,79,15,6,1,1,5,2.50,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1990-08-22)
+2022,HH,예프리 라미레즈,Yefry Ramírez,606162,13,,65 1/3,285,47,37,7,4,30,4.13,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1993-11-28)
+2022,HH,펠릭스 페냐,Félix Peña,570240,13,,67 2/3,293,72,30,4,4,28,3.72,FALSE,"wikipedia-season-page; line from user's screenshot of KBO player page (KBO lists birth date 1990-01-25, MLB 1990-02-25); MLB ID checked (born 1990-02-25)"
+2022,HT,션 놀린,Sean Nolin,543594,21,,124,512,108,24,8,7,34,2.47,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-12-26)
+2022,HT,토마스 파노니,Thomas Pannone,623381,14,,82 2/3,348,73,24,2,5,25,2.72,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-04-28)
 2022,LG,아담 플럿코,Adam Plutko,592644,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,LG,케이시 켈리,Casey Kelly,543391,27,,166 1/3,664,153,35,2,10,47,2.54,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-10-04)
 2022,LT,DJ 피터스,DJ Peters,656847,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,NC,드류 루친스키,Drew Rucinski,607968,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,NC,드류 루친스키,Drew Rucinski,607968,31,,193 2/3,797,194,34,8,14,64,2.97,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1988-12-30)
 2022,NC,맷 더모디,Matt Dermody,571616,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,NC,웨스 파슨스,Wes Parsons,641149,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,OB,로버트 스탁,Robert Stock,476594,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,NC,웨스 파슨스,Wes Parsons,641149,8,,43,182,43,21,1,4,17,3.56,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-09-06)
+2022,OB,로버트 스탁,Robert Stock,476594,29,,165,722,138,83,10,9,66,3.60,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-11-21)
 2022,OB,브랜던 워델,Brandon Waddell,663399,,,,,,,,,,,FALSE,wikipedia-season-page
 2022,OB,아리엘 미란다,Ariel Miranda,664641,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,SK,숀 모리만도,Shawn Morimando,596049,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,SK,숀 모리만도,Shawn Morimando,596049,12,,75 1/3,304,67,23,4,2,14,1.67,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-11-20)
 2022,SK,윌머 폰트,Wilmer Font,521655,,,,,,,,,,,FALSE,wikipedia-season-page
 2022,SK,이반 노바,Iván Nova,467100,,,,,,,,,,,TRUE,wikipedia-season-page
-2022,WO,에릭 요키시,Eric Jokisch,518852,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,WO,타일러 애플러,Tyler Eppler,621169,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,HH,리카르도 산체스,Ricardo Sanchez,645307,,,,,,,,,,,FALSE,wikipedia-season-page
+2022,WO,에릭 요키시,Eric Jokisch,518852,30,,185 1/3,746,154,33,5,8,53,2.57,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-07-29)
+2022,WO,타일러 애플러,Tyler Eppler,621169,33,,140 1/3,622,86,40,6,13,67,4.30,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1993-01-05)
+2023,HH,리카르도 산체스,Ricardo Sanchez,645307,24,,126,540,99,28,6,13,53,3.79,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1997-04-11)
 2023,HH,버치 스미스,Burch Smith,572143,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,HH,펠릭스 페냐,Félix Peña,570240,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,HT,마리오 산체스,Mario Sanchez,532936,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,HT,숀 앤더슨,Shaun Anderson,641312,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,HT,아도니스 메디나,Adonis Medina,658431,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,HT,토마스 파노니,Thomas Pannone,623381,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,HH,펠릭스 페냐,Félix Peña,570240,32,,177 1/3,751,147,59,18,14,71,3.60,FALSE,"wikipedia-season-page; line from user's screenshot of KBO player page (KBO lists birth date 1990-01-25, MLB 1990-02-25); MLB ID checked (born 1990-02-25)"
+2023,HT,마리오 산체스,Mario Sanchez,532936,12,,63 2/3,285,59,15,4,7,42,5.94,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-10-31)
+2023,HT,숀 앤더슨,Shaun Anderson,641312,14,,79,336,64,26,2,6,33,3.76,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-10-29)
+2023,HT,아도니스 메디나,Adonis Medina,658431,12,,58,269,36,29,9,6,39,6.05,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-12-18)
+2023,HT,토마스 파노니,Thomas Pannone,623381,16,,82 1/3,351,66,23,2,6,39,4.26,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-04-28)
 2023,LG,아담 플럿코,Adam Plutko,592644,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,LG,케이시 켈리,Casey Kelly,543391,30,,178 2/3,746,129,39,6,10,76,3.83,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-10-04)
 2023,NC,에릭 페디,Erick Fedde,607200,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,NC,태너 털리,Tanner Tully,668684,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,NC,테일러 와이드너,Taylor Widener,642203,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,OB,라울 알칸타라,Raúl Alcántara,593417,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,NC,태너 털리,Tanner Tully,668684,11,,64 2/3,265,47,13,1,6,21,2.92,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page (registered as 태너); MLB ID checked (born 1994-11-30)
+2023,NC,테일러 와이드너,Taylor Widener,642203,0,,0,0,0,0,0,0,0,,TRUE,"wikipedia-season-page; zero line: KBO page gives one combined 2023 line, listed under 삼성, so the whole season is in the 삼성 row; MLB ID checked (born 1994-10-24)"
+2023,OB,라울 알칸타라,Raúl Alcántara,593417,31,,192,777,162,35,5,16,57,2.67,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-04)
 2023,OB,브랜던 워델,Brandon Waddell,663399,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,SK,로에니스 엘리아스,Roenis Elías,606273,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,SK,로에니스 엘리아스,Roenis Elías,606273,22,,131 1/3,548,93,33,6,12,54,3.70,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1988-08-01)
 2023,SK,에니 로메로,Enny Romero,544836,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,SK,커크 맥카티,Kirk McCarty,668948,,,,,,,,,,,FALSE,wikipedia-season-page
+2023,SK,커크 맥카티,Kirk McCarty,668948,24,,130,543,116,45,1,10,49,3.39,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1995-10-12)
 2023,SS,데이비드 뷰캐넌,David Buchanan,571527,,,,,,,,,,,FALSE,wikipedia-season-page
 2023,SS,앨버트 수아레즈,Albert Suárez,544150,,,,,,,,,,,TRUE,wikipedia-season-page
-2023,SS,테일러 와이드너,Taylor Widener,642203,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,WO,아리엘 후라도,Ariel Jurado,642558,,,,,,,,,,,FALSE,wikipedia-season-page
-2023,WO,에릭 요키시,Eric Jokisch,518852,,,,,,,,,,,TRUE,wikipedia-season-page
-2024,HH,라이언 와이스,Ryan Weiss,680802,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,HH,리카르도 산체스,Ricardo Sanchez,645307,,,,,,,,,,,TRUE,wikipedia-season-page
-2024,HH,펠릭스 페냐,Félix Peña,570240,,,,,,,,,,,TRUE,wikipedia-season-page
+2023,SS,테일러 와이드너,Taylor Widener,642203,21,,115,495,99,40,6,7,58,4.54,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-10-24)
+2023,WO,아리엘 후라도,Ariel Jurado,642558,30,,183 2/3,763,147,41,9,7,54,2.65,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-01-30)
+2023,WO,에릭 요키시,Eric Jokisch,518852,12,,65 2/3,286,51,14,3,3,32,4.39,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-07-29)
+2024,HH,라이언 와이스,Ryan Weiss,680802,16,,91 2/3,384,98,29,3,8,38,3.73,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-12-10)
+2024,HH,리카르도 산체스,Ricardo Sanchez,645307,11,,53 1/3,245,56,21,10,2,25,4.22,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1997-04-11)
+2024,HH,펠릭스 페냐,Félix Peña,570240,9,,37 1/3,171,29,20,0,6,26,6.27,TRUE,"wikipedia-season-page; line from user's screenshot of KBO player page (KBO lists birth date 1990-01-25, MLB 1990-02-25); MLB ID checked (born 1990-02-25)"
 2024,HH,하이메 바리아,Jaime Barría,642545,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,HT,윌 크로우,Wil Crowe,640444,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,HT,제임스 네일,James Naile,664942,,,,,,,,,,,FALSE,wikipedia-season-page
+2024,HT,윌 크로우,Wil Crowe,640444,8,,40 1/3,172,43,12,1,2,16,3.57,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-09-09)
+2024,HT,제임스 네일,James Naile,664942,26,,149 1/3,642,138,35,9,11,42,2.53,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1993-02-08)
 2024,LG,디트릭 엔스,Dietrich Enns,608650,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,LG,엘리에이저 에르난데스,Elieser Hernández,622694,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,LG,케이시 켈리,Casey Kelly,543391,,,,,,,,,,,TRUE,wikipedia-season-page
-2024,NC,다니엘 카스타노,Daniel Castano,641447,,,,,,,,,,,TRUE,wikipedia-season-page
-2024,NC,카일 하트,Kyle Hart,606996,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,OB,라울 알칸타라,Raúl Alcántara,593417,,,,,,,,,,,TRUE,wikipedia-season-page
+2024,LG,엘리에이저 에르난데스,Elieser Hernández,622694,11,,47,195,55,16,2,5,21,4.02,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1995-05-03)
+2024,LG,케이시 켈리,Casey Kelly,543391,19,,113 2/3,495,69,25,6,13,57,4.51,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1989-10-04)
+2024,NC,다니엘 카스타노,Daniel Castano,641447,19,,111 2/3,476,89,25,7,11,54,4.35,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1994-09-17)
+2024,NC,카일 하트,Kyle Hart,606996,26,,157,631,182,38,11,11,47,2.69,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-11-23)
+2024,OB,라울 알칸타라,Raúl Alcántara,593417,12,,64 1/3,270,34,22,2,10,34,4.76,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-04)
 2024,OB,브랜던 워델,Brandon Waddell,663399,,,,,,,,,,,FALSE,wikipedia-season-page
 2024,SK,드류 앤더슨,Drew Anderson,623454,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,SK,로버트 더거,Robert Dugger,667498,,,,,,,,,,,TRUE,wikipedia-season-page
-2024,SK,로에니스 엘리아스,Roenis Elías,606273,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,SS,데니 레예스,Denyi Reyes,660593,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,SS,코너 시볼드,Connor Seabold,657756,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,WO,아리엘 후라도,Ariel Jurado,642558,,,,,,,,,,,FALSE,wikipedia-season-page
-2024,WO,엔마누엘 데 헤수스,Enmanuel De Jesus,646241,,,,,,,,,,,FALSE,wikipedia-season-page
-2022,HT,로니 윌리엄스,Ronnie Williams,,,,,,,,,,,,TRUE,"wikipedia-season-page; role by Claude, verify"
-2023,OB,딜런 파일,Dylan File,,,,,,,,,,,,TRUE,"wikipedia-season-page; role by Claude, verify"
-2023,WO,이언 매키니,Ian McKinney,,,,,,,,,,,,FALSE,"wikipedia-season-page; role by Claude, verify"
-2024,OB,조던 발라조빅,Jordan Balazovic,,,,,,,,,,,,FALSE,"wikipedia-season-page; role by Claude, verify"
-2025,NC,라일리 톰슨,Riley Thompson,,30,,,,216,,,,,3.45,,"user screenshot 2025; English name by Claude, verify"
+2024,SK,로버트 더거,Robert Dugger,667498,6,,22 2/3,116,18,10,3,2,32,12.71,TRUE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1995-07-03)
+2024,SK,로에니스 엘리아스,Roenis Elías,606273,22,,123 2/3,525,104,30,6,13,56,4.08,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1988-08-01)
+2024,SS,데니 레예스,Denyi Reyes,660593,26,,144,617,114,30,7,15,61,3.81,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-11-02)
+2024,SS,코너 시볼드,Connor Seabold,657756,28,,160,663,158,40,19,21,61,3.43,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page (registered as 코너); MLB ID checked (born 1996-01-24)
+2024,WO,아리엘 후라도,Ariel Jurado,642558,30,,190 1/3,779,169,32,9,19,71,3.36,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-01-30)
+2024,WO,엔마누엘 데 헤수스,Enmanuel De Jesus,646241,30,,171 1/3,728,178,44,14,22,70,3.68,FALSE,wikipedia-season-page; line from user's screenshot of KBO player page; MLB ID checked (born 1996-12-10)
+2022,HT,로니 윌리엄스,Ronnie Williams,657122,,,,,,,,,,,TRUE,"wikipedia-season-page; role and MLB ID checked against MLB Stats API"
+2023,OB,딜런 파일,Dylan File,668766,2,,9,45,2,5,0,2,8,8.00,TRUE,wikipedia-season-page; pitcher per KBO page (registered as 딜런); line from user's screenshot of KBO player page; MLB ID checked (born 1996-06-04)
+2023,WO,이언 매키니,Ian McKinney,641855,12,,59 1/3,268,39,36,1,10,43,6.52,FALSE,wikipedia-season-page; pitcher per KBO page (registered as 맥키니); line from user's screenshot of KBO player page; MLB ID checked (born 1994-11-18)
+2024,OB,조던 발라조빅,Jordan Balazovic,666364,12,,57,250,69,28,2,3,27,4.26,FALSE,wikipedia-season-page; pitcher per KBO page; line from user's screenshot of KBO player page; MLB ID checked (born 1998-09-17)
+2025,NC,라일리 톰슨,Riley Thompson,663929,30,,172,709,216,56,3,18,66,3.45,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-07-09)
 2025,HH,코디 폰세,Cody Ponce,,29,,,,252,,,,,1.89,,"user screenshot 2025; English name by Claude, verify"
-2025,HH,라이언 와이스,Ryan Weiss,680802,30,,,,207,,,,,2.87,,user screenshot 2025
-2025,SS,아리엘 후라도,Ariel Jurado,642558,30,,,,142,,,,,2.60,,user screenshot 2025
-2025,LG,요니 치리노스,Yonny Chirinos,,30,,,,137,,,,,3.31,,"user screenshot 2025; English name by Claude, verify"
+2025,HH,라이언 와이스,Ryan Weiss,680802,30,,178 2/3,725,207,56,13,13,57,2.87,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-12-10)
+2025,SS,아리엘 후라도,Ariel Jurado,642558,30,,197 1/3,786,142,36,4,17,57,2.60,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-01-30)
+2025,LG,요니 치리노스,Yonny Chirinos,630023,30,,177,737,137,36,9,5,65,3.31,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1993-12-26)
 2025,SK,드류 앤더슨,Drew Anderson,623454,30,,,,245,,,,,2.25,,user screenshot 2025
-2025,HT,아담 올러,Adam Oller,,26,,,,169,,,,,3.62,,"user screenshot 2025; English name by Claude, verify"
-2025,SK,미치 화이트,Mitch White,,24,,,,137,,,,,2.87,,"user screenshot 2025; English name by Claude, verify"
-2025,OB,잭 로그,Zach Logue,,30,,,,156,,,,,2.81,,"user screenshot 2025; English name by Claude, verify"
-2025,LT,터커 데이비슨,Tucker Davidson,,22,,,,119,,,,,3.65,,"user screenshot 2025; English name by Claude, verify"
-2025,KT,엔마누엘 데 헤수스,Enmanuel De Jesus,646241,32,,,,165,,,,,3.96,,user screenshot 2025
-2025,OB,콜 어빈,Cole Irvin,,28,,,,128,,,,,4.48,,"user screenshot 2025; English name by Claude, verify"
-2025,HT,제임스 네일,James Naile,664942,27,,,,152,,,,,2.25,,user screenshot 2025
-2025,WO,라울 알칸타라,Raúl Alcántara,593417,19,,,,92,,,,,3.27,,user screenshot 2025
-2025,NC,로건 앨런,Logan Allen,,32,,,,149,,,,,4.53,,"user screenshot 2025; English name by Claude, verify"
-2025,LT,감보아,,,19,,,,117,,,,,3.58,,user screenshot 2025; add English name
+2025,HT,아담 올러,Adam Oller,670124,26,,149,620,169,47,8,8,60,3.62,FALSE,"user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1994-10-17)"
+2025,SK,미치 화이트,Mitch White,669952,24,,134 2/3,562,137,44,8,9,43,2.87,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1994-12-28)
+2025,OB,잭 로그,Zach Logue,656657,30,,176,722,156,39,17,8,55,2.81,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-04-23)
+2025,LT,터커 데이비슨,Tucker Davidson,656353,22,,123 1/3,529,119,48,5,10,50,3.65,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-03-25)
+2025,KT,엔마누엘 데 헤수스,Enmanuel De Jesus,646241,32,,163 2/3,712,165,44,8,17,72,3.96,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-12-10)
+2025,OB,콜 어빈,Cole Irvin,608344,28,,144 2/3,649,128,79,18,9,72,4.48,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1994-01-31)
+2025,HT,제임스 네일,James Naile,664942,27,,164 1/3,664,152,41,15,6,41,2.25,FALSE,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1993-02-08)
+2025,WO,라울 알칸타라,Raúl Alcántara,593417,19,,121,492,92,10,4,11,44,3.27,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1992-12-04)
+2025,NC,로건 앨런,Logan Allen,663531,32,,173,770,149,67,10,18,87,4.53,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1997-05-23)
+2025,LT,감보아,Alec Gamboa,687941,19,,108,475,117,49,4,6,43,3.58,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1997-01-17)
 2025,LG,앤더스 톨허스트,Anders Tolhurst,,8,,,,45,,,,,2.86,,"user screenshot 2025; English name by Claude, verify"
-2025,SS,가라비토,,,15,,,,84,,,,,2.64,,user screenshot 2025; add English name
-2025,LG,엘리에이저 에르난데스,Elieser Hernández,622694,14,,,,73,,,,,4.23,,user screenshot 2025
-2025,WO,케니 로젠버그,Kenny Rosenberg,,13,,,,80,,,,,3.23,,"user screenshot 2025; English name by Claude, verify"
-2025,SS,데니 레예스,Denyi Reyes,660593,10,,,,35,,,,,4.14,,user screenshot 2025
-2025,KT,패트릭 머피,Patrick Murphy,,15,,,,45,,,,,3.12,,"user screenshot 2025; English name by Claude, verify"
-2025,LT,찰리 반즈,Charlie Barnes,656212,8,,,,38,,,,,5.32,,user screenshot 2025
-2025,WO,메르세데스,C.C. Mercedes,,8,,,,41,,,,,4.47,,"user screenshot 2025; English name by Claude, verify"
+2025,SS,가라비토,Gerson Garabito,642520,15,,78 1/3,327,84,37,6,6,23,2.64,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1995-08-19)
+2025,LG,엘리에이저 에르난데스,Elieser Hernández,622694,14,,66,276,73,24,5,7,31,4.23,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1995-05-03)
+2025,WO,케니 로젠버그,Kenny Rosenberg,670046,13,,75 1/3,320,80,25,4,5,27,3.23,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1995-07-09)
+2025,SS,데니 레예스,Denyi Reyes,660593,10,,50,215,35,12,3,5,23,4.14,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1996-11-02)
+2025,KT,패트릭 머피,Patrick Murphy,641907,15,,60 2/3,267,45,21,2,2,21,3.12,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1995-06-10)
+2025,LT,찰리 반즈,Charlie Barnes,656212,8,,45 2/3,204,38,17,2,4,27,5.32,,user screenshot 2025; line from user's screenshot of KBO player page; MLB ID checked (born 1995-10-01)
+2025,WO,메르세데스,C.C. Mercedes,608571,8,,,,41,,,,,4.47,,"user screenshot 2025; MLB ID checked against MLB Stats API (listed there as Cristopher Crisostomo)"
 2025,LT,빈스 벨라스케즈,Vince Velasquez,,11,,,,28,,,,,8.23,,"user screenshot 2025; English name by Claude, verify"
-2025,LG,코엔 윈,Coen Wynne,,5,,,,8,,,,,7.04,,"user screenshot 2025; English name by Claude, verify"
-2025,WO,라클란 웰스,Lachlan Wells,,4,,,,16,,,,,3.15,,"user screenshot 2025; English name by Claude, verify"
+2025,LG,코엔 윈,Coen Wynne,807650,5,,,,8,,,,,7.04,,"user screenshot 2025; English name and MLB ID checked against MLB Stats API"
+2025,WO,라클란 웰스,Lachlan Wells,649143,4,,,,16,,,,,3.15,,"user screenshot 2025; English name and MLB ID checked against MLB Stats API"
+2018,SK,앙헬 산체스,Angel Sánchez,605795,29,,145 1/3,632,124,39,7,26,79,4.89,FALSE,added from user's screenshot of KBO player page (Wikipedia's SK list stops at 2017); MLB ID checked (born 1989-11-28)
+2019,SK,앙헬 산체스,Angel Sánchez,605795,28,,165,671,148,42,2,2,48,2.62,,added from user's screenshot of KBO player page (Wikipedia's SK list stops at 2017); MLB ID checked (born 1989-11-28)
+2019,LG,케이시 켈리,Casey Kelly,543391,29,,180 1/3,747,126,41,16,7,51,2.55,FALSE,added; line from user's screenshot of KBO player page (row added: Wikipedia's LG list stops at 2018); MLB ID checked (born 1989-10-04)
+2022,HH,닉 킹엄,Nick Kingham,592468,3,,16 1/3,70,18,5,1,1,5,2.76,,added; line from user's screenshot of KBO player page (row added: missing from Wikipedia's 2022 list); MLB ID checked (born 1991-11-08)
+2024,NC,에릭 요키시,Eric Jokisch,518852,8,,39 1/3,189,32,20,2,5,25,5.72,,added; line from user's screenshot of KBO player page (row added: missing from Wikipedia's 2024 list); MLB ID checked (born 1989-07-29)
+2019,LG,타일러 윌슨,Tyler Wilson,592869,30,,185,763,137,44,10,7,60,2.92,FALSE,added; line from user's screenshot of KBO player page (row added: Wikipedia's LG list stops at 2018); MLB ID checked (born 1989-09-25)
+2019,OB,세스 후랭코프,Seth Frankoff,571676,22,,117 1/3,495,111,30,13,5,47,3.61,FALSE,added; line from user's screenshot of KBO player page (row added: Wikipedia's OB list stops at 2018); MLB ID checked (born 1988-08-27)
+2019,OB,조쉬 린드블럼,Josh Lindblom,458676,30,,194 2/3,773,189,29,6,13,54,2.50,FALSE,added; line from user's screenshot of KBO player page (row added: Wikipedia's OB list stops at 2018); MLB ID checked (born 1987-06-15)
+2018,SK,메릴 켈리,Merrill Kelly,518876,28,,158 1/3,674,161,47,13,18,72,4.09,FALSE,added; line from user's screenshot of KBO player page (row added: Wikipedia's SK list stops at 2017); MLB ID checked (born 1988-10-14)
