@@ -52,10 +52,17 @@ cli::cli_alert_info("Fetching history for {length(ids)} pitcher{?s} (about one p
 pro    <- purrr::map(ids, mlb_pitching_history, .progress = TRUE) |> purrr::list_rbind()
 people <- mlb_people(ids)
 
+# Triple-A league averages for every season a pre-KBO window can touch
+# (two requests per season, league totals only).
+env_seasons <- setdiff(seq(study_start - 2L, max(kbo$season)), 2020L)  # no minor-league season in 2020
+cli::cli_alert_info("Fetching Triple-A league averages for {length(env_seasons)} seasons.")
+aaa_env <- purrr::map(env_seasons, aaa_team_pitching) |> purrr::list_rbind() |> aaa_league_env()
+
 con <- kbo_connect()
 db_replace(con, "kbo_foreign_pitching", kbo)
 db_replace(con, "mlb_milb_pitching", pro)
 db_replace(con, "mlb_people", people)
+db_replace(con, "aaa_league_env", aaa_env)
 DBI::dbDisconnect(con)
 
 debuts <- kbo_debuts(kbo)
