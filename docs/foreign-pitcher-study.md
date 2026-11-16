@@ -147,7 +147,7 @@ republish the raw tables, and get permission before any monetized use.
 | 1 | Roster 2010–2025 (Wikipedia team and season pages, plus a 2025 table from the user), MLB IDs, MLB/MiLB history in DuckDB, entry CSV with checks | Claude | **Done** (2026-11-11): 236 debuts since 2010, 180 with Triple-A history |
 | 2 | Fill debut-season lines (IP, BF, SO, BB, HBP, HR, ER); league pitching totals for 2012–2025 | You and Claude | **Done** (2026-11-12): league totals 2012–2025; 160 debuts with a full KBO line and 100+ Triple-A batters faced. Sources: KBO player pages (screenshots) and the KBO Encyclopedia 2015 |
 | 3 | First-look report: AAA K-BB% vs KBO K-BB%, and release rate by profile | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-first-look.qmd`, 158 debuts. K% (r 0.43) and BB% (0.41) carry over, HR% and AAA ERA don't; release follows KBO results. Mexican League seasons, which MLB files as "AAA", are now excluded |
-| 4 | Model with time-split validation | | |
+| 4 | Model with time-split validation | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-model.qmd`. Weighted ridge; feature set chosen in training. Test 2020–25 vs "average": K% 36% better (raw AAA K%), BB% 10% (league-adjusted), FIP- and release about 0. Recent foreign pitchers out-strike the KBO more (−0.2 → +2.7 pts), tracking raw, not league-adjusted, Triple-A K% |
 | 5 | Statcast stuff features: does stuff add predictive value? | | |
 | 6 | Scouting board for the 2026–27 offseason, plus a backtest | | |
 | 7 | Write-up (Quarto paper and a short video), then contact professors, Statiz, Sports2i | | |

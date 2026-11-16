@@ -320,9 +320,11 @@ it's what a club actually cares about: did the signing last?
   pitchers*; they may be weaker for the pitchers clubs passed on.
 - **Small samples.** One KBO season is 50 to 900 batters faced. Weighting
   helps, but a single season's K% still has real noise.
-- **Triple-A environment.** Triple-A rates aren't yet adjusted for their own
-  league and year (the Pacific Coast League is a hitters' league; strikeouts
-  rose across the minors). Adjusting them should strengthen these links.
+- **Triple-A environment.** These Triple-A rates are as recorded, not
+  adjusted for league and year. The [Milestone 4 report](foreign-pitchers-model.html)
+  tests the adjustment. It strengthens the walk link but weakens the
+  strikeout link: recent foreign pitchers really do strike out more KBO
+  batters, and only the raw Triple-A rate rose with them.
 - **Walk definitions differ slightly.** Triple-A BB% excludes intentional
   walks; the KBO lines include them. This shifts levels, not the ranking.
 - **Released flags for 2025** are missing for `r sum(is.na(study$released))`
@@ -330,8 +332,8 @@ it's what a club actually cares about: did the signing last?
 
 ## What comes next
 
-1. **Milestone 4, the model.** Predict KBO K%, BB% and FIP- from Triple-A
-   rates (adjusted for their league and year), age and handedness. Train on
+1. **Milestone 4, the model** ([report](foreign-pitchers-model.html)).
+   Predict KBO K%, BB% and FIP- from Triple-A rates, age and handedness. Train on
    2012–2019 debuts, test on 2020–2025, and compare against two baselines:
    every pitcher is average, and a one-variable line on K-BB%.
 2. **Milestone 5, stuff.** Add Statcast velocity and movement for pitchers

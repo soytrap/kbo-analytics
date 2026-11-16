@@ -1,0 +1,410 @@
+---
+title: "Predicting a foreign pitcher's first KBO season"
+subtitle: "Milestone 4 of the foreign-pitcher study: a model, tested on seasons it never saw"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  train_first: 2012
+  train_last: 2019
+  test_first: 2020
+  test_last: 2025
+  min_aaa_bf: 100
+---
+
+```{r}
+#| label: setup
+invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+library(ggplot2)
+
+con <- kbo_connect(read_only = TRUE)
+tbl <- function(x) tibble::as_tibble(DBI::dbGetQuery(con, paste("SELECT * FROM", x)))
+kbo <- tbl("kbo_foreign_pitching"); pro <- tbl("mlb_milb_pitching"); people <- tbl("mlb_people")
+league <- tbl("league_pitching"); env <- tbl("aaa_league_env")
+DBI::dbDisconnect(con)
+
+train <- params$train_first:params$train_last
+test  <- params$test_first:params$test_last
+
+study <- kbo_debuts(kbo) |>
+  pre_kbo_features(pro, people, env = env) |>
+  kbo_outcomes(league) |>
+  dplyr::filter(debut_season %in% c(train, test), dplyr::coalesce(aaa_bf, 0) >= params$min_aaa_bf,
+                !is.na(bf), bf > 0)
+mf <- model_frame(study)
+
+outcomes <- c(kbo_k_rel = "K%", kbo_bb_rel = "BB%", kbo_kbb_rel = "K-BB%", kbo_fip_minus = "FIP-")
+runs <- purrr::imap(outcomes, function(label, o) {
+  choice <- choose_feature_set(mf, o, train)
+  res <- time_split(mf, o, train, test, feature_sets[[choice$set]])
+  loso <- leave_one_season_out(mf, o, c(train, test), feature_sets[[choice$set]])
+  c(res, list(label = label, choice = choice, loso = loso$skill))
+})
+
+k <- runs$kbo_k_rel; b <- runs$kbo_bb_rel; f <- runs$kbo_fip_minus
+skill <- function(r, m = "ridge") r$scores$skill[r$scores$model == m]
+rmse  <- function(r, m) r$scores$rmse[r$scores$model == m]
+# Share of the predictable part (total error minus pure sampling noise) the model removes.
+explained <- function(r) (rmse(r, "mean_only")^2 - rmse(r, "ridge")^2) / (rmse(r, "mean_only")^2 - r$noise_floor_rmse^2)
+pct <- function(x, acc = 1) scales::percent(x, accuracy = acc)
+
+era <- study |>
+  dplyr::mutate(era = ifelse(debut_season %in% train, "train", "test")) |>
+  dplyr::group_by(era) |>
+  dplyr::summarise(kbo_k_rel = weighted.mean(kbo_k_rel, bf), aaa_k_pct = weighted.mean(aaa_k_pct, bf),
+                   aaa_k_rel = weighted.mean(aaa_k_rel, bf), fip_minus = weighted.mean(kbo_fip_minus, bf), n = dplyr::n())
+e_tr <- dplyr::filter(era, era == "train"); e_te <- dplyr::filter(era, era == "test")
+
+caption <- paste0(
+  "KBO: koreabaseball.com player pages (copied by hand), KBO Encyclopedia 2015, KBO team records. ",
+  "Triple-A: MLB Stats API (player seasons and league totals; Mexican League excluded).\n",
+  nrow(study), " foreign pitchers with ", params$min_aaa_bf, "+ Triple-A batters faced in the two seasons before their KBO debut. ",
+  "Trained on ", params$train_first, "–", params$train_last, " debuts (n = ", k$n_train, "), tested on ",
+  params$test_first, "–", params$test_last, " (n = ", k$n_test, ")."
+)
+```
+
+## In short
+
+- **The test.** A model trained only on the `r k$n_train` foreign pitchers
+  who debuted in `r params$train_first`–`r params$train_last` predicted the
+  `r k$n_test` who debuted in `r params$test_first`–`r params$test_last`.
+  That's how a club would use it: learn from the past, predict the next
+  signing.
+- **Strikeout rate is predictable.** The model's errors on the test years
+  were `r pct(skill(k))` smaller (in squared terms) than guessing "average
+  foreign pitcher" for everyone. Of the part of a season that isn't pure
+  sampling luck, it explains about **`r pct(explained(k))`**.
+- **Walk rate is somewhat predictable** (`r pct(skill(b))` better than
+  average on the test years, `r pct(b$loso)` when each season is held out in
+  turn).
+- **Runs allowed (FIP-) aren't**, from these numbers. Inside the training
+  years nothing beat the average, so the model shrinks to it.
+- **A finding along the way:** for strikeouts, a pitcher's *raw* Triple-A
+  rate predicts better than his rate relative to his Triple-A league. Recent
+  foreign pitchers strike out far more KBO batters than earlier ones, and
+  only the raw numbers saw that coming.
+
+## The setup
+
+**Outcomes** (debut season, relative to that KBO season's league): K%,
+BB%, K-BB%, and FIP- (100 = league average, lower is better).
+
+**What the model may use** is what a club knows when it signs a pitcher:
+his Triple-A strikeout, walk, home-run and ground-ball rates over the two
+seasons before, his age, his throwing hand, and his MLB experience.
+
+**Three versions of the Triple-A numbers** were tried: as recorded, relative
+to his own league that year (the International and Pacific Coast leagues
+differ, and Triple-A changed a lot after 2019), and both together. **The
+choice was made using the training years only**: each version was scored
+by holding out one training season at a time, and the smallest version
+within 1% of the best won. The test years were never used to choose
+anything.
+
+**The model** is a ridge regression: a straight-line model that pulls every
+prediction toward the average foreign pitcher unless the Triple-A record
+clearly says otherwise. With about a hundred training pitchers, that
+caution is what keeps it from chasing noise. Every pitcher counts in
+proportion to the batters he faced in Korea.
+
+**Two baselines** to beat: everyone gets the average of the training years,
+and a one-variable line on raw Triple-A K-BB%.
+
+## How well it predicts
+
+```{r}
+#| label: fig-skill
+#| fig-width: 13.33
+#| fig-height: 7.5
+sk <- purrr::map(runs, function(r) {
+  r$scores |>
+    dplyr::filter(model %in% c("one_var", "ridge")) |>
+    dplyr::mutate(outcome = r$label)
+}) |> purrr::list_rbind() |>
+  dplyr::mutate(
+    model = factor(dplyr::recode(model, one_var = "One line on Triple-A K-BB%", ridge = "Full model"),
+                   levels = c("One line on Triple-A K-BB%", "Full model")),
+    outcome = factor(outcome, levels = rev(unname(outcomes)))
+  )
+
+p1 <- ggplot(sk, aes(skill, outcome, fill = model)) +
+  geom_vline(xintercept = 0, colour = "grey40") +
+  geom_col(position = position_dodge(width = 0.7), width = 0.65) +
+  geom_text(aes(label = pct(skill), hjust = ifelse(skill >= 0, -0.15, 1.15)),
+            position = position_dodge(width = 0.7), size = 5.5, family = kbo_font()) +
+  scale_fill_manual(values = c("One line on Triple-A K-BB%" = kbo_colors[["neutral"]],
+                               "Full model" = kbo_colors[["lucky"]]), name = NULL) +
+  scale_x_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0.15, 0.15))) +
+  labs(
+    title = "On seasons it never saw, the model predicts strikeouts best and runs allowed barely at all",
+    subtitle = sprintf("How much smaller the squared errors are than guessing 'average foreign pitcher', %d–%d debuts",
+                       params$test_first, params$test_last),
+    x = "Improvement over the average (0% = no better; negative = worse)", y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(panel.grid.major.y = element_blank())
+p1
+invisible(save_kbo_plot(p1, "foreign-pitchers-model-skill.png"))
+```
+
+```{r}
+#| label: tbl-results
+purrr::map(runs, function(r) {
+  tibble::tibble(
+    Outcome = r$label,
+    `Triple-A numbers (chosen in training)` = r$choice$set,
+    `Average-only error` = rmse(r, "mean_only"),
+    `One-line error` = rmse(r, "one_var"),
+    `Model error` = rmse(r, "ridge"),
+    `Improvement, test years` = skill(r),
+    `Improvement, each season held out` = r$loso,
+    `80% intervals that caught the result` = r$coverage
+  )
+}) |>
+  purrr::list_rbind() |>
+  gt::gt() |>
+  gt::fmt_number(columns = 3:5, decimals = 3, rows = Outcome != "FIP-") |>
+  gt::fmt_number(columns = 3:5, decimals = 1, rows = Outcome == "FIP-") |>
+  gt::fmt_percent(columns = 6:8, decimals = 0) |>
+  gt::tab_source_note(paste(
+    "Errors are root-mean-square, weighted by KBO batters faced (rates in fractions, so 0.039 = 3.9 points; FIP- in index points).",
+    "'Each season held out': every debut season 2012–2025 predicted by a model trained on all the others."
+  ))
+```
+
+One result looks odd: for FIP-, the one-line baseline
+(`r pct(skill(f, "one_var"))`) beat the full model
+(`r pct(skill(f))`). Inside the training years nothing predicted FIP-
+better than the average, so the full model sensibly shrank to the average.
+The test years then turned out better than the training years across the
+board (next sections), and raw K-BB% happened to rise with them. That's a
+lucky ride on the drift, not evidence that one line predicts run prevention.
+
+Even a perfect model would miss: a 500-batter season has a few points of
+pure luck in it. On the test years, that sampling noise alone accounts for
+a strikeout-rate error of about `r sprintf("%.1f", 100 * k$noise_floor_rmse)`
+points, out of `r sprintf("%.1f", 100 * rmse(k, "mean_only"))` for the
+average-only guess. The model closes about `r pct(explained(k))` of the gap
+between the two.
+
+## Strikeouts: predicted vs actual
+
+```{r}
+#| label: fig-k-pred
+#| fig-width: 13.33
+#| fig-height: 7.5
+kp <- k$preds |>
+  dplyr::mutate(caught = actual >= lo & actual <= hi,
+                status = ifelse(caught, "Inside the 80% interval", "Outside"))
+p2 <- ggplot(kp, aes(ridge, actual)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_linerange(aes(ymin = lo, ymax = hi), colour = "grey80", linewidth = 0.8) +
+  geom_point(aes(size = bf, colour = status), alpha = 0.85) +
+  ggrepel::geom_text_repel(
+    data = dplyr::slice_max(kp, abs(actual - ridge) * sqrt(bf), n = 6),
+    aes(label = paste0(name_en, " ", debut_season)), size = 4.2, family = kbo_font(),
+    colour = "grey25", seed = 1, box.padding = 0.5, min.segment.length = 0
+  ) +
+  scale_colour_manual(values = c("Inside the 80% interval" = kbo_colors[["lucky"]],
+                                 "Outside" = kbo_colors[["unlucky"]]), name = NULL) +
+  scale_size_area(max_size = 6, guide = "none") +
+  scale_x_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  scale_y_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  labs(
+    title = sprintf("Predicted strikeout rates for %d–%d debuts, from a model that only saw %d–%d",
+                    params$test_first, params$test_last, params$train_first, params$train_last),
+    subtitle = sprintf("KBO K%% minus league. Grey bars: 80%% prediction intervals, which caught %s of pitchers. Dashed line: perfect prediction.",
+                       pct(k$coverage)),
+    x = "Predicted before the season", y = "What happened", caption = caption
+  ) +
+  theme_kbo()
+p2
+invisible(save_kbo_plot(p2, "foreign-pitchers-model-k-predicted.png"))
+```
+
+The intervals caught `r pct(k$coverage)` of the test pitchers, short of the
+80% they aim for. The test years drifted from the training years (next
+section), and an interval built on the past is too narrow for a future that
+changed. Walk-rate intervals, where nothing drifted, caught
+`r pct(b$coverage)`.
+
+## Why raw Triple-A strikeouts work better
+
+```{r}
+#| label: fig-drift
+#| fig-width: 13.33
+#| fig-height: 7.5
+by_season <- study |>
+  dplyr::group_by(debut_season) |>
+  dplyr::summarise(n = dplyr::n(),
+                   `Triple-A K% (raw)` = weighted.mean(aaa_k_pct, bf),
+                   `Triple-A K% vs their league` = weighted.mean(aaa_k_rel, bf),
+                   `KBO K% vs the KBO` = weighted.mean(kbo_k_rel, bf), .groups = "drop") |>
+  tidyr::pivot_longer(-c(debut_season, n), names_to = "series", values_to = "value")
+by_season$series <- factor(by_season$series, levels = c("Triple-A K% (raw)",
+  "Triple-A K% vs their league", "KBO K% vs the KBO"))
+
+p3 <- ggplot(by_season, aes(debut_season, value)) +
+  annotate("rect", xmin = params$test_first - 0.5, xmax = params$test_last + 0.5, ymin = -Inf, ymax = Inf,
+           fill = "grey93") +
+  geom_line(colour = kbo_colors[["lucky"]], linewidth = 1) +
+  geom_point(colour = kbo_colors[["lucky"]], size = 2.5) +
+  facet_wrap(~ series, scales = "free_y") +
+  scale_y_continuous(labels = function(x) ifelse(abs(x) > 0.1, scales::percent(x, accuracy = 1),
+                                                 sprintf("%+.0f pts", 100 * x))) +
+  scale_x_continuous(breaks = c(2012, 2016, 2020, 2024)) +
+  labs(
+    title = "Foreign pitchers now out-strike the KBO more; only raw Triple-A K% saw it coming",
+    subtitle = "Averages of each season's debuting foreign pitchers, weighted by KBO batters faced. Shaded: the test years.",
+    x = "Debut season", y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(strip.text = element_text(face = "bold", size = rel(0.95)))
+p3
+invisible(save_kbo_plot(p3, "foreign-pitchers-model-drift.png"))
+```
+
+From the training years to the test years, debuting foreign pitchers went
+from `r sprintf("%+.1f", 100 * e_tr$kbo_k_rel)` to
+`r sprintf("%+.1f", 100 * e_te$kbo_k_rel)` points of K% against the KBO, and
+their FIP- improved from `r sprintf("%.0f", e_tr$fip_minus)` to
+`r sprintf("%.0f", e_te$fip_minus)`. Their raw Triple-A K% rose with them
+(`r pct(e_tr$aaa_k_pct, 0.1)` to `r pct(e_te$aaa_k_pct, 0.1)`). Relative to
+their Triple-A leagues, though, they stayed about the same.
+
+The likely reading: Triple-A strikeouts rose because pitchers got better,
+with harder fastballs and nastier breaking balls, and KBO hitters didn't rise
+to match. A pitcher who is merely average in today's Triple-A brings stuff
+that plays up in Korea, so his absolute strikeout rate is what travels.
+
+Walks are different. Triple-A walk rates jumped after 2023, when Triple-A
+tested an automated strike zone. That's a change in the zone, not in the
+pitchers, and the training-years test correctly preferred the
+league-adjusted walk rate.
+
+This also corrects the [Milestone 3 report](foreign-pitchers-first-look.html),
+which expected league adjustment to strengthen every link. For strikeouts it
+does the opposite.
+
+## What the model leans on
+
+```{r}
+#| label: fig-coef
+#| fig-width: 13.33
+#| fig-height: 7.5
+nice <- c(aaa_k_pct = "Triple-A K%", aaa_bb_pct = "Triple-A BB%", aaa_hr_pct = "Triple-A HR rate",
+          aaa_gb_rate = "Triple-A ground-ball rate", aaa_k_rel = "Triple-A K% vs league",
+          aaa_bb_rel = "Triple-A BB% vs league", aaa_hr_rel = "Triple-A HR rate vs league",
+          aaa_gb_rel = "Ground-ball rate vs league", age = "Age", lefty = "Left-handed", mlb_exp = "MLB experience")
+# Refit on every season, the version a scouting board would use.
+full_fit <- function(r) {
+  X <- as.data.frame(mf[r$predictors])
+  cv <- cv_lambda(X, mf[[r$outcome]], mf$bf, mf$debut_season)
+  fit_ridge(X, mf[[r$outcome]], mf$bf, cv$lambda)
+}
+coefs <- purrr::map(list(k, b), function(r) {
+  fit <- full_fit(r)
+  tibble::tibble(outcome = paste("KBO", r$label), term = names(fit$beta), effect = unname(fit$beta))
+}) |> purrr::list_rbind() |>
+  dplyr::mutate(term = nice[term]) |>
+  dplyr::group_by(outcome) |>
+  dplyr::mutate(term = factor(term, levels = unique(term[order(abs(effect))]))) |>
+  dplyr::ungroup() |>
+  dplyr::mutate(outcome = factor(outcome, levels = c("KBO K%", "KBO BB%")))
+
+p4 <- ggplot(coefs, aes(effect, term, fill = effect > 0)) +
+  geom_vline(xintercept = 0, colour = "grey40") +
+  geom_col(width = 0.6) +
+  facet_wrap(~ outcome, scales = "free_y") +
+  scale_fill_manual(values = c(`TRUE` = kbo_colors[["lucky"]], `FALSE` = kbo_colors[["unlucky"]]), guide = "none") +
+  scale_x_continuous(labels = function(x) sprintf("%+.1f pts", 100 * x)) +
+  labs(
+    title = "Each model mostly uses the matching Triple-A rate",
+    subtitle = "Change in the predicted KBO rate for a one-standard-deviation higher value, everything else equal. Fit on all 2012–2025 debuts.",
+    x = "Effect on the predicted KBO rate", y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(strip.text = element_text(face = "bold", size = rel(1)), panel.grid.major.y = element_blank())
+p4
+invisible(save_kbo_plot(p4, "foreign-pitchers-model-effects.png"))
+```
+
+## Can it predict who gets released?
+
+```{r}
+#| label: release
+rk <- dplyr::filter(mf, !is.na(released))
+rtr <- dplyr::filter(rk, debut_season %in% train); rte <- dplyr::filter(rk, debut_season %in% test)
+glm_fit <- stats::glm(released ~ aaa_k_pct + aaa_bb_rel + age, family = stats::binomial, data = rtr)
+p_rel <- stats::predict(glm_fit, newdata = rte, type = "response")
+brier_model <- mean((rte$released - p_rel)^2)
+brier_base  <- mean((rte$released - mean(rtr$released))^2)
+brier_skill <- 1 - brier_model / brier_base
+```
+
+Barely, if at all. A logistic regression on Triple-A K%, BB% and age,
+trained on `r params$train_first`–`r params$train_last`, scored a Brier
+score of `r sprintf("%.3f", brier_model)` on the test years, against
+`r sprintf("%.3f", brier_base)` for simply predicting the training release
+rate (`r pct(mean(rtr$released))`) for everyone. Lower is better, so that's
+`r if (brier_skill > 0) paste(pct(brier_skill), "better") else paste(pct(-brier_skill), "worse")`,
+from only `r sum(rte$released)` releases among `r nrow(rte)` test pitchers:
+too few to tell apart from no skill. Releases also became rarer in the test years
+(`r pct(mean(rte$released))` of `r nrow(rte)` known outcomes), which fits
+the stronger recent pitchers above. As the Milestone 3 report showed, clubs
+release on what happens in Korea, and those first weeks are hard to
+foresee from Triple-A.
+
+## The 2025 debuts
+
+```{r}
+#| label: tbl-2025
+k$preds |>
+  dplyr::filter(debut_season == params$test_last) |>
+  dplyr::left_join(dplyr::select(b$preds, player_key, bb_pred = ridge, bb_actual = actual), by = "player_key") |>
+  dplyr::arrange(dplyr::desc(ridge)) |>
+  dplyr::transmute(
+    Pitcher = paste0(name_en, " (", name_ko, ")"), Team = team_code, `Batters faced` = bf,
+    `K% predicted` = ridge, `80% interval` = sprintf("%+.1f to %+.1f", 100 * lo, 100 * hi),
+    `K% actual` = actual, `BB% predicted` = bb_pred, `BB% actual` = bb_actual
+  ) |>
+  gt::gt() |>
+  gt::fmt(columns = c(`K% predicted`, `K% actual`, `BB% predicted`, `BB% actual`),
+          fns = function(x) sprintf("%+.1f", 100 * x)) |>
+  gt::tab_header(title = sprintf("%d debuts: predicted from %d–%d data only", params$test_last,
+                                 params$train_first, params$train_last),
+                 subtitle = "Rates in points above (+) or below (−) the KBO that season") |>
+  gt::tab_source_note("The interval covers one season's luck for a pitcher with that many batters faced.")
+```
+
+## Caveats
+
+- **About 160 pitchers in all**, and `r k$n_test` in the test. One more
+  unusual season could move these percentages by several points; the
+  leave-one-season-out column is the steadier guide.
+- **Selection.** These are pitchers KBO clubs chose. The model learns what
+  separates good signings from bad ones *among signings*, not across every
+  Triple-A pitcher. That matters for the scouting board, which will score
+  pitchers nobody signed.
+- **Drift.** The test years differed from the training years. That helped
+  show which numbers travel, but it means intervals built from the past run
+  narrow.
+- **No pitch data yet.** Velocity and movement aren't in the model. Given
+  what the drift section suggests, they may be what's driving the strikeout
+  gains.
+
+## What comes next
+
+1. **Milestone 5, stuff.** Add Statcast fastball velocity, movement and
+   whiff rates (MLB pitchers, and Triple-A from 2023), and test whether
+   they predict KBO strikeouts beyond the rates used here.
+2. **Milestone 6, the scouting board.** Score this offseason's available
+   pitchers with the strikeout and walk models, show intervals, and
+   backtest the board on past offseasons.
