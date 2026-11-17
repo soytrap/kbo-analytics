@@ -1,0 +1,412 @@
+---
+title: "KBO scouting board: foreign pitchers for 2027"
+subtitle: "Milestone 6 of the foreign-pitcher study: this offseason's free agents, ranked before the signings"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  top_n: 25
+  top_relievers: 10
+---
+
+```{r}
+#| label: setup
+invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+library(ggplot2)
+
+con <- kbo_connect(read_only = TRUE)
+tbl <- function(x) tibble::as_tibble(DBI::dbGetQuery(con, paste("SELECT * FROM", x)))
+pool <- tbl("board_pool"); pro <- tbl("board_pro"); people <- tbl("board_people"); env <- tbl("aaa_league_env")
+kbo <- tbl("kbo_foreign_pitching"); kbo_pro <- tbl("mlb_milb_pitching"); kbo_people <- tbl("mlb_people")
+league <- tbl("league_pitching")
+DBI::dbDisconnect(con)
+
+as_of  <- as.Date(pool$as_of[1])
+target <- as.integer(pool$target_season[1])
+known  <- read_known_signings(here::here("data-raw", "scouting", "known_signings.csv"))
+
+b <- build_board(pool = board_status(pool, known), pro = pro, people = people, env = env,
+                 kbo = kbo, kbo_pro = kbo_pro, kbo_people = kbo_people, league = league,
+                 target_season = target)
+board    <- b$board
+fit      <- dplyr::filter(board, in_profile)
+main     <- dplyr::filter(board, group == "Starters and swingmen")
+relief   <- dplyr::filter(board, group == "Relievers")
+open     <- dplyr::filter(main, available)
+open_rel <- dplyr::filter(relief, available)
+top      <- head(open, params$top_n)
+top_rel  <- head(open_rel, params$top_relievers)
+
+# Points with a sign; "+ 0" turns a rounded negative zero into "+0.0".
+pts  <- function(x, digits = 1) sprintf(paste0("%+.", digits, "f"), round(100 * x, digits) + 0)
+pct  <- function(x, acc = 1) scales::percent(x, accuracy = acc)
+half <- stats::qnorm(0.9) * b$kbb_sd
+date_long <- function(d) paste(format(d, "%B"), as.integer(format(d, "%d")), format(d, "%Y"), sep = " ") |>
+  sub(pattern = " (\\d+) ", replacement = " \\1, ")
+role_gap <- function(r) b$role_check$kbb_vs_prediction[b$role_check$role == r]
+fa_type <- function(how) dplyr::case_when(
+  how == "Minor-league free agent" ~ "minor-league FA",
+  how == "Released" ~ "released",
+  TRUE ~ "MLB-roster FA"
+)
+
+caption <- paste0(
+  "Availability and records: MLB Stats API (transactions since the season ended, and each pitcher's year-by-year record), as of ",
+  date_long(as_of), ".\nModel: trained on ", b$k_model$n, " foreign pitchers' KBO debuts, ", min(b$seasons), "–", max(b$seasons),
+  " (KBO records copied by hand; KBO Encyclopedia 2015). Predictions are relative to the KBO league average."
+)
+```
+
+## In short
+
+- **The pool.** Since the minor-league season ended, **`r nrow(pool)`
+  pitchers** from MLB, Triple-A and Double-A rosters have become free agents
+  or been released. `r nrow(board)` have enough recent Triple-A work for the
+  model to score. **`r nrow(fit)`** of those look like the pitchers KBO
+  clubs have signed before: `r b$profile$age_min` to `r b$profile$age_max`
+  years old, with a real workload.
+- **The board ranks the `r nrow(main)` starters and swingmen among them**,
+  `r nrow(open)` still unsigned on `r date_long(as_of)`. KBO clubs sign
+  foreign pitchers to start, so the `r nrow(relief)` relievers get a
+  separate, shorter list.
+- **The ranking** is by predicted KBO K-BB%: strikeout rate minus walk
+  rate, relative to the league. Those are the two skills the study showed
+  carry over from Triple-A.
+- **Top of the board:** `r paste(head(top$name, 5), collapse = ", ")`.
+- **How sure is it?** Not very, and the board says so. One season of K-BB%
+  lands within about ±`r sprintf("%.0f", 100 * half)` points of the
+  prediction four times out of five, and the whole board spans only
+  `r pts(min(open$pred_kbb))` to `r pts(max(open$pred_kbb))`. It can
+  separate the top of the list from the bottom. It can't split neighbours.
+- **This is a forecast on the record.** The board is dated
+  `r date_long(as_of)`, as KBO clubs are choosing their `r target` foreign
+  pitchers. The `r target` season will score it.
+
+## How to read it
+
+| Column | Meaning |
+|---|---|
+| **Predicted K%, BB%** | His expected KBO strikeout and walk rates in a first season, in points above (+) or below (−) the KBO league average. Higher K% is better; lower BB% is better. |
+| **Predicted K-BB%** | The first minus the second: the ranking number. The range beside it is where one full season (about `r b$bf_assumed` batters) should land 80% of the time. |
+| **Beats a typical signing** | The chance his season's K-BB% is better than the average foreign pitcher who debuted in the last five seasons (`r pts(b$typical_kbb)` points above the league). 50% means "about as good as what clubs have been getting". |
+| **Role** | Starter if he started at least half his games over the last two seasons, swingman if at least a fifth. |
+| **From** | His last club, and how he became free: a minor-league free agent, a free agent off a major-league roster, or released. |
+| **Triple-A K% / BB%** | What he did in Triple-A over `r target - 2`–`r target - 1`: the model's main inputs. |
+
+A pitcher is on the board only if he fits the profile of past signings:
+`r b$profile$age_min` to `r b$profile$age_max` years old in `r target`, at
+least `r sprintf("%.0f", b$profile$ip_window_min)` innings over the last two
+seasons and `r sprintf("%.0f", b$profile$ip_last_min)` last season, and at
+least 100 Triple-A batters faced. Outside that range the model would be
+guessing about a kind of pitcher it has never seen.
+
+## The board: starters and swingmen
+
+```{r}
+#| label: tbl-board
+board_table <- function(d) {
+  d |>
+    dplyr::transmute(
+      `#` = rank,
+      Pitcher = paste0(name, dplyr::if_else(former_kbo, " †", "")),
+      Age = age, T = throws, Role = role,
+      From = sprintf("%s (%s)", last_org, fa_type(how)),
+      `Last season` = sprintf("%s, %.0f IP", last_level_pitched, ip_last),
+      `MLB IP` = round(mlb_career_ip),
+      `AAA K%` = pct(aaa_k_pct, 0.1), `AAA BB%` = pct(aaa_bb_pct, 0.1),
+      `K%` = pts(pred_k), `BB%` = pts(pred_bb),
+      `K-BB%` = pts(pred_kbb),
+      `80% range` = sprintf("%s to %s", pts(kbb_lo, 0), pts(kbb_hi, 0)),
+      `Beats a typical signing` = pct(p_beat_typical)
+    )
+}
+style_board <- function(g) {
+  g |>
+    gt::tab_spanner(label = sprintf("Triple-A, %d–%d", target - 2, target - 1), columns = c(`AAA K%`, `AAA BB%`)) |>
+    gt::tab_spanner(label = "Predicted in the KBO, vs league", columns = c(`K%`, `BB%`, `K-BB%`, `80% range`)) |>
+    gt::cols_label(`MLB IP` = "Career MLB IP") |>
+    gt::tab_style(style = gt::cell_text(weight = "bold"), locations = gt::cells_body(columns = c(Pitcher, `K-BB%`))) |>
+    gt::tab_options(table.font.size = gt::px(14))
+}
+gt::gt(board_table(top)) |>
+  gt::tab_header(
+    title = sprintf("Top %d unsigned starters and swingmen for the %d KBO season", nrow(top), target),
+    subtitle = sprintf("Free agents as of %s, ranked by predicted KBO K-BB%% relative to the league", date_long(as_of))
+  ) |>
+  style_board() |>
+  gt::tab_source_note(gt::md(paste0(
+    "† has pitched in the KBO before; see his record there further down. ",
+    "\\# is his place on the full list, so it skips pitchers who have signed. ",
+    "Rates in points above (+) or below (−) the KBO league average. ", gsub("\n", " ", caption)
+  )))
+```
+
+```{r}
+#| label: mlb-fa-note
+mlb_fa <- dplyr::filter(top, how == "Free agent (major-league roster)")
+```
+
+Two cautions before reading names off this list:
+
+- **Being a free agent isn't being gettable.** `r nrow(mlb_fa)` of these
+  `r nrow(top)` ended the season on a major-league roster
+  (`r paste(mlb_fa$name, collapse = ", ")`). They're free agents and the
+  model scores them, but most will take major-league offers. The usual KBO
+  signing comes from the minor-league free agents.
+- **Swingmen may be flattered.** Among past signings, pitchers who had been
+  swingmen before Korea finished
+  `r sprintf("%.1f", abs(100 * role_gap("Swingman")))` points of K-BB%
+  below their predictions on average, while starters finished
+  `r sprintf("%.1f", 100 * role_gap("Starter"))` above. The samples are
+  small, so the ranking isn't adjusted for it, but between a starter and a
+  swingman with the same number, prefer the starter.
+
+## Relievers
+
+```{r}
+#| label: tbl-relievers
+gt::gt(board_table(top_rel)) |>
+  gt::tab_header(
+    title = sprintf("Top %d unsigned relievers", nrow(top_rel)),
+    subtitle = "Ranked the same way, on a list of their own"
+  ) |>
+  style_board() |>
+  gt::tab_source_note(gt::md(paste(
+    "Read these numbers as too high for a pitcher who would have to start in Korea.",
+    "\\# is his place among all relievers who fit the profile, so it skips those who have signed."
+  )))
+```
+
+Relievers post higher strikeout rates in Triple-A because they pitch one
+inning at full effort: the `r nrow(relief)` relievers here averaged
+`r pct(mean(relief$aaa_k_pct), 0.1)` in Triple-A against
+`r pct(mean(main$aaa_k_pct), 0.1)` for the starters and swingmen. The model
+was trained mostly on starters, so it takes those rates at face value.
+`r sum(b$past$role == "Reliever")` past signings had been relievers, most of
+them converted to starting in Korea, and they finished
+`r sprintf("%.1f", abs(100 * role_gap("Reliever")))` points below their
+predictions. This list is for a club that already believes a particular
+reliever can start.
+
+## Where they sit against past signings
+
+```{r}
+#| label: fig-map
+#| fig-width: 13.33
+#| fig-height: 7.5
+label_n <- min(10, nrow(top))
+lv <- c("Past KBO signings, 2012–2025", "Unsigned starters and swingmen", "Unsigned relievers")
+map_df <- dplyr::bind_rows(
+  dplyr::transmute(b$past, set = lv[1], pred_bb, pred_k),
+  dplyr::transmute(open_rel, set = lv[3], pred_bb, pred_k),
+  dplyr::transmute(open, set = lv[2], pred_bb, pred_k)
+) |> dplyr::mutate(set = factor(set, levels = lv))
+
+p1 <- ggplot(map_df, aes(pred_bb, pred_k)) +
+  geom_point(aes(colour = set, shape = set, size = set), alpha = 0.8) +
+  ggrepel::geom_text_repel(data = head(top, label_n), aes(label = name),
+                           size = 4.2, family = kbo_font(), colour = "grey15", seed = 2,
+                           box.padding = 0.6, min.segment.length = 0, max.overlaps = 20) +
+  scale_colour_manual(values = stats::setNames(c("grey72", kbo_colors[["lucky"]], kbo_colors[["unlucky"]]), lv), name = NULL) +
+  scale_shape_manual(values = stats::setNames(c(16, 17, 1), lv), name = NULL) +
+  scale_size_manual(values = stats::setNames(c(2.2, 3.4, 2.4), lv), name = NULL) +
+  scale_x_reverse(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  scale_y_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  labs(
+    title = "This winter's free agents against the pitchers KBO clubs signed before",
+    subtitle = "Predicted KBO rates relative to the league. Up = more strikeouts; right = fewer walks. Best corner: top right.",
+    x = "Predicted KBO BB% vs league (fewer walks to the right)", y = "Predicted KBO K% vs league",
+    caption = caption
+  ) +
+  theme_kbo()
+p1
+invisible(save_kbo_plot(p1, sprintf("scouting-board-%d-map.png", target)))
+```
+
+Grey dots are every past signing in the study, placed where the same model
+puts them. Blue triangles are this winter's unsigned starters and swingmen;
+the named ones are the top `r label_n` on the board. Orange rings are the
+relievers, whose strikeout predictions run high for the reason above.
+
+```{r}
+#| label: fig-dist
+#| fig-width: 13.33
+#| fig-height: 7.5
+recent_past <- dplyr::filter(b$past, debut_season > max(b$seasons) - 5)
+dist <- dplyr::bind_rows(
+  dplyr::transmute(b$past, group = sprintf("All past signings, %d–%d (n = %d)", min(b$seasons), max(b$seasons), nrow(b$past)), pred_kbb, now = FALSE),
+  dplyr::transmute(recent_past, group = sprintf("Signings of the last five seasons (n = %d)", nrow(recent_past)), pred_kbb, now = FALSE),
+  dplyr::transmute(open, group = sprintf("Unsigned starters and swingmen now (n = %d)", nrow(open)), pred_kbb, now = TRUE)
+)
+dist$group <- factor(dist$group, levels = rev(unique(dist$group)))
+med <- dist |> dplyr::group_by(group) |> dplyr::summarise(m = stats::median(pred_kbb), .groups = "drop")
+
+p2 <- ggplot(dist, aes(pred_kbb, group)) +
+  geom_jitter(aes(colour = now), height = 0.18, width = 0, size = 2.8, alpha = 0.6) +
+  geom_segment(data = med, aes(x = m, xend = m, y = as.numeric(group) - 0.32, yend = as.numeric(group) + 0.32),
+               linewidth = 1.3, colour = "grey15") +
+  scale_colour_manual(values = c(`TRUE` = kbo_colors[["lucky"]], `FALSE` = "grey55"), guide = "none") +
+  scale_x_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  labs(
+    title = "The free-agent pool is a little weaker than what clubs have been signing",
+    subtitle = "Predicted KBO K-BB% relative to the league, one dot per pitcher. Black bars: each group's median.",
+    x = "Predicted KBO K-BB% vs league", y = NULL, caption = caption
+  ) +
+  theme_kbo() +
+  theme(panel.grid.major.y = element_blank())
+med_open   <- stats::median(open$pred_kbb)
+med_recent <- stats::median(recent_past$pred_kbb)
+n_above    <- sum(open$pred_kbb > med_recent)
+if (med_open >= med_recent) p2 <- p2 + labs(title = "How this winter's free-agent pool compares with what clubs have signed")
+p2
+invisible(save_kbo_plot(p2, sprintf("scouting-board-%d-pool.png", target)))
+```
+
+The typical unsigned starter or swingman projects to `r pts(med_open)`
+points of K-BB%, against `r pts(med_recent)` for the median signing of the
+last five seasons. `r n_above` of the `r nrow(open)` project above that
+median. That's what you'd expect: clubs don't sign the average free agent.
+They pick from the top of a pool like this one, and they also buy pitchers
+who are still under contract.
+
+## Pitchers who have been in the KBO before
+
+```{r}
+#| label: tbl-returnees
+returnees <- board |>
+  dplyr::filter(former_kbo) |>
+  dplyr::left_join(kbo_track_record(kbo, league), by = "mlbam_id") |>
+  dplyr::arrange(dplyr::desc(in_profile), dplyr::desc(pred_kbb))
+if (nrow(returnees)) {
+  returnees |>
+    dplyr::transmute(
+      Pitcher = name, Age = age,
+      `On the board` = dplyr::if_else(in_profile, sprintf("%s, #%d", group, rank), paste0("No: ", out_reason)),
+      `Model, as if a debut` = pts(pred_kbb),
+      `KBO seasons` = dplyr::coalesce(kbo_seasons, "not entered yet"),
+      `KBO batters faced` = kbo_bf,
+      `Actual KBO K-BB% vs league` = dplyr::if_else(is.na(kbo_kbb_rel), "", pts(kbo_kbb_rel)),
+      Status = status
+    ) |>
+    gt::gt() |>
+    gt::sub_missing(missing_text = "") |>
+    gt::tab_header(title = "Free agents with a KBO record",
+                   subtitle = "For these pitchers, what they actually did in Korea is a better guide than the model") |>
+    gt::tab_options(table.font.size = gt::px(14))
+}
+```
+
+The model predicts a first KBO season. For a pitcher who has already
+pitched there, his record there says more. "Not entered yet" means his KBO
+line isn't in the study's data.
+
+## Already signed
+
+```{r}
+#| label: tbl-signed
+signed <- dplyr::filter(fit, !available)
+if (nrow(signed)) {
+  signed |>
+    dplyr::arrange(dplyr::desc(pred_kbb)) |>
+    dplyr::transmute(Pitcher = name, Age = age, Role = role, List = sprintf("%s, #%d", group, rank),
+                     `K-BB%` = pts(pred_kbb), Status = status) |>
+    gt::gt() |>
+    gt::tab_header(title = "Pitchers who fit the profile and have already signed",
+                   subtitle = "Their rank is where they stand on the full list, signed or not") |>
+    gt::tab_options(table.font.size = gt::px(14))
+} else {
+  cat("None of the pitchers who fit the profile had signed by the board date.")
+}
+```
+
+MLB's feed shows signings with MLB clubs only. A signing in Korea or Japan
+goes in `data-raw/scouting/known_signings.csv` by hand, and the next run
+marks it here.
+
+## Who isn't on the board
+
+```{r}
+#| label: tbl-out
+dplyr::bind_rows(
+  dplyr::count(dplyr::filter(board, !in_profile), Reason = out_reason, name = "Pitchers"),
+  tibble::tibble(Reason = unique(b$unscored$out_reason), Pitchers = nrow(b$unscored))
+) |>
+  dplyr::group_by(Reason) |> dplyr::summarise(Pitchers = sum(Pitchers), .groups = "drop") |>
+  dplyr::arrange(dplyr::desc(Pitchers)) |>
+  gt::gt() |>
+  gt::tab_header(title = sprintf("Why %d of the %d free-agent pitchers are on neither list", nrow(pool) - nrow(fit), nrow(pool)))
+```
+
+Two more groups are missing by design:
+
+- **Pitchers still under contract.** KBO clubs also pay MLB clubs to release
+  a player. This board covers free agents only.
+- **Pitchers without Triple-A time in `r target - 2`–`r target - 1`**:
+  major leaguers who never went down, and anyone who spent those years in
+  Japan, Korea, Taiwan or independent ball. The model has nothing to read
+  for them.
+
+## How much to trust it
+
+```{r}
+#| label: trust
+both <- dplyr::inner_join(
+  dplyr::select(b$k_model$loso, player_key, debut_season, bf, k_act = actual, k_pred = pred),
+  dplyr::select(b$bb_model$loso, player_key, bb_act = actual, bb_pred = pred), by = "player_key")
+rank_rho <- stats::cor(both$k_pred - both$bb_pred, both$k_act - both$bb_act, method = "spearman")
+# The last five debut seasons, each predicted without its own data.
+late <- dplyr::filter(both, debut_season > max(b$seasons) - 5)
+late_pred   <- stats::weighted.mean(late$k_pred - late$bb_pred, late$bf)
+late_actual <- stats::weighted.mean(late$k_act - late$bb_act, late$bf)
+# The full season the strikeout model under-called the most.
+miss <- both |>
+  dplyr::filter(bf >= 400) |>
+  dplyr::slice_max(k_act - k_pred, n = 1, with_ties = FALSE) |>
+  dplyr::left_join(dplyr::select(b$past, player_key, name_en), by = "player_key")
+```
+
+- **Tested on seasons it hadn't seen.** Predicting each debut season from a
+  model trained on all the others, the strikeout model's errors were
+  `r pct(b$k_model$loso_skill)` smaller than guessing "average foreign
+  pitcher", and the walk model's `r pct(b$bb_model$loso_skill)` smaller. The
+  rank correlation between predicted and actual K-BB% was
+  `r sprintf("%.2f", rank_rho)`: real, and far from perfect.
+- **The intervals are honest.** They're built from those out-of-sample
+  errors and caught `r pct(b$k_model$loso_coverage)` (strikeouts) and
+  `r pct(b$bb_model$loso_coverage)` (walks) of past results, against a target
+  of 80%.
+- **It misses stars.** `r miss$name_en`'s `r miss$debut_season` strikeout
+  rate was `r sprintf("%.0f", 100 * (miss$k_act - miss$k_pred))` points above
+  his prediction, the biggest miss among full seasons. The model pulls
+  everyone toward the average on purpose, so it will under-call the best
+  seasons.
+- **It has run a little low lately.** For the `r nrow(late)` debuts of the
+  last five seasons, each predicted without its own season's data, the
+  average prediction was `r pts(late_pred)` points of K-BB% and the average
+  result `r pts(late_actual)`. If that gap persists, everyone on the board is
+  slightly better than shown, and the "beats a typical signing" chances are
+  slightly low. The order doesn't change.
+- **It can't see what scouts see:** velocity, pitch shapes, health, price,
+  and whether a pitcher wants to come. It also only knows pitchers that
+  clubs chose to sign, so it's less sure about pitchers unlike them.
+- **Runs allowed aren't predicted.** The study found no way to forecast a
+  first season's FIP- from these numbers, so the board ranks skills, not
+  ERA.
+
+## The record
+
+- **Board date:** `r date_long(as_of)`. Availability is from MLB's
+  transactions feed through that day.
+- **Snapshot:** `boards/`r target`/board-`r as_of`.csv` holds every scored
+  pitcher with his predictions and intervals, so the forecast can't drift
+  after the fact.
+- **How it will be scored after the `r target` season:** for board pitchers
+  who debut in the KBO, predicted against actual K% and BB%; whether the
+  pitchers clubs signed came from the top of the board; and whether the
+  board's order held among them.

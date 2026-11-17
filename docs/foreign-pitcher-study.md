@@ -83,17 +83,24 @@ totals per season (see Milestone 2).
 
 ## Stage B: the scouting board
 
-1. **Candidate pool.** Pitchers with recent AAA or MLB time, filtered to
-   KBO-like profiles: age about 26–33, and starter workload (60+ innings
-   last season across AAA and MLB).
-   - **Availability, MLB free agents:** `mlb_free_agents(season)` reads
-     MLB's own list (major-league contracts only; 356 players in the
-     2026–27 offseason when checked), including who has already signed.
-   - **Availability, minor-league free agents:** this is where most KBO
-     signings come from, and it isn't in MLB's API. Use published lists
-     (Baseball America, MLB Trade Rumors), entered by hand.
-   - **Availability, 40-man fringe:** players designated for assignment
-     or outrighted. KBO clubs also buy out contracts.
+1. **Candidate pool.** Pitchers who became free agents after the season,
+   filtered to the profile of past KBO signings.
+   - **Availability** comes from MLB's transactions feed, one request for
+     the whole offseason window (`mlb_transactions()`). It lists everyone
+     who "elected free agency" (minor-league free agents included, which
+     is where most KBO signings come from) or was released, and every
+     signing with an MLB club since. `free_agent_pitchers()` keeps the
+     pitchers whose last team was in MLB, Triple-A or Double-A.
+   - **Signings the feed can't see** (KBO, NPB, CPBL) are entered by hand
+     in `data-raw/scouting/known_signings.csv`.
+   - **The profile is learned from past signings**, not chosen by hand:
+     the middle 90% of their ages (26–32) and the workload all but the
+     lowest 5% had (`signing_profile()`).
+   - **Starters and swingmen are ranked on the board; relievers on a
+     separate list.** KBO clubs sign foreign pitchers to start, and a
+     reliever's Triple-A strikeout rate is inflated by short outings.
+   - **Not covered:** pitchers still under contract, whom KBO clubs also
+     buy out, and anyone without Triple-A time in the last two seasons.
 2. **Features:** the same pre-KBO features as Stage A, for each candidate.
 3. **What "above-average stuff for the KBO" means.** KBO pitch-tracking
    data isn't public (Sports2i owns it), so a KBO league-average stuff
@@ -103,20 +110,33 @@ totals per season (see Milestone 2).
    - For context, hand-collect the KBO league averages that Korean media
      publish from tracking data (for example, average fastball velocity
      by season).
-4. **Score and rank.** The Stage A model gives each candidate a predicted
-   KBO K%, BB% and FIP with an interval. Rank on the prediction and its
-   uncertainty.
-5. **Backtest, which is what will convince people.** Rerun the board as of
-   past offseasons, say 2021–2024. Did it rank the pitchers clubs actually
-   signed highly? How did its top picks do compared with the clubs' picks?
+4. **Score and rank.** The final K% and BB% models (trained on every past
+   debut, `fit_final()`) give each candidate a predicted KBO K% and BB%
+   relative to the league. The board ranks on predicted K-BB%. Intervals
+   come from the models' errors on seasons they hadn't seen. FIP- isn't
+   predicted: Milestone 4 found no way to forecast it.
+5. **Forward test.** `scripts/05_scouting_board.R` writes a dated snapshot
+   to `boards/<season>/`: every scored pitcher and his predictions. After
+   the season, score it: predicted against actual K% and BB% for board
+   pitchers who debut in the KBO, and whether clubs' signings came from
+   the top of the board.
+6. **Backtest, still to do.** Rerun the board as of past offseasons, say
+   2021–2024, each with a model trained only on earlier debuts. Did it
+   rank the pitchers clubs actually signed highly? How did its top picks
+   do compared with the clubs' picks? Each past offseason costs one
+   transactions request plus one record request per free-agent pitcher.
 
 ### Data for the board
 
-The "big CSV" of all AAA and MLB pitchers:
+The board doesn't pull a table of every AAA and MLB pitcher. It asks only
+for the free agents:
 
-- **Performance:** MLB Stats API season tables for AAA and MLB, a few
-  requests per season.
-- **Stuff:** Baseball Savant's own CSV downloads: pitch arsenal and
+- **Performance:** one transactions request, three team lists, two
+  Triple-A league-total requests per season, and one year-by-year record
+  per free-agent pitcher (398 for the 2026–27 offseason), each cached and
+  never repeated. The raw responses stay in `data/`, outside git. The
+  committed snapshot holds the study's predictions, not MLB's statistics.
+- **Stuff (Milestone 5):** Baseball Savant's own CSV downloads: pitch arsenal and
   movement leaderboards for MLB, and the minors Statcast search grouped by
   pitcher and pitch type for AAA. Downloading those yourself in the
   browser and saving them to `data-raw/` is the cleanest route.
@@ -148,6 +168,6 @@ republish the raw tables, and get permission before any monetized use.
 | 2 | Fill debut-season lines (IP, BF, SO, BB, HBP, HR, ER); league pitching totals for 2012–2025 | You and Claude | **Done** (2026-11-12): league totals 2012–2025; 160 debuts with a full KBO line and 100+ Triple-A batters faced. Sources: KBO player pages (screenshots) and the KBO Encyclopedia 2015 |
 | 3 | First-look report: AAA K-BB% vs KBO K-BB%, and release rate by profile | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-first-look.qmd`, 158 debuts. K% (r 0.43) and BB% (0.41) carry over, HR% and AAA ERA don't; release follows KBO results. Mexican League seasons, which MLB files as "AAA", are now excluded |
 | 4 | Model with time-split validation | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-model.qmd`. Weighted ridge; feature set chosen in training. Test 2020–25 vs "average": K% 36% better (raw AAA K%), BB% 10% (league-adjusted), FIP- and release about 0. Recent foreign pitchers out-strike the KBO more (−0.2 → +2.7 pts), tracking raw, not league-adjusted, Triple-A K% |
-| 5 | Statcast stuff features: does stuff add predictive value? | | |
-| 6 | Scouting board for the 2026–27 offseason, plus a backtest | | |
+| 5 | Statcast stuff features: does stuff add predictive value? | | Not started. Milestone 6 was built first because KBO clubs sign in November and December |
+| 6 | Scouting board for the 2026–27 offseason, plus a backtest | Claude | **First board done** (2026-11-17): `analysis/scouting-board-2027.qmd` and `boards/2027/board-2026-11-17.csv`. 398 free-agent pitchers, 216 scored, 48 starters and swingmen and 70 relievers in the profile of past signings. Backtest on past offseasons still to do |
 | 7 | Write-up (Quarto paper and a short video), then contact professors, Statiz, Sports2i | | |

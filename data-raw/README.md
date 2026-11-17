@@ -185,3 +185,37 @@ table (2026-11-11). For every season, the team rows add up to the 합계 row
 in every column, and the ERA matches ER and IP. `bf` is the batting
 table's 합계 PA. The team PAs add up to it, and the batting table's R, H and
 HR totals equal the pitching table's.
+
+## scouting/known_signings.csv
+
+The scouting board (`scripts/05_scouting_board.R`) learns who is available
+from MLB's transactions feed, which shows signings with MLB clubs only. A
+free agent who signs in Korea, Japan or Taiwan goes here by hand, one row
+each, and the next run marks him as signed.
+
+| Column | Meaning |
+|---|---|
+| `mlbam_id` | The number at the end of his MLB.com URL (it's also in the board's CSV) |
+| `name` | His name, for reading |
+| `league` | KBO, NPB, CPBL... |
+| `team` | The club that signed him |
+| `date` | When, as `2026-12-03` (may be blank) |
+| `source` | Where you read it: the club's announcement, a news article |
+
+The board itself is written to `boards/<season>/board-<date>.csv`: every
+scored pitcher with the model's predictions and intervals, dated. That file
+is the record of the forecast, so it's kept in git. It leaves out the
+pitchers' MLB and Triple-A statistics on purpose; those stay in `data/`.
+
+### Three 2024 KIA pitchers added on 2026-11-17
+
+Building the board showed a gap: Korean Wikipedia's 2024 season page lists
+none of KIA's three mid-season signings, so Eric Lauer looked like a
+pitcher who had never been to Korea. Cam Alldred (캠 알드레드), Eric Lauer
+(에릭 라우어) and Eric Stout (에릭 스타우트) are now in `kbo_pitching.csv`
+without stat lines. English Wikipedia's articles on them give the signing
+dates (CC BY-SA 4.0), and their MLB IDs match Wikidata. The Korean
+spellings are Claude's; check them against the KBO site when you copy the
+stat lines. Other mid-season signings may be missing for 2024 too: the
+season page lists four or five new pitchers that summer, against eight or
+nine in 2022 and 2023.
