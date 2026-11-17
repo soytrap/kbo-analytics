@@ -4,6 +4,11 @@
 #
 # Every response is saved under data/cache/<source>/, so each request is
 # made once, ever. Delete a cached file to force a refetch.
+#
+# Some answers change from day to day (who is a free agent, who has signed).
+# For those, pass cache_tag, usually a date: the tag becomes part of the
+# cache key, so each tag gets its own saved copy and old ones stay on disk
+# as a record of what the source said that day.
 
 kbo_user_agent <- "kbo-analytics/0.1 (personal research project; R httr2)"
 
@@ -15,9 +20,19 @@ cache_dir <- function(source) {
 
 # GET `url` with `query`, at most one request per `min_interval` seconds
 # per source, and return the parsed JSON (cached on disk).
+# The cache file name for a request. Untagged requests keep the key they
+# have always had, so files cached before tags existed are still found.
+cache_key <- function(url, query = list(), headers = list(), cache_tag = NULL) {
+  if (is.null(cache_tag)) {
+    rlang::hash(list(url, query, headers))
+  } else {
+    rlang::hash(list(url, query, headers, as.character(cache_tag)))
+  }
+}
+
 cached_json <- function(source, url, query = list(), headers = list(),
-                        min_interval = 1) {
-  key  <- rlang::hash(list(url, query, headers))
+                        min_interval = 1, cache_tag = NULL) {
+  key  <- cache_key(url, query, headers, cache_tag)
   path <- file.path(cache_dir(source), paste0(key, ".json"))
 
   if (!file.exists(path)) {

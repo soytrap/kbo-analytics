@@ -6,8 +6,8 @@
 # commits or republishes the raw data. A monetized channel would need
 # permission from MLBAM.
 
-mlb_get <- function(path, query = list()) {
-  cached_json("mlb", paste0("https://statsapi.mlb.com/api/v1/", path), query)
+mlb_get <- function(path, query = list(), cache_tag = NULL) {
+  cached_json("mlb", paste0("https://statsapi.mlb.com/api/v1/", path), query, cache_tag = cache_tag)
 }
 
 # MLB sport IDs for the levels the study uses.

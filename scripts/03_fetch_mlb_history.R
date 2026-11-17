@@ -59,6 +59,13 @@ cli::cli_alert_info("Fetching Triple-A league averages for {length(env_seasons)}
 aaa_env <- purrr::map(env_seasons, aaa_team_pitching) |> purrr::list_rbind() |> aaa_league_env()
 
 con <- kbo_connect()
+# Keep league averages another script added for other seasons (the scouting
+# board adds the newest one); replace only the seasons fetched here.
+if (DBI::dbExistsTable(con, "aaa_league_env")) {
+  other <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM aaa_league_env")) |>
+    dplyr::filter(!season %in% env_seasons)
+  aaa_env <- dplyr::arrange(dplyr::bind_rows(aaa_env, other), season, league)
+}
 db_replace(con, "kbo_foreign_pitching", kbo)
 db_replace(con, "mlb_milb_pitching", pro)
 db_replace(con, "mlb_people", people)

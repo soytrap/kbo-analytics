@@ -143,18 +143,56 @@ time_split <- function(mf, outcome, train_seasons, test_seasons, predictors,
        noise_floor_rmse = sqrt(stats::weighted.mean(noise$sigma2 / te$bf, te$bf)))
 }
 
-# Second check: hold out each debut season in turn, train on all the rest.
-leave_one_season_out <- function(mf, outcome, seasons, predictors) {
+# Hold out each debut season in turn and predict it from all the others:
+# one out-of-sample prediction per pitcher. `base` is the average-only guess
+# made from the same training seasons.
+loso_predictions <- function(mf, outcome, seasons, predictors) {
   d <- dplyr::filter(mf, debut_season %in% seasons, !is.na(.data[[outcome]]))
   pred <- base <- numeric(nrow(d))
+  X <- as.data.frame(d[predictors])
   for (s in unique(d$debut_season)) {
     out <- d$debut_season == s
-    X <- as.data.frame(d[predictors])
     cv <- cv_lambda(X[!out, , drop = FALSE], d[[outcome]][!out], d$bf[!out], d$debut_season[!out])
     f <- fit_ridge(X[!out, , drop = FALSE], d[[outcome]][!out], d$bf[!out], cv$lambda)
     pred[out] <- predict_ridge(f, X[out, , drop = FALSE])
     base[out] <- stats::weighted.mean(d[[outcome]][!out], d$bf[!out])
   }
-  tibble::tibble(outcome = outcome, n = nrow(d),
-                 skill = 1 - wmse(d[[outcome]], pred, d$bf) / wmse(d[[outcome]], base, d$bf))
+  tibble::tibble(player_key = d$player_key, debut_season = d$debut_season, bf = d$bf,
+                 actual = d[[outcome]], pred = pred, base = base)
+}
+
+# Second check: skill when every season is predicted from all the others.
+leave_one_season_out <- function(mf, outcome, seasons, predictors) {
+  p <- loso_predictions(mf, outcome, seasons, predictors)
+  tibble::tibble(outcome = outcome, n = nrow(p),
+                 skill = 1 - wmse(p$actual, p$pred, p$bf) / wmse(p$actual, p$base, p$bf))
+}
+
+# The model the scouting board uses: fit on every season given. The feature
+# set and lambda are chosen by leave-one-season-out error, and the
+# uncertainty comes from the out-of-sample errors of that same exercise, so
+# the intervals reflect how wrong the model has actually been on seasons it
+# hadn't seen, not how well it fits the data it was trained on.
+fit_final <- function(mf, outcome, seasons, sets = feature_sets) {
+  choice <- choose_feature_set(mf, outcome, seasons, sets)
+  predictors <- sets[[choice$set]]
+  d <- dplyr::filter(mf, debut_season %in% seasons, !is.na(.data[[outcome]]))
+  X <- as.data.frame(d[predictors])
+  cv <- cv_lambda(X, d[[outcome]], d$bf, d$debut_season)
+  loso <- loso_predictions(mf, outcome, seasons, predictors)
+  noise <- noise_model(loso$actual - loso$pred, loso$bf)
+  band <- prediction_interval(loso$pred, loso$bf, noise)
+  list(
+    outcome = outcome, set = choice$set, set_table = choice$table, predictors = predictors,
+    n = nrow(d), lambda = cv$lambda, fit = fit_ridge(X, d[[outcome]], d$bf, cv$lambda),
+    noise = noise, loso = loso,
+    loso_skill = 1 - wmse(loso$actual, loso$pred, loso$bf) / wmse(loso$actual, loso$base, loso$bf),
+    loso_coverage = mean(loso$actual >= band$lo & loso$actual <= band$hi)
+  )
+}
+
+# Predictions with intervals for new pitchers. `bf` is the workload the
+# interval assumes (a full KBO season for a starter is about 600 batters).
+predict_final <- function(final, newdata, bf = 600, level = 0.80) {
+  prediction_interval(predict_ridge(final$fit, as.data.frame(newdata[final$predictors])), bf, final$noise, level)
 }
