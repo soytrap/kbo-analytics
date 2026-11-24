@@ -19,6 +19,24 @@ test_that("a huge lambda predicts the weighted mean for everyone", {
   expect_equal(predict_ridge(f, d$X), rep(stats::weighted.mean(d$y, d$w), nrow(d$X)), tolerance = 1e-6)
 })
 
+test_that("a predictor that never varies gets weight 0 instead of breaking the fit", {
+  d <- toy()
+  X <- cbind(d$X, same = 30)
+  f <- fit_ridge(X, d$y, d$w, 0)
+  expect_equal(unname(f$beta[["same"]]), 0)
+  ols <- stats::lm(d$y ~ a + b, data = d$X, weights = d$w)
+  expect_equal(predict_ridge(f, X), unname(stats::fitted(ols)), tolerance = 1e-8)
+})
+
+test_that("two identical predictors share the weight instead of breaking the fit", {
+  d <- toy()
+  X <- cbind(d$X, a2 = d$X$a)
+  f <- fit_ridge(X, d$y, d$w, 0)
+  expect_equal(unname(f$beta[["a"]]), unname(f$beta[["a2"]]), tolerance = 1e-8)
+  ols <- stats::lm(d$y ~ a + b, data = d$X, weights = d$w)
+  expect_equal(predict_ridge(f, X), unname(stats::fitted(ols)), tolerance = 1e-8)
+})
+
 test_that("missing predictor values are filled with the training mean", {
   d <- toy()
   f <- fit_ridge(d$X, d$y, d$w, 1)

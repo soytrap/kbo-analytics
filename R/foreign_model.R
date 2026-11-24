@@ -51,9 +51,24 @@ fit_ridge <- function(X, y, w, lambda) {
   Z <- standardize_apply(X, info)
   w <- w / mean(w)
   ybar <- stats::weighted.mean(y, w)
+  # Solved through a pseudo-inverse, so the fit never breaks: a predictor
+  # that doesn't vary in these rows (every pitcher the same age) gets weight
+  # 0, and two that are exact copies of each other share the weight equally.
+  # That's the limit of a vanishingly small penalty; with any real penalty,
+  # or predictors that are neither, it equals the ordinary solution.
   A <- crossprod(Z, Z * w) + lambda * diag(ncol(Z))
-  beta <- solve(A, crossprod(Z, w * (y - ybar)))[, 1]
+  beta <- solve_psd(A, crossprod(Z, w * (y - ybar))[, 1])
+  names(beta) <- colnames(Z)
   list(info = info, intercept = ybar, beta = beta, lambda = lambda)
+}
+
+# Minimum-norm solution of A x = b for a symmetric positive semi-definite A.
+solve_psd <- function(A, b, tol = 1e-10) {
+  e <- eigen(A, symmetric = TRUE)
+  keep <- e$values > max(e$values, 0) * tol
+  if (!any(keep)) return(numeric(length(b)))
+  V <- e$vectors[, keep, drop = FALSE]
+  drop(V %*% (crossprod(V, b) / e$values[keep]))
 }
 
 predict_ridge <- function(fit, X) {

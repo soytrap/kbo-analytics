@@ -40,7 +40,9 @@ cached_json <- function(source, url, query = list(), headers = list(),
       httr2::req_url_query(!!!query) |>
       httr2::req_user_agent(kbo_user_agent) |>
       httr2::req_throttle(rate = 1 / min_interval, realm = source) |>
-      httr2::req_retry(max_tries = 3) |>
+      # Retry server errors and dropped connections (a laptop waking from
+      # sleep), waiting longer each time.
+      httr2::req_retry(max_tries = 4, retry_on_failure = TRUE) |>
       httr2::req_timeout(60)
     if (length(headers)) req <- httr2::req_headers(req, !!!headers)
     resp <- httr2::req_perform(req)

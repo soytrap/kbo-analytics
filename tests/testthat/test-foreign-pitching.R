@@ -65,6 +65,13 @@ test_that("debut season is the first KBO season, and trades in that year are sum
   expect_equal(d$team_code, "OB/LT")
 })
 
+test_that("the same MLB ID twice for one team and season is caught, whatever the spelling", {
+  two <- dplyr::bind_rows(kbo_row(name_ko = "닉 킹엄"), kbo_row(name_ko = "닉 킹험"))
+  expect_error_unwrapped(validate_kbo_pitching(two), "listed twice for the same team and season")
+  traded <- dplyr::bind_rows(kbo_row(team_code = "OB"), kbo_row(team_code = "LT"))
+  expect_no_error(validate_kbo_pitching(traded))
+})
+
 test_that("an unknown release flag stays unknown in the debut", {
   d <- kbo_debuts(validate_kbo_pitching(kbo_row(released = NA)))
   expect_true(is.na(d$released))

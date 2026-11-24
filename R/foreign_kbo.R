@@ -66,6 +66,12 @@ validate_kbo_pitching <- function(df, source = "kbo_pitching") {
   if (nrow(dupes)) {
     cli::cli_abort("{source}: listed twice for the same team and season: {.val {dupes$name_ko}}.")
   }
+  # The same pitcher under two Korean spellings (닉 킹엄 / 닉 킹험) slips past
+  # the name check, so check the MLB ID too.
+  id_dupes <- df |> dplyr::filter(!is.na(mlbam_id)) |> dplyr::count(season, team_code, mlbam_id) |> dplyr::filter(n > 1)
+  if (nrow(id_dupes)) {
+    cli::cli_abort("{source}: MLB ID {.val {id_dupes$mlbam_id}} listed twice for the same team and season (two spellings?).")
+  }
 
   df$outs <- parse_ip_outs(df$ip)
   bad_ip <- df$name_ko[!is.na(df$ip) & is.na(df$outs)]
