@@ -83,14 +83,18 @@ totals per season (see Milestone 2).
 
 ## Stage B: the scouting board
 
-1. **Candidate pool.** Pitchers who became free agents after the season,
-   filtered to the profile of past KBO signings.
+1. **Candidate pool.** Pitchers who became free agents during or after
+   the season and are still unsigned, filtered to the profile of past KBO
+   signings.
    - **Availability** comes from MLB's transactions feed, one request for
-     the whole offseason window (`mlb_transactions()`). It lists everyone
-     who "elected free agency" (minor-league free agents included, which
-     is where most KBO signings come from) or was released, and every
-     signing with an MLB club since. `free_agent_pitchers()` keeps the
-     pitchers whose last team was in MLB, Triple-A or Double-A.
+     the window from March 1 of last season to the board date
+     (`mlb_transactions()`). It lists everyone who "elected free agency"
+     (minor-league free agents included, which is where most KBO signings
+     come from) or was released, and every signing with an MLB club since.
+     `free_agent_pitchers()` keeps the pitchers whose last team was in MLB,
+     Triple-A or Double-A. (The window first started at the end of the
+     minor-league season, which missed in-season releases such as Tyler
+     Eppler, released August 24, 2021 and signed by Kiwoom.)
    - **Signings the feed can't see** (KBO, NPB, CPBL) are entered by hand
      in `data-raw/scouting/known_signings.csv`.
    - **The profile is learned from past signings**, not chosen by hand:
@@ -120,11 +124,22 @@ totals per season (see Milestone 2).
    the season, score it: predicted against actual K% and BB% for board
    pitchers who debut in the KBO, and whether clubs' signings came from
    the top of the board.
-6. **Backtest, still to do.** Rerun the board as of past offseasons, say
-   2021–2024, each with a model trained only on earlier debuts. Did it
-   rank the pitchers clubs actually signed highly? How did its top picks
-   do compared with the clubs' picks? Each past offseason costs one
-   transactions request plus one record request per free-agent pitcher.
+6. **Backtest, done** (`scripts/06_backtest_board.R`,
+   `analysis/scouting-board-backtest.qmd`). The board rebuilt as of
+   November 17 before each of the 2022–2025 seasons, each with models
+   trained only on earlier debuts (a test checks that the target season
+   can't leak in). Findings:
+   - It could have shown 18 of the 38 offseason signings. The rest weren't
+     free agents yet, had too little recent Triple-A, or fell outside the
+     profile.
+   - Those 18 sat at 0.64 on their lists (0.50 = random), but a plain sort
+     on raw Triple-A K-BB% placed them at 0.62. The board agrees with clubs;
+     it doesn't show it knows more than they do.
+   - Out of sample, strikeout predictions correlated 0.36 with results, the
+     same as a one-line Triple-A K% forecast. Walk and K-BB% predictions
+     weren't shown to beat the recent-seasons average.
+   - Next: whether pitch data (Milestone 5) adds information box scores
+     don't.
 
 ### Data for the board
 
@@ -169,5 +184,5 @@ republish the raw tables, and get permission before any monetized use.
 | 3 | First-look report: AAA K-BB% vs KBO K-BB%, and release rate by profile | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-first-look.qmd`, 158 debuts. K% (r 0.43) and BB% (0.41) carry over, HR% and AAA ERA don't; release follows KBO results. Mexican League seasons, which MLB files as "AAA", are now excluded |
 | 4 | Model with time-split validation | Claude | **Done** (2026-11-12): `analysis/foreign-pitchers-model.qmd`. Weighted ridge; feature set chosen in training. Test 2020–25 vs "average": K% 36% better (raw AAA K%), BB% 10% (league-adjusted), FIP- and release about 0. Recent foreign pitchers out-strike the KBO more (−0.2 → +2.7 pts), tracking raw, not league-adjusted, Triple-A K% |
 | 5 | Statcast stuff features: does stuff add predictive value? | | Not started. Milestone 6 was built first because KBO clubs sign in November and December |
-| 6 | Scouting board for the 2026–27 offseason, plus a backtest | Claude | **First board done** (2026-11-17): `analysis/scouting-board-2027.qmd` and `boards/2027/board-2026-11-17.csv`. 398 free-agent pitchers, 216 scored, 48 starters and swingmen and 70 relievers in the profile of past signings. Backtest on past offseasons still to do |
+| 6 | Scouting board for the 2026–27 offseason, plus a backtest | Claude | **Done** (2026-11-24): board `analysis/scouting-board-2027.qmd`, dated snapshots in `boards/2027/`; backtest `analysis/scouting-board-backtest.qmd`. The board agrees with clubs about as well as a raw Triple-A K-BB% sort; strikeout predictions carry modest signal, walk predictions unproven |
 | 7 | Write-up (Quarto paper and a short video), then contact professors, Statiz, Sports2i | | |
