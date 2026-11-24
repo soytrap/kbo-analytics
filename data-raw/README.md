@@ -219,3 +219,35 @@ spellings are Claude's; check them against the KBO site when you copy the
 stat lines. Other mid-season signings may be missing for 2024 too: the
 season page lists four or five new pitchers that summer, against eight or
 nine in 2022 and 2023.
+
+## foreign_players/signing_timing.csv
+
+When each KBO debut of 2020–2025 was signed: `offseason` (before the
+season) or `mid-season` (usually a replacement for an injured or released
+pitcher). The scouting-board backtest uses it, because a November board can
+only fairly be judged on the offseason signings.
+
+| Column | Meaning |
+|---|---|
+| `season`, `team_code`, `name_ko`, `name_en`, `mlbam_id` | The debut |
+| `signed` | `offseason` or `mid-season` |
+| `date` | The signing date, where a source gives one |
+| `source` | Where it comes from |
+
+Sources: Korean Wikipedia's season pages (선수 이동: 시즌 전 / 시즌 중) for
+2020–2024; English Wikipedia for the three 2024 KIA pickups missing from
+them; English-language reports (MLB Trade Rumors, the Korea Times,
+Wikipedia) for 2025, looked up on 2026-11-18. Add a row when a new season's
+debuts are entered.
+
+### Fixes found by the backtest review (2026-11-24)
+
+- **Two hitters were seeded as pitchers** and now have zero lines: Mac
+  Williamson (삼성 2019, his Wikipedia entry is a batting line) and DJ
+  Peters (롯데 2022, an outfielder then; MLB lists him as a pitcher only
+  since 2023). Zero lines keep them from coming back on a reseed.
+- **Nick Kingham's 2022 season** was in the file twice under two spellings
+  (닉 킹험, 닉 킹엄). It's one row now, and the load check also rejects the
+  same MLB ID twice for one team and season.
+- **Three 2025 MLB IDs** found by name search (Cody Ponce, Anders Tolhurst,
+  Vince Velasquez) are written into the file; their records fit.
