@@ -57,7 +57,7 @@ fa_type <- function(how) dplyr::case_when(
 )
 
 caption <- paste0(
-  "Availability and records: MLB Stats API (transactions since the season ended, and each pitcher's year-by-year record), as of ",
+  "Availability and records: MLB Stats API (transactions since March 1 of last season, and each pitcher's year-by-year record), as of ",
   date_long(as_of), ".\nModel: trained on ", b$k_model$n, " foreign pitchers' KBO debuts, ", min(b$seasons), "–", max(b$seasons),
   " (KBO records copied by hand; KBO Encyclopedia 2015). Predictions are relative to the KBO league average."
 )
@@ -65,7 +65,7 @@ caption <- paste0(
 
 ## In short
 
-- **The pool.** Since the minor-league season ended, **`r nrow(pool)`
+- **The pool.** Since the start of the `r target - 1` season, **`r nrow(pool)`
   pitchers** from MLB, Triple-A and Double-A rosters have become free agents
   or been released. `r nrow(board)` have enough recent Triple-A work for the
   model to score. **`r nrow(fit)`** of those look like the pitchers KBO
@@ -371,6 +371,13 @@ miss <- both |>
   dplyr::left_join(dplyr::select(b$past, player_key, name_en), by = "player_key")
 ```
 
+- **Backtested on four past offseasons.** Rebuilt as of November 17 before
+  each of the 2022–2025 seasons, the board placed clubs' offseason signings
+  in its upper part, but about as high as a plain sort on Triple-A K-BB%
+  did. Its strikeout predictions carried some signal (about as much as
+  Triple-A K% alone); its walk predictions weren't shown to help. So read it
+  as a screening list that agrees with the market, not as a way to beat it.
+  The full backtest is in `analysis/scouting-board-backtest.qmd`.
 - **Tested on seasons it hadn't seen.** Predicting each debut season from a
   model trained on all the others, the strikeout model's errors were
   `r pct(b$k_model$loso_skill)` smaller than guessing "average foreign

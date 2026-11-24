@@ -2,7 +2,7 @@
 # for next KBO season?
 #
 # Availability comes from MLB's own transactions feed: everyone who was
-# declared a free agent or released since the season ended, and whether a
+# declared a free agent or released since the season began, and whether a
 # club has signed him since. One request covers the whole window. Signings
 # in Korea or Japan aren't in that feed; data-raw/scouting/known_signings.csv
 # is where those get added by hand.
@@ -114,14 +114,22 @@ board_status <- function(pool, known = NULL) {
 # Workload and role over the seasons just before the target season, counted
 # the same way for past KBO signings and for this year's candidates.
 #   players: player_key, mlbam_id, debut_season (the season being predicted)
-window_workload <- function(players, pro, window = 2) {
+#
+# ip_window is innings per `window` seasons actually played: 2020, when
+# there was no minor-league season, is left out and the rest scaled up, so
+# a window that includes it isn't read as half a workload. (Without this,
+# the board for 2022 cut pitchers clubs went on to sign.)
+window_workload <- function(players, pro, window = 2, no_season = 2020L) {
   players |>
     dplyr::select(player_key, mlbam_id, debut_season) |>
+    dplyr::mutate(seasons_played = purrr::map_int(debut_season, function(d) {
+      length(setdiff(seq(d - window, d - 1L), no_season))
+    })) |>
     dplyr::inner_join(pro, by = "mlbam_id", relationship = "many-to-many") |>
     dplyr::filter(season < debut_season, season >= debut_season - window, level %in% c("MLB", "AAA", "AA")) |>
     dplyr::group_by(player_key) |>
     dplyr::summarise(
-      ip_window  = sum(outs, na.rm = TRUE) / 3,
+      ip_window  = sum(outs[!season %in% no_season], na.rm = TRUE) / 3 * window / dplyr::first(seasons_played),
       gs_share   = sum(gs, na.rm = TRUE) / sum(g, na.rm = TRUE),
       ip_last    = sum(outs[season == debut_season - 1], na.rm = TRUE) / 3,
       last_level_pitched = dplyr::case_when(
@@ -150,6 +158,19 @@ signing_profile <- function(past) {
     age_min = floor(q(past$age, 0.05)), age_max = ceiling(q(past$age, 0.95)),
     ip_window_min = q(past$ip_window, 0.05),
     ip_last_min   = q(past$ip_last[past$debut_season != 2021], 0.05)
+  )
+}
+
+# Why a pitcher falls outside the profile of past signings; NA if he fits.
+profile_reason <- function(aaa_bf, age, ip_window, ip_last, profile, min_aaa_bf = 100) {
+  dplyr::case_when(
+    dplyr::coalesce(aaa_bf, 0) < min_aaa_bf ~ sprintf("fewer than %d Triple-A batters faced in the two seasons before", min_aaa_bf),
+    is.na(age) ~ "no birth date",
+    age < profile$age_min ~ sprintf("younger than past signings (under %d)", profile$age_min),
+    age > profile$age_max ~ sprintf("older than past signings (over %d)", profile$age_max),
+    dplyr::coalesce(ip_window, 0) < profile$ip_window_min ~ sprintf("under %.0f innings over two seasons", profile$ip_window_min),
+    dplyr::coalesce(ip_last, 0) < profile$ip_last_min ~ sprintf("under %.0f innings last season", profile$ip_last_min),
+    TRUE ~ NA_character_
   )
 }
 
@@ -226,15 +247,7 @@ build_board <- function(pool, pro, people, env, kbo, kbo_pro, kbo_people, league
       pred_kbb = pred_k - pred_bb, kbb_lo = pred_kbb - z * kbb_sd, kbb_hi = pred_kbb + z * kbb_sd,
       p_beat_typical = 1 - stats::pnorm((typical_kbb - pred_kbb) / kbb_sd),
       former_kbo = mlbam_id %in% kbo$mlbam_id,
-      out_reason = dplyr::case_when(
-        dplyr::coalesce(aaa_bf, 0) < min_aaa_bf ~ sprintf("fewer than %d Triple-A batters faced in the two seasons before", min_aaa_bf),
-        is.na(age) ~ "no birth date",
-        age < profile$age_min ~ sprintf("younger than past signings (under %d)", profile$age_min),
-        age > profile$age_max ~ sprintf("older than past signings (over %d)", profile$age_max),
-        dplyr::coalesce(ip_window, 0) < profile$ip_window_min ~ sprintf("under %.0f innings over two seasons", profile$ip_window_min),
-        dplyr::coalesce(ip_last, 0) < profile$ip_last_min ~ sprintf("under %.0f innings last season", profile$ip_last_min),
-        TRUE ~ NA_character_
-      ),
+      out_reason = profile_reason(aaa_bf, age, ip_window, ip_last, profile, min_aaa_bf),
       scored = dplyr::coalesce(aaa_bf, 0) >= min_aaa_bf,
       in_profile = is.na(out_reason),
       # KBO clubs sign foreign pitchers to start, and a reliever's Triple-A
@@ -284,4 +297,25 @@ kbo_track_record <- function(kbo, league) {
       .groups = "drop"
     ) |>
     dplyr::mutate(kbo_seasons = dplyr::if_else(grepl("^(\\d{4})–\\1$", kbo_seasons), sub("–.*", "", kbo_seasons), kbo_seasons))
+}
+
+# Everything a board needs from MLB for one offseason: the free-agent pool
+# as of `as_of`, and each pool pitcher's record and bio. The window ends on
+# `as_of`, so a past date gives the pool as it stood that day. Pass
+# cache_tag for a window that is still open (today's board); a closed
+# window never changes, so it needs none.
+board_inputs <- function(target_season, as_of, cache_tag = NULL, progress = FALSE) {
+  # From the start of the season before: a pitcher released in midsummer and
+  # still unsigned in November is as available as one who elected free
+  # agency in November. (Starting at the end of the minor-league season
+  # missed Tyler Eppler, released on Aug 24, 2021 and signed by Kiwoom.)
+  window_start <- as.Date(sprintf("%d-03-01", target_season - 1L))
+  tx <- mlb_transactions(window_start, as_of, cache_tag = cache_tag)
+  teams <- purrr::imap(c(MLB = 1, AAA = 11, AA = 12), function(sport, level) {
+    dplyr::mutate(mlb_teams(sport, target_season - 1L), level = level)
+  }) |> purrr::list_rbind()
+  pool <- free_agent_pitchers(tx, teams)
+  pro <- purrr::map(pool$mlbam_id, mlb_pitching_history, .progress = progress) |> purrr::list_rbind()
+  list(target_season = as.integer(target_season), as_of = as_of, window_start = window_start,
+       n_transactions = nrow(tx), pool = pool, pro = pro, people = mlb_people(pool$mlbam_id))
 }

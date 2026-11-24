@@ -65,6 +65,18 @@ test_that("workload counts the two seasons before and labels role", {
   expect_equal(w$last_level_pitched[w$player_key == "b"], "AAA")
 })
 
+test_that("a window that includes 2020 counts the season that was played, scaled to two", {
+  players <- tibble::tibble(player_key = c("a", "b"), mlbam_id = 1:2, debut_season = c(2022L, 2026L))
+  pro <- tibble::tibble(
+    mlbam_id = c(1L, 1L, 2L, 2L), season = c(2020L, 2021L, 2024L, 2025L), level = c("MLB", "AAA", "AAA", "AAA"),
+    g = c(5, 25, 25, 25), gs = c(0, 25, 25, 25), outs = c(30, 360, 360, 360)
+  )
+  w <- window_workload(players, pro)
+  expect_equal(w$ip_window[w$player_key == "a"], 120 * 2)   # 2021 only, as two seasons; 2020's MLB stint ignored
+  expect_equal(w$ip_window[w$player_key == "b"], 240)       # two normal seasons, unchanged
+  expect_equal(w$ip_last[w$player_key == "a"], 120)
+})
+
 test_that("the signing profile leaves out the post-2020 class for last-season innings", {
   past <- tibble::tibble(age = c(26, 28, 30, 32), debut_season = c(2019L, 2021L, 2022L, 2023L),
                          ip_window = c(100, 150, 200, 250), ip_last = c(80, 0, 100, 120))

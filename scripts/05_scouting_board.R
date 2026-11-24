@@ -1,10 +1,11 @@
 # Builds the scouting board for next KBO season (Stage B of the study):
 # who is available, and what the model predicts for each of them.
 #
-#   Rscript scripts/05_scouting_board.R
+#   Rscript scripts/05_scouting_board.R              (today's board)
+#   Rscript scripts/05_scouting_board.R 2026-11-17   (the board as of a date)
 #
 # Run 01 and 03 first. What it asks MLB's Stats API for:
-#   - one request: every transaction since the season ended (who became a
+#   - one request: every transaction since March 1 of last season (who became a
 #     free agent, who has signed since)
 #   - three requests: team lists (which level each team is)
 #   - two requests per season: Triple-A league totals for the two seasons
@@ -17,25 +18,17 @@
 invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
 
 target_season <- 2027L                       # the KBO season being scouted
-as_of         <- Sys.Date()                  # the board's date; also the cache tag
-window_start  <- as.Date(sprintf("%d-09-21", target_season - 1L))  # end of the minor-league season
+args  <- commandArgs(trailingOnly = TRUE)
+as_of <- if (length(args)) as.Date(args[[1]]) else Sys.Date()   # the board's date; also the cache tag
 
-# --- Who is available -------------------------------------------------------
-tx <- mlb_transactions(window_start, as_of, cache_tag = as_of)
-teams <- purrr::imap(c(MLB = 1, AAA = 11, AA = 12), function(sport, level) {
-  dplyr::mutate(mlb_teams(sport, target_season - 1L), level = level)
-}) |> purrr::list_rbind()
-
-pool <- free_agent_pitchers(tx, teams)
+# --- Who is available, and their records -------------------------------------
+cli::cli_alert_info("Building the free-agent pool as of {as_of} (about one request per new pitcher, one per second).")
+inputs <- board_inputs(target_season, as_of, cache_tag = as_of, progress = TRUE)
+pool <- inputs$pool; pro <- inputs$pro; people <- inputs$people
 cli::cli_alert_info(paste(
-  "{nrow(tx)} transactions since {window_start}: {nrow(pool)} pitchers from MLB, Triple-A or Double-A",
-  "teams became free agents; {sum(!is.na(pool$signed_date))} have signed with an MLB club since."
+  "{inputs$n_transactions} transactions since {inputs$window_start}: {nrow(pool)} pitchers from MLB, Triple-A or",
+  "Double-A teams became free agents; {sum(!is.na(pool$signed_date))} have signed with an MLB club since."
 ))
-
-# --- Their records ------------------------------------------------------------
-cli::cli_alert_info("Fetching history for {nrow(pool)} pitchers (about one per second the first time).")
-pro <- purrr::map(pool$mlbam_id, mlb_pitching_history, .progress = TRUE) |> purrr::list_rbind()
-people <- mlb_people(pool$mlbam_id)
 
 # Triple-A league averages for the two seasons the features use.
 env_new <- purrr::map(c(target_season - 2L, target_season - 1L), aaa_team_pitching) |>
@@ -79,6 +72,15 @@ snapshot <- board$board |>
 out_dir <- here::here("boards", target_season)
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 out_path <- file.path(out_dir, sprintf("board-%s.csv", as_of))
+# A board from an earlier day is the record of what was forecast then, so it
+# is never rewritten. (Today's board can be rerun, say after adding a KBO
+# signing to known_signings.csv.)
+if (file.exists(out_path) && as_of < Sys.Date()) {
+  cli::cli_abort(c(
+    "{.path {out_path}} is the dated record of an earlier forecast; not overwriting it.",
+    i = "Run without a date to write today's board."
+  ))
+}
 readr::write_csv(snapshot, out_path, na = "")
 
 main <- dplyr::filter(board$board, group == "Starters and swingmen")
