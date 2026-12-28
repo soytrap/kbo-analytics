@@ -19,3 +19,6 @@ analysis/*_files/
 
 # Generated to-do list (scripts/04_data_todo.R)
 data-raw/TODO.md
+
+# Built site for GitHub Pages (scripts/07_publish_reports.sh)
+_site/

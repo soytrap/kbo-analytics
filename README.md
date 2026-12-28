@@ -4,6 +4,12 @@ Question-driven KBO analysis in R, in the spirit of
 [Wilytics](https://www.youtube.com/@Wilytics): one sharp question per
 analysis, answered with data, ending in charts ready for video.
 
+**Read the reports:** https://soytrap.github.io/kbo-analytics/
+
+The site is rebuilt with `bash scripts/07_publish_reports.sh`. Its public
+scouting board shows the model's predictions but not each pitcher's Triple-A
+and MLB numbers, which MLB's terms don't allow republishing.
+
 ## First-time setup
 
 1. Open `kbo-analytics.Rproj` in RStudio. renv starts automatically and

@@ -13,6 +13,7 @@ execute:
 params:
   top_n: 25
   top_relievers: 10
+  mlb_stats: true    # false for the public site: leaves out each pitcher's Triple-A and MLB numbers
 ---
 
 ```{r}
@@ -110,14 +111,17 @@ guessing about a kind of pitcher it has never seen.
 
 ```{r}
 #| label: tbl-board
+# The public site renders with mlb_stats = false: MLB's terms allow only
+# individual, non-commercial, non-bulk use of its data, so the published
+# tables show the model's predictions without each pitcher's MLB numbers.
 board_table <- function(d) {
-  d |>
+  out <- d |>
     dplyr::transmute(
       `#` = rank,
       Pitcher = paste0(name, dplyr::if_else(former_kbo, " †", "")),
       Age = age, T = throws, Role = role,
       From = sprintf("%s (%s)", last_org, fa_type(how)),
-      `Last season` = sprintf("%s, %.0f IP", last_level_pitched, ip_last),
+      `Last season` = if (params$mlb_stats) sprintf("%s, %.0f IP", last_level_pitched, ip_last) else last_level_pitched,
       `MLB IP` = round(mlb_career_ip),
       `AAA K%` = pct(aaa_k_pct, 0.1), `AAA BB%` = pct(aaa_bb_pct, 0.1),
       `K%` = pts(pred_k), `BB%` = pts(pred_bb),
@@ -125,15 +129,22 @@ board_table <- function(d) {
       `80% range` = sprintf("%s to %s", pts(kbb_lo, 0), pts(kbb_hi, 0)),
       `Beats a typical signing` = pct(p_beat_typical)
     )
+  if (!params$mlb_stats) out <- dplyr::select(out, -`MLB IP`, -`AAA K%`, -`AAA BB%`)
+  out
 }
 style_board <- function(g) {
+  if (params$mlb_stats) {
+    g <- g |>
+      gt::tab_spanner(label = sprintf("Triple-A, %d–%d", target - 2, target - 1), columns = c(`AAA K%`, `AAA BB%`)) |>
+      gt::cols_label(`MLB IP` = "Career MLB IP")
+  }
   g |>
-    gt::tab_spanner(label = sprintf("Triple-A, %d–%d", target - 2, target - 1), columns = c(`AAA K%`, `AAA BB%`)) |>
     gt::tab_spanner(label = "Predicted in the KBO, vs league", columns = c(`K%`, `BB%`, `K-BB%`, `80% range`)) |>
-    gt::cols_label(`MLB IP` = "Career MLB IP") |>
     gt::tab_style(style = gt::cell_text(weight = "bold"), locations = gt::cells_body(columns = c(Pitcher, `K-BB%`))) |>
     gt::tab_options(table.font.size = gt::px(14))
 }
+mlb_note <- if (params$mlb_stats) "" else
+  "Each pitcher's Triple-A and MLB numbers are left out of this public page (MLB's data terms allow only individual, non-commercial use); the predictions are the model's own. "
 gt::gt(board_table(top)) |>
   gt::tab_header(
     title = sprintf("Top %d unsigned starters and swingmen for the %d KBO season", nrow(top), target),
@@ -143,7 +154,7 @@ gt::gt(board_table(top)) |>
   gt::tab_source_note(gt::md(paste0(
     "† has pitched in the KBO before; see his record there further down. ",
     "\\# is his place on the full list, so it skips pitchers who have signed. ",
-    "Rates in points above (+) or below (−) the KBO league average. ", gsub("\n", " ", caption)
+    "Rates in points above (+) or below (−) the KBO league average. ", mlb_note, gsub("\n", " ", caption)
   )))
 ```
 
@@ -179,7 +190,8 @@ gt::gt(board_table(top_rel)) |>
   style_board() |>
   gt::tab_source_note(gt::md(paste(
     "Read these numbers as too high for a pitcher who would have to start in Korea.",
-    "\\# is his place among all relievers who fit the profile, so it skips those who have signed."
+    "\\# is his place among all relievers who fit the profile, so it skips those who have signed.",
+    mlb_note
   )))
 ```
 
