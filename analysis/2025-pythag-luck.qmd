@@ -4,6 +4,8 @@ format:
   html:
     embed-resources: true
     theme: cosmo
+    css: report.css
+    fig-cap-location: top
 execute:
   echo: false
   warning: false
@@ -55,30 +57,21 @@ caption    <- paste0(
 
 ## The `r season` answer
 
-**`r unluckiest$team`** (`r unluckiest$team_ko_full`) won
-**`r wins_txt(unluckiest$luck_w)` `r more_fewer(unluckiest$luck_w)`** games than
-its runs scored and allowed predict. At the other end,
-**`r luckiest$team`** won `r wins_txt(luckiest$luck_w)`
-`r more_fewer(luckiest$luck_w)` than expected.
+`r unluckiest$team` (`r unluckiest$team_ko_full`) were the unluckiest team of `r season`. They won `r wins_txt(unluckiest$luck_w)` `r more_fewer(unluckiest$luck_w)` games than their runs scored and allowed predict. At the other end, `r luckiest$team` won `r wins_txt(luckiest$luck_w)` `r more_fewer(luckiest$luck_w)` than expected.
 
 ## The method
 
-Teams that outscore their opponents win, and the relationship is steady
-enough to predict a team's winning percentage from runs alone:
+A team's winning percentage can be predicted from its runs scored and allowed alone. Teams that outscore their opponents win, and the relationship is steady enough to write as a formula:
 
 $$\text{expected win\%} = \frac{RS^x}{RS^x + RA^x}$$
 
-The exponent $x$ comes from Pythagenpat, which raises it in higher-scoring
-leagues. KBO teams combined for about
-`r round(mean((teams$r + teams$ra) / teams$g), 1)` runs per game in `r season`, so
-$x \approx$ `r sprintf("%.2f", mean(teams$exponent))`. KBO standings
-ignore draws, so expected wins are spread over decisions (W + L), not all
-`r teams$g[1]` games.
+The exponent $x$ comes from Pythagenpat, which raises it in higher-scoring leagues. KBO teams combined for about `r round(mean((teams$r + teams$ra) / teams$g), 1)` runs per game in `r season`, so $x \approx$ `r sprintf("%.2f", mean(teams$exponent))`.
 
-**Luck = actual wins − expected wins.**
+Luck is actual wins minus expected wins. KBO standings ignore draws, so expected wins are spread over decisions (W + L) and not over all `r teams$g[1]` games.
 
 ```{r}
 #| label: fig-luck
+#| fig-cap: !expr sprintf("Relationship between expected and actual wins, %d KBO season", params$season)
 #| fig-width: 13.33
 #| fig-height: 7.5
 plot_df <- teams |>
@@ -102,9 +95,6 @@ p_luck <- ggplot(plot_df, aes(y = team)) +
   scale_colour_manual(values = kbo_colors[c("lucky", "unlucky")], guide = "none") +
   scale_x_continuous(expand = expansion(mult = 0.1)) +
   labs(
-    title    = sprintf("%s won %s %s games than their runs predict",
-                       unluckiest$team, wins_txt(unluckiest$luck_w),
-                       more_fewer(unluckiest$luck_w)),
     subtitle = sprintf("%d KBO regular season. Grey dot = expected wins, arrow tip = actual wins.", season),
     x = "Wins", y = NULL, caption = caption
   ) +
@@ -112,11 +102,12 @@ p_luck <- ggplot(plot_df, aes(y = team)) +
   theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = rel(1.1)))
 
 p_luck
-invisible(save_kbo_plot(p_luck, sprintf("%d-pythag-luck.png", season), dir = fig_dir))
+invisible(save_kbo_plot(caption_title(p_luck), sprintf("%d-pythag-luck.png", season), dir = fig_dir))
 ```
 
 ```{r}
 #| label: fig-scatter
+#| fig-cap: !expr sprintf("Relationship between expected and actual winning percentage, %d KBO season", params$season)
 #| fig-width: 13.33
 #| fig-height: 7.5
 lims <- range(c(teams$win_pct, teams$x_win_pct)) + c(-0.02, 0.02)
@@ -136,14 +127,13 @@ p_scatter <- ggplot(teams, aes(x = x_win_pct, y = win_pct)) +
   scale_x_continuous(labels = fmt_rate, limits = lims) +
   scale_y_continuous(labels = fmt_rate, limits = lims) +
   labs(
-    title    = "Expected vs actual winning percentage",
     subtitle = sprintf("%d KBO regular season. Distance from the dashed line is luck.", season),
     x = "Expected win% (from runs)", y = "Actual win%", caption = caption
   ) +
   theme_kbo()
 
 p_scatter
-invisible(save_kbo_plot(p_scatter, sprintf("%d-pythag-scatter.png", season), dir = fig_dir))
+invisible(save_kbo_plot(caption_title(p_scatter), sprintf("%d-pythag-scatter.png", season), dir = fig_dir))
 ```
 
 ## The full table
@@ -176,18 +166,12 @@ teams |>
 
 ## Before calling it "luck"
 
-- **A few wins either way is normal noise.** In MLB, the typical gap
-  between actual and Pythagorean wins is around ±4 games over a season.
-  Treat anything smaller than that as noise, not a story.
-- **The gap usually comes from close games.** Winning a lot of one-run
-  games, losing blowouts, and bullpen timing all push a team off its
-  expected record. Checking that needs game-by-game scores, which this
-  report doesn't use yet.
-- **It rarely carries over.** Teams far above their Pythagorean record
-  tend to fall back toward it the next year. Comparing several KBO seasons
-  would test that.
-- **Ten teams is a small sample.** The exponent here is the Pythagenpat
-  default. With more seasons loaded, `fit_pythag_exponent()` can estimate a
-  KBO-specific one.
+A few wins either way is normal noise. In MLB, the typical gap between actual and Pythagorean wins is around ±4 games over a season, so anything smaller than that should be read as noise.
+
+The gap usually comes from close games. Winning a lot of one-run games, losing blowouts, and bullpen timing all push a team off its expected record. Checking the cause needs game-by-game scores, which this report does not use yet.
+
+Luck of this kind rarely carries over. Teams far above their Pythagorean record tend to fall back towards it the next year, and comparing several KBO seasons would test whether the same holds in Korea.
+
+Ten teams is a small sample, so the exponent here is the Pythagenpat default and not one estimated from the KBO. With more seasons loaded, `fit_pythag_exponent()` can estimate a KBO-specific one.
 
 Charts are saved at 1920×1080 in `figures/`.

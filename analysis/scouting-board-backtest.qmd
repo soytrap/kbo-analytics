@@ -1,10 +1,12 @@
 ---
 title: "Backtest: would the scouting board have found the right pitchers?"
-subtitle: "The board rebuilt for four past offseasons from what was known each November, then checked against what KBO clubs did"
+subtitle: "The board rebuilt for four past offseasons from what was known each November, then checked against what KBO clubs did. Corrected 29 December 2026"
 format:
   html:
     embed-resources: true
     theme: cosmo
+    css: report.css
+    fig-cap-location: top
     toc: true
 execute:
   echo: false
@@ -15,11 +17,15 @@ execute:
 ```{r}
 #| label: setup
 invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+knitr::opts_chunk$set(dev = "ragg_png")   # draws accented names; the default device prints boxes
 library(ggplot2)
 
 con <- kbo_connect(read_only = TRUE)
 tbl <- function(x) tibble::as_tibble(DBI::dbGetQuery(con, paste("SELECT * FROM", x)))
-meta <- tbl("backtest_meta"); signings <- tbl("backtest_signings"); boards <- tbl("backtest_boards")
+# The "_fixed" tables leave MLB's faulty 2019 Triple-A ground outs out of the
+# models' training data; first_run is the backtest as first published.
+meta <- tbl("backtest_meta_fixed"); signings <- tbl("backtest_signings_fixed"); boards <- tbl("backtest_boards_fixed")
+first_run <- tbl("backtest_signings")
 kbo <- tbl("kbo_foreign_pitching"); pro <- tbl("mlb_milb_pitching"); people <- tbl("mlb_people")
 league <- tbl("league_pitching"); env <- tbl("aaa_league_env")
 DBI::dbDisconnect(con)
@@ -58,8 +64,15 @@ boot_diff <- function(a, b, reps = 5000) {
 pl_off <- placement(on_off); pl_off_raw <- placement(on_off, "pctile_raw"); pl_mid <- placement(on_mid)
 board_vs_raw <- boot_diff(on_off$pctile, on_off$pctile_raw)
 
+# The first run's figures, for the correction note, and strikeout errors in points.
+first_scored <- dplyr::filter(first_run, scored, !is.na(bf), bf > 0)
+first_r     <- wcor(first_scored$pred_k, first_scored$kbo_k_rel, first_scored$bf)
+first_place <- mean(dplyr::filter(first_run, signed_when == "offseason", on_board)$pctile)
+k_err <- function(d, col) rmse_pts(d$kbo_k_rel, d[[col]], d$bf)
+e22 <- function(d) k_err(dplyr::filter(d, target_season == 2022), "pred_k")
+
 caption <- paste0(
-  "Boards rebuilt as of November 17 before each KBO season, ", span, ", from MLB's transactions feed and each pitcher's record (MLB Stats API);\n",
+  "Boards rebuilt as of 17 November before each KBO season, ", span, ", from MLB's transactions feed and each pitcher's record (MLB Stats API);\n",
   "models trained only on earlier KBO debuts. KBO results: koreabaseball.com player pages (copied by hand) and KBO Encyclopedia 2015.\n",
   "Signing dates: Korean Wikipedia season pages, English-language reports."
 )
@@ -93,60 +106,49 @@ oc <- purrr::map(rates, function(x) {
     sk_line = list(boot_sk(x$act, x$pred, x$line, s$bf))
   )
 }) |> purrr::list_rbind()
+later <- s$target_season > 2022
+r_later <- wcor(s$pred_k[later], s$kbo_k_rel[later], s$bf[later])
+# What the text says in words. The report won't render if one stops being true.
+stopifnot(
+  "behind both simple strikeout forecasts" = k_err(s, "pred_k") > max(k_err(s, "line_k"), k_err(s, "base5_k")),
+  "first run was level with the line"      = abs(first_r - oc$r_line[1]) < 0.01,
+  "the change is 2022"                     = e22(s) - e22(first_scored) > 1 &&
+    abs(k_err(s[later, ], "pred_k") - k_err(first_scored[first_scored$target_season > 2022, ], "pred_k")) < 0.05,
+  "order inside seasons no better than the line" = oc$r_within[1] <= wcor(demean(s$line_k, s$target_season), demean(s$kbo_k_rel, s$target_season), s$bf),
+  "placement gap includes zero"            = board_vs_raw$lo < 0 && board_vs_raw$hi > 0,
+  "walks and K-BB unclear against recent"  = all(vapply(oc$sk_recent[2:3], function(v) v[2] < 0 && v[3] > 0, NA))
+)
 cov_hit <- abs(s$kbo_kbb_rel - s$pred_kbb) <= s$kbb_half
 cov_band <- cut(s$bf, c(0, 350, 600, Inf), labels = c("Under 350 batters", "350–600", "Over 600"))
 ```
 
+::: {.callout-important title="Corrected 29 December 2026"}
+The first version of this report overstated the signal in the board's strikeout predictions. That version gave a correlation of `r num(first_r)` with what happened, level with a one-line forecast from Triple-A K%. The models had been trained on a fault in MLB's 2019 Triple-A ground-out counts, explained in the [model report](foreign-pitchers-model.html). With those counts left out, the correlation is `r num(oc$r[1])`.
+
+Nearly all of the change comes from the `r sum(!later)` debuts of 2022. The corrected data led the model to a larger set of inputs that year, and its error rose from `r sprintf("%.1f", e22(first_scored))` to `r sprintf("%.1f", e22(s))` points. Where the board placed clubs' signings barely moved (`r num(first_place)` before, `r num(pl_off$mean_pct)` now). Every number below uses the corrected data unless it says otherwise.
+:::
+
 ## In short
 
-- **The board covers a minority of signings.** Of the `r nrow(offseason)`
-  foreign pitchers clubs signed in the offseason for `r span`, the November
-  board could have shown `r nrow(on_off)`. The others weren't free agents
-  yet (clubs paid to release them later), had too little recent Triple-A to
-  score (most came from Japan or the majors), or fell outside the profile of
-  past signings.
-- **Those it did show, it ranked high:** on average at the
-  **`r num(pl_off$mean_pct)`** mark of their list, where 0.50 is what random
-  picks would give (`r if (pl_off$p_value < 0.01) "a result luck would rarely produce" else paste0("p = ", num(pl_off$p_value, 3))`).
-  Mid-season pickups, whom clubs chose months later, sat at
-  `r num(pl_mid$mean_pct)`.
-- **But that is agreement, not insight.** Sorting the same lists on raw
-  Triple-A K-BB% places those signings at `r num(pl_off_raw$mean_pct)`,
-  almost as high. The board ranks pitchers the way clubs already do. It
-  doesn't show that the model sees something clubs miss.
-- **Its predictions carried some signal for strikeouts and little for
-  walks.** Predicted and actual strikeout rates correlated at
-  `r num(oc$r[1])` (90% interval `r num(oc$lo[1])` to `r num(oc$hi[1])`), the
-  same as a one-line forecast from Triple-A K% (`r num(oc$r_line[1])`). For
-  walks and for K-BB% the evidence is too thin to say either way.
-- **What that means for the 2027 board:** use it as a screening list that
-  matches how the market thinks, with strikeout projections as context. It
-  has not yet earned trust as a way to beat clubs' choices. Pitch-tracking
-  data (Milestone 5) is the obvious place to look for information box
-  scores don't show.
+The board agrees with KBO clubs, but it does not show that the model sees something they miss. The offseason signings that the board could have shown sat above the middle of their list, on average at the `r num(pl_off$mean_pct)` mark, where 0.50 is what random picks would give (luck alone would do this well about `r pct(pl_off$p_value)` of the time). However, sorting the same lists on raw Triple-A K-BB% places those signings at `r num(pl_off_raw$mean_pct)`, about the same. The board thus leans the way clubs do, towards pitchers with good Triple-A strikeout and walk numbers. Mid-season pickups, whom clubs chose months later, sat at `r num(pl_mid$mean_pct)`.
+
+The board covers a minority of signings. Of the `r nrow(offseason)` foreign pitchers clubs signed in the offseason for `r span`, the November board could have shown `r nrow(on_off)`. Some of the others were not free agents yet (clubs paid to release them later). The rest had too little recent Triple-A to score (most came from Japan or the majors), had already signed with an MLB club, or fell outside the profile of past signings.
+
+The board's predictions were not shown to beat simple ones. The model's strikeout error was `r num(k_err(s, "pred_k"))` points, against `r num(k_err(s, "line_k"))` for a line on Triple-A K% alone and `r num(k_err(s, "base5_k"))` for the average of the last five debut seasons. For K-BB%, the number the board ranks on, predictions and results showed no link (`r num(oc$r[3])`, 90% interval `r num(oc$lo[3])` to `r num(oc$hi[3])`). For walks the evidence is too thin to say either way.
+
+The 2027 board should therefore be used as a screening list that leans the way the market does. It has not earned trust as a way to beat clubs' choices, or as a better forecast than Triple-A K% itself. Pitch-tracking data (Milestone 5) is the obvious place to look for information that box scores do not show.
 
 ## How the backtest works
 
-For each KBO season from `r min(seasons)` to `r max(seasons)`, the board is
-rebuilt as it would have looked on **November 17 of the year before**, the
-same date as the live 2027 board:
+The backtest rebuilds the board from what was known at the time. For each KBO season from `r min(seasons)` to `r max(seasons)`, the board is made as it would have looked on 17 November of the year before, the same calendar date as the first 2027 board. The pool is every pitcher whom MLB's transactions feed shows becoming a free agent, or being released, since 1 March of that same year, with the same filters as the live board. A pitcher already signed by an MLB club by 17 November is shown as signed and left out of the rankings.
 
-- **The pool** is every pitcher MLB's transactions feed shows becoming a
-  free agent, or being released, since March 1 of that season, with the
-  same filters as the live board. A pitcher already signed by an MLB club by
-  November 17 is shown as signed and left out of the rankings.
-- **The models** are trained only on foreign pitchers who debuted in the
-  KBO *before* that season. So are the profile of past signings, the
-  "typical signing" benchmark and the list of former KBO pitchers.
-- **Nothing from the target season leaks in.** A test in the project
-  rewrites every result of the target season and checks that no prediction
-  or rank on its board changes.
+Nothing from the target season reaches the board. The models are trained only on foreign pitchers who debuted in the KBO before that season, and so are the profile of past signings, the "typical signing" benchmark and the list of former KBO pitchers. A test in the project rewrites every result of the target season and checks that no prediction or rank on its board changes.
 
 ```{r}
 #| label: tbl-meta
 meta |>
   dplyr::transmute(
-    `KBO season` = target_season, `Board date` = format(as_of, "%b %d, %Y"),
+    `KBO season` = target_season, `Board date` = format(as_of, "%d %b %Y"),
     `Free-agent pitchers` = n_pool, Scored = n_scored,
     `Starters and swingmen, unsigned` = n_main, `Relievers, unsigned` = n_relievers,
     `In profile but already signed` = n_signed_by_date,
@@ -158,13 +160,15 @@ meta |>
 
 ## Which signings the board could have shown
 
+Most of clubs' signings fall outside the board. It only ever sees pitchers who were free agents in November with enough recent Triple-A to score, while clubs also buy pitchers out of their contracts and sign from Japan. The two sections after these tables thus cover only pitchers whom the board could have shown.
+
 ```{r}
 #| label: tbl-coverage
 why <- function(d) dplyr::case_when(
   d$on_board ~ "On the board",
   !d$scored ~ "Too little Triple-A to score (from Japan, Taiwan, the majors...)",
-  !d$in_pool ~ "Not a free agent by Nov 17 (under contract, or released later)",
-  !d$available ~ "Free agent, but signed by an MLB club before Nov 17",
+  !d$in_pool ~ "Not a free agent by 17 Nov (under contract, or released later)",
+  !d$available ~ "Free agent, but signed by an MLB club before 17 Nov",
   TRUE ~ "Free agent, outside the profile of past signings"
 )
 cov <- signings |>
@@ -184,22 +188,20 @@ gt::gt(cov) |>
 #| label: tbl-recall
 offseason |>
   dplyr::group_by(target_season) |>
-  dplyr::summarise(`Offseason signings` = dplyr::n(), Scored = sum(scored), `Free agents by Nov 17` = sum(in_pool),
+  dplyr::summarise(`Offseason signings` = dplyr::n(), Scored = sum(scored), `Free agents by 17 Nov` = sum(in_pool),
                    `On the board` = sum(on_board), .groups = "drop") |>
   dplyr::rename(`KBO season` = target_season) |>
   gt::gt() |>
   gt::tab_header(title = "Offseason signings the board could have offered, by season")
 ```
 
-The board only ever sees pitchers who were free agents in November with
-enough recent Triple-A to score. Clubs also buy pitchers out of their
-contracts and sign from Japan, so most of their decisions fall outside it.
-Everything below is about the signings it could have shown.
-
 ## Did clubs sign pitchers from the top of the board?
+
+The offseason signings that the board could have shown came mostly from its upper part, but a plain Triple-A sort does about as well. The model's ranking beats that sort by `r sprintf("%+.2f", board_vs_raw$diff)` on average place, an amount indistinguishable from zero with `r board_vs_raw$n` pitchers. Clubs and the board are reading the same thing, which is a pitcher's recent Triple-A strikeout and walk numbers. Agreement with clubs is thus a sanity check that the board ranks sensibly, and no proof that it knows more than they do.
 
 ```{r}
 #| label: fig-strips
+#| fig-cap: !expr sprintf("Relationship between place on the board and KBO signings, %s", span)
 #| fig-width: 13.33
 #| fig-height: 7.5
 strip <- boards |>
@@ -222,14 +224,13 @@ p1 <- ggplot() +
   scale_shape_manual(values = c("Signed in the offseason" = 16, "Signed mid-season" = 17), name = NULL) +
   scale_x_continuous(labels = c("Bottom", "", "Middle", "", "Top"), breaks = seq(0, 1, 0.25)) +
   labs(
-    title = "Clubs' offseason signings came mostly from the upper part of each November's board",
     subtitle = "Grey: every unsigned starter or swingman on that winter's board, by rank. Marked: the ones KBO clubs signed.",
     x = "Place on the board", y = "KBO season", caption = caption
   ) +
   theme_kbo() +
   theme(panel.grid.major.y = element_blank())
 p1
-invisible(save_kbo_plot(p1, "scouting-backtest-placement.png"))
+invisible(save_kbo_plot(caption_title(p1), "scouting-backtest-placement.png"))
 ```
 
 ```{r}
@@ -245,7 +246,7 @@ dplyr::bind_rows(
   gt::gt() |>
   gt::tab_header(title = "Where clubs' signings stood on the November board") |>
   gt::tab_source_note(sprintf(paste(
-    "Luck: each signing's place drawn at random from his list, 20,000 times; random picks average 0.50, a third in the top third.",
+    "Luck: each signing's place drawn at random from that signing's own list, 20,000 times; random picks average 0.50, a third in the top third.",
     "Board minus raw Triple-A sort, same pitchers: %s (90%% interval %s to %s)."),
     sprintf("%+.2f", board_vs_raw$diff), sprintf("%+.2f", board_vs_raw$lo), sprintf("%+.2f", board_vs_raw$hi)))
 ```
@@ -259,23 +260,11 @@ late_release <- on_off_dates$pool_how == "Released" & as.numeric(board_date - as
 pl_no_rel <- placement(on_off[!late_release, ])
 ```
 
-Clubs and the board are reading the same thing: a pitcher's recent Triple-A
-strikeout and walk numbers. So agreement with clubs is a sanity check that
-the board ranks sensibly, not proof that it knows more than they do. The
-model's ranking beats the plain Triple-A sort by
-`r sprintf("%+.2f", board_vs_raw$diff)` on this measure, an amount
-indistinguishable from zero with `r board_vs_raw$n` pitchers.
-
-Two checks on the result: `r sum(late_release)` of these signings
-(`r paste(on_off$name_en[late_release], collapse = ", ")`) entered the pool
-through a release in the month before the board date, which a club
-sometimes arranges once a deal abroad is agreed. Without them the average
-place is `r num(pl_no_rel$mean_pct)`. And three 2025 signings (Adam Oller,
-Mitch White, Cole Irvin) had already agreed with their KBO clubs a few days
-before November 17, 2024, which MLB's feed doesn't show; they stay in,
-since the clubs picked them from this pool either way.
+Two details of timing bear on this result. Of these signings, `r sum(late_release)` (`r paste(on_off$name_en[late_release], collapse = ", ")`) entered the pool through a release in the month before the board date, which a club sometimes arranges once a deal abroad is agreed, and without them the average place is `r num(pl_no_rel$mean_pct)`. Three 2025 signings (Adam Oller, Mitch White, Cole Irvin) had already agreed with their KBO clubs a few days before 17 November 2024, which MLB's feed does not show, but they stay in, since the clubs picked them from this pool either way.
 
 ## Did pitchers near the top reach the KBO more often?
+
+Pitchers in the board's top 20 were signed somewhat more often than those ranked 41st or lower. The plain Triple-A sort gives similar numbers, however, and the intervals are too wide to tell the two apart.
 
 ```{r}
 #| label: tbl-reach
@@ -299,17 +288,9 @@ gt::gt(rt) |>
                  subtitle = sprintf("Unsigned starters and swingmen on the four boards, %s, who had never pitched in the KBO; 90%% intervals", span))
 ```
 
-Pitchers in the board's top 20 were signed somewhat more often than those
-ranked 41st or lower. The plain Triple-A sort gives similar numbers, and the
-intervals are too wide to tell the two apart.
-
 ## How the predictions turned out
 
-These are the predictions the backtest made, in November, for every foreign
-pitcher who then debuted in `r span` with enough Triple-A to score
-(`r nrow(scored)` with a KBO line), each from a model that had seen only
-earlier seasons. Offseason and mid-season signings are both included, since
-the prediction doesn't depend on when he signed.
+The board's November predictions were not shown to beat simple forecasts. The table covers every foreign pitcher who then debuted in `r span` with enough Triple-A to score (`r nrow(scored)` with a KBO line), each predicted by a model that had seen only earlier seasons. Offseason and mid-season signings are both included, since the prediction does not depend on when a pitcher signed.
 
 ```{r}
 #| label: tbl-outcomes
@@ -333,6 +314,7 @@ oc |>
 
 ```{r}
 #| label: fig-k
+#| fig-cap: !expr sprintf("Relationship between predicted and actual KBO strikeout rates, %s debuts", span)
 #| fig-width: 13.33
 #| fig-height: 7.5
 p2 <- ggplot(scored, aes(pred_k, kbo_k_rel)) +
@@ -344,37 +326,29 @@ p2 <- ggplot(scored, aes(pred_k, kbo_k_rel)) +
                            colour = "grey20", seed = 5, min.segment.length = 0) +
   scale_size_area(max_size = 6, guide = "none") +
   scale_colour_viridis_d(end = 0.85, name = "KBO season") +
-  scale_x_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
-  scale_y_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  scale_x_continuous(labels = label_pts) +
+  scale_y_continuous(labels = label_pts) +
   labs(
-    title = sprintf("Strikeout predictions carried some signal out of sample (r = %s)", num(oc$r[1])),
     subtitle = "KBO K% vs league: predicted each November from earlier seasons only, against what happened. Dashed: perfect prediction.",
     x = "Predicted", y = "Actual", caption = caption
   ) +
   theme_kbo()
 p2
-invisible(save_kbo_plot(p2, "scouting-backtest-strikeouts.png"))
+invisible(save_kbo_plot(caption_title(p2), "scouting-backtest-strikeouts.png"))
 ```
 
-What the table says, plainly:
+The strikeout predictions showed no clear gain over the simple forecasts. The overall link is weak mostly because of the 2022 debuts, and over 2023–2025 it is `r num(r_later)`. Inside each season the model put pitchers in a partly right order (`r num(oc$r_within[1])`), but Triple-A K% alone did that just as well.
 
-- **Strikeouts:** a real but modest link. It's no better than what a
-  one-line forecast from Triple-A K% gives, and only slightly better than
-  guessing the average of recent seasons.
-- **Walks and K-BB%:** the intervals run from clearly negative to clearly
-  positive. With `r nrow(scored)` pitchers, the backtest can't tell whether
-  these predictions help.
-- **Much of the "skill" against the all-earlier average is the level, not
-  the ordering.** Foreign pitchers' strikeout rates relative to the KBO have
-  risen over time (strongly in 2024, the first season with the automated
-  strike zone), and an average over all earlier seasons lags behind. The
-  recent-seasons average is the fairer yardstick.
+The backtest cannot tell whether the walk and K-BB% predictions help. Against the average of recent seasons, the intervals run from clearly negative to clearly positive, so with `r nrow(scored)` pitchers neither answer can be ruled out.
+
+The average of all earlier debuts was an easy target in these four seasons. Foreign pitchers' strikeout rates relative to the KBO have risen over time, strongly in 2024, the first season with the automated strike zone, before falling back in 2026. An average over all earlier seasons lags behind such a rise, and the recent-seasons average is thus the fairer yardstick here, though in 2026 it was the worse forecast of the two.
 
 ```{r}
 #| label: tbl-coverage-bf
 loso_cov <- local({
   study <- kbo_debuts(kbo) |> pre_kbo_features(pro, people, env = env) |> kbo_outcomes(league) |>
-    dplyr::filter(debut_season %in% 2012:2025, dplyr::coalesce(aaa_bf, 0) >= 100, !is.na(bf), bf > 0) |> model_frame()
+    dplyr::filter(debut_season %in% 2012:2025, dplyr::coalesce(aaa_bf, 0) >= 100, !is.na(bf), bf > 0) |>
+    correct_ground_balls(pro, people) |> model_frame()
   fk <- fit_final(study, "kbo_k_rel", 2012:2025); fb <- fit_final(study, "kbo_bb_rel", 2012:2025)
   both <- dplyr::inner_join(dplyr::select(fk$loso, player_key, bf, ka = actual, kp = pred),
                             dplyr::select(fb$loso, player_key, ba = actual, bp = pred), by = "player_key")
@@ -394,12 +368,7 @@ tibble::tibble(band = cov_band, hit = cov_hit) |>
   gt::tab_header(title = "How often the 80% intervals for K-BB% caught the result")
 ```
 
-Over the full study, the intervals catch about 80% at every workload. The
-backtest's lower rate for full-season pitchers rests on
-`r sum(cov_band == "Over 600")` pitchers, with misses spread across seasons;
-if the true rate were 80%, a result this low would turn up about one time in
-`r round(1 / stats::pbinom(sum(cov_hit[cov_band == "Over 600"]), sum(cov_band == "Over 600"), 0.8))`.
-It's worth watching, not yet a sign the intervals are built wrong.
+The intervals caught fewer full-season pitchers than they should have, but the shortfall could be chance. Over the full study, they catch about 80% at every workload. The backtest's lower rate for full-season pitchers rests on `r sum(cov_band == "Over 600")` pitchers, with misses spread across seasons. If the true rate were 80%, a result this low would turn up about one time in `r round(1 / stats::pbinom(sum(cov_hit[cov_band == "Over 600"]), sum(cov_band == "Over 600"), 0.8))`. The shortfall is worth watching, yet it is no sign so far that the intervals are built wrong.
 
 ## Among the pitchers clubs signed, did the board's order hold?
 
@@ -416,42 +385,22 @@ sds <- dplyr::inner_join(within_sd(on_off), within_sd(dplyr::filter(boards, grou
 sd_sign <- mean(sds$sd_sign); sd_list <- mean(sds$sd_list)
 ```
 
-For the `r nrow(o2)` offseason signings that were on the board, predicted
-and actual strikeout rates correlated at `r num(w_k$r)` (90% interval
-`r num(w_k$lo)` to `r num(w_k$hi)`): among the pitchers clubs chose, the
-board's strikeout order held up. For K-BB% the correlation was
-`r num(w_kbb$r)` (`r num(w_kbb$lo)` to `r num(w_kbb$hi)`), too uncertain to
-read. Part of the difficulty is that clubs' picks sat close together: within
-a season their predictions spread `r sprintf("%.1f", 100 * sd_sign)` points
-on average, against `r sprintf("%.1f", 100 * sd_list)` for the whole list.
+Among the offseason signings that were on the board, higher strikeout predictions did go with more strikeouts, though on very few pitchers. For these `r nrow(o2)` pitchers, predicted and actual strikeout rates correlated at `r num(w_k$r)` (90% interval `r num(w_k$lo)` to `r num(w_k$hi)`). For K-BB% the correlation was `r num(w_kbb$r)` (`r num(w_kbb$lo)` to `r num(w_kbb$hi)`), too uncertain to read. Part of the difficulty is that clubs' picks sat close together: within a season their predictions spread `r sprintf("%.1f", 100 * sd_sign)` points on average, against `r sprintf("%.1f", 100 * sd_list)` for the whole list.
 
 ## What this means for the 2027 board
 
-- **It's a reasonable screening list for one part of the market.** The
-  free agents clubs signed mostly sat in its upper part, and it filters out
-  pitchers unlike past signings. It doesn't see pitchers under contract or
-  coming from Japan, where many signings come from.
-- **Its strikeout projections are useful context; its walk projections are
-  unproven.** Read the K% column with more weight than the BB% column, and
-  know that the K% column does about as well as Triple-A K% itself.
-- **It isn't yet a reason to disagree with the market.** On this evidence it
-  agrees with clubs about as well as a plain Triple-A sort, and nothing here
-  shows it picks better than they do.
-- **The way to add information** is data clubs' box-score reading doesn't
-  capture: pitch velocity and movement (Milestone 5), then a backtest of
-  whether they improve these numbers.
+The 2027 board is a reasonable screening list for one part of the market. The free agents clubs signed mostly sat in the upper part of the four rebuilt boards, and the 2027 board filters out pitchers unlike past signings; however, it does not see pitchers under contract or coming from Japan, where many signings come from.
+
+Its projections remain unproven. The K% column has not been shown to do better than Triple-A K% itself, and the BB% column has not been shown to beat a plain average. The same model has since failed a test on a new season: its forecasts for the 2026 debuts were less accurate on strikeouts than either simple forecast ([model report](foreign-pitchers-model.html#the-2026-test)).
+
+The board is thus no reason yet to disagree with the market. On this evidence it agrees with clubs about as well as a plain Triple-A sort, and nothing here shows that it picks better than they do. New information would have to come from data that a reading of box scores does not capture, namely pitch velocity and movement (Milestone 5). A second backtest would then test whether they improve these numbers.
 
 ## Caveats
 
-- **Small numbers everywhere:** `r nrow(on_off)` offseason signings on the
-  board over four winters. Every percentage here would move with a few more
-  seasons.
-- **Missing KBO lines:** three 2024 KIA pickups (Cam Alldred, Eric Lauer,
-  Eric Stout) are in the data without stat lines yet, so they count for
-  placement but not for outcomes.
-- **Timing sources:** whether a pitcher signed in the offseason or
-  mid-season comes from Korean Wikipedia's season pages for 2022–2024 and
-  from English-language reports for 2025
-  (`data-raw/foreign_players/signing_timing.csv`).
-- **Selection:** the backtest can only score pitchers clubs signed. It
-  can't say how the board's top picks clubs passed on would have done.
+The numbers are small everywhere: there are `r nrow(on_off)` offseason signings on the board over four winters, so every percentage here would move with a few more seasons.
+
+The backtest can score only the pitchers whom clubs signed. It cannot say how the top picks whom clubs passed on would have done.
+
+Three KBO lines are missing. The 2024 KIA pickups Cam Alldred, Eric Lauer and Eric Stout are in the data without stat lines yet, so they count for placement but not for outcomes.
+
+The signing dates come from secondary sources. Whether a pitcher signed in the offseason or mid-season comes from Korean Wikipedia's season pages for 2022–2024 and from English-language reports for 2025 (`data-raw/foreign_players/signing_timing.csv`).

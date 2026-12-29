@@ -36,9 +36,14 @@ data-raw/*.csv  ──(scripts/01_load_team_seasons.R)──►  data/kbo.duckdb
 
 ### Main project: foreign pitchers in the KBO
 
-What in a pitcher's MLB and Triple-A record predicts his first KBO season,
+What in an MLB and Triple-A record predicts a pitcher's first KBO season,
 and who in this offseason's pool fits the profile? The design, data rules
 and milestones are in [`docs/foreign-pitcher-study.md`](docs/foreign-pitcher-study.md).
+
+**What it has found so far:** Triple-A strikeout and walk rates both carry over
+in part. The model hasn't been shown to forecast strikeouts better than the
+Triple-A strikeout rate alone, and it failed its test on the 2026 debuts
+([`docs/2026-forward-test.md`](docs/2026-forward-test.md)).
 
 1. `scripts/02_seed_foreign_roster.R` builds the 2010–2024 roster from
    Korean Wikipedia's team and season pages, and links players to MLB IDs

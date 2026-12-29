@@ -1,7 +1,7 @@
 # Triple-A run environment by season and league (International League vs
 # Pacific Coast League; "Triple-A East/West" in 2021). A 22% strikeout rate
 # means something different in the 2019 PCL than in the 2023 IL, so the
-# study compares each pitcher with his own league that year.
+# study compares each pitcher with that pitcher's own league that year.
 #
 # Two requests per season: the team list (for each team's league) and team
 # pitching totals. These are league aggregates, not player data. The

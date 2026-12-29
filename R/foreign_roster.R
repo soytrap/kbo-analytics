@@ -116,8 +116,8 @@ parse_pitcher_summary <- function(x) {
   )
 }
 
-# Some rows name a player without linking his article (e.g. a second stint
-# with another club). Copy the Wikidata link from his other rows, but only
+# Some rows name a player without linking the article (e.g. a second stint
+# with another club). Copy the Wikidata link from the player's other rows, but only
 # when that Korean name maps to exactly one player.
 fill_links_by_name <- function(roster) {
   known <- roster |>

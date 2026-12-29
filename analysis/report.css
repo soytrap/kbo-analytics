@@ -1,0 +1,8 @@
+/* Figure captions sit above the chart and act as its title: "Figure 2: ..." */
+.quarto-float-fig > figcaption.quarto-float-caption-top {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  margin: 1.2rem 0 0.4rem;
+}

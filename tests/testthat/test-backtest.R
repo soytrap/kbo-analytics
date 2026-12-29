@@ -139,7 +139,7 @@ test_that("a pitcher signed by an MLB club before the board date isn't counted a
   expect_true(s$in_pool)
   expect_false(s$available)
   expect_false(s$on_board)
-  # ...and he isn't in the lists the others are ranked against.
+  # ...and isn't in the lists the others are ranked against.
   expect_true(all(is.na(r$board$list_rank[r$board$mlbam_id == gone])))
   expect_equal(r$meta$n_signed_by_date, as.integer(sum(r$board$in_profile & r$board$mlbam_id == gone)))
 })
@@ -163,4 +163,21 @@ test_that("a pitcher outside the pool is still scored but not placed as a pool s
   expect_false(s$in_pool)
   expect_false(s$on_board)
   expect_false(is.na(s$pred_kbb))
+})
+
+test_that("fix_2019 leaves the faulty 2019 ground outs out of the training data, and is off by default", {
+  w <- synthetic_world()
+  w$kbo_pro <- dplyr::mutate(w$kbo_pro, go = dplyr::if_else(season == 2019L & level == "AAA", round(go / 3), go))
+  board <- function(...) build_board(
+    pool = board_status(w$inputs$pool), pro = w$inputs$pro, people = w$inputs$people, env = w$env,
+    kbo = w$kbo, kbo_pro = w$kbo_pro, kbo_people = w$kbo_people, league = w$league,
+    target_season = 2021L, study_first = 2014L, ...)$past
+  as_run <- board(); fixed <- board(fix_2019 = TRUE)
+  y20 <- as_run$debut_season == 2020L                   # the class whose window holds 2019
+  only_2018 <- dplyr::filter(w$kbo_pro, season == 2018L, level == "AAA")
+  only_2018 <- only_2018[match(fixed$mlbam_id[y20], only_2018$mlbam_id), ]
+  expect_equal(fixed$aaa_gb_rate[y20], only_2018$go / (only_2018$go + only_2018$ao))
+  expect_true(all(as_run$aaa_gb_rate[y20] < fixed$aaa_gb_rate[y20]))
+  expect_equal(fixed$aaa_gb_rate[!y20], as_run$aaa_gb_rate[!y20])
+  expect_equal(fixed$aaa_k_pct, as_run$aaa_k_pct)
 })

@@ -1,6 +1,6 @@
 # Pre-KBO features: what a pitcher had done in MLB and Triple-A in the
-# seasons just before his KBO debut. These are the inputs a KBO club sees
-# when it decides whether to sign him.
+# seasons just before the KBO debut. These are the inputs a KBO club sees
+# when it decides whether to sign the pitcher.
 
 rate_cols <- function(df, prefix) {
   df |>
@@ -18,7 +18,7 @@ rate_cols <- function(df, prefix) {
 
 # Triple-A rates minus what an average pitcher in the same league and
 # season would have posted over the same batters: "+3 pts of K%" means 3
-# points above his own league's average, wherever and whenever he pitched.
+# points above that league's average, wherever and whenever the pitcher played.
 aaa_relative_rates <- function(aaa_rows, env) {
   attach_aaa_env(aaa_rows, env) |>
     dplyr::mutate(

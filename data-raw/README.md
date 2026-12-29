@@ -92,7 +92,7 @@ from Wikipedia (20–31 pitchers a season). What's left:
    검색 → 연도별 기록), copy G, GS, IP, TBF (`bf`), SO, BB, HBP, HR and ER.
    Put the ERA KBO shows in `era_listed`. IP can be written `153 1/3` or
    `153.1`.
-3. Set `released` to TRUE if the club let him go during the season.
+3. Set `released` to TRUE if the club let the pitcher go during the season.
 
 ### What the KBO player pages taught us (2026-11-11)
 
@@ -139,15 +139,15 @@ KBO career starts.
 
 Try other names before giving up. Latin American players often appear
 under a different surname. C.C. Mercedes is "Cristopher Crisostomo" in MLB's
-database (ID 608571). His Baseball-Reference register ID, `crisos000chr`,
+database (ID 608571). The Baseball-Reference register ID, `crisos000chr`,
 gave it away: those IDs start with the first letters of the surname. Reading
 Baseball-Reference in a browser is fine for checking who someone is. Don't
 script it, because it blocks automated requests.
 
 A pitcher who truly has no record in MLB's database pitched only in Japan,
 Taiwan, independent leagues or Australia, never in the US-affiliated minors.
-There's no US record for the model to learn from, so add him to
-`no_mlb_record.csv` and leave `mlbam_id` blank. The study plan already sets
+There's no US record for the model to learn from, so add the
+pitcher to `no_mlb_record.csv` and leave `mlbam_id` blank. The study plan already sets
 these pitchers aside to analyze separately.
 
 The checks catch typos: the ERA must match ER and IP, SO + BB + HBP can't
@@ -159,12 +159,44 @@ Entered from the user's screenshot of a 2025 foreign-pitcher table
 (2026-11-11): G, SO and ERA only. IP, BF, BB, HBP, HR and ER still need
 the player's KBO record page. `released` is blank for 2025; fill it in for
 pitchers let go mid-season. "데이비슨(1991)" on NC is Matt Davidson, a first
-baseman who pitched once, so he's left out. Rows marked `English name by
+baseman who pitched once, so Davidson is left out. Rows marked `English name by
 Claude, verify` had their English name supplied from Claude's knowledge.
 Rows marked `English name and MLB ID checked against MLB Stats API` were
 matched on 2026-11-11 by name, birth date and a US record that stops when
 the KBO career starts. C.C. Mercedes (메르세데스) is listed there as
 Cristopher Crisostomo.
+
+### 2026 debuts (added 2026-12-29)
+
+All 34 foreign pitchers who made their KBO debut in 2026. Sixteen have stat lines;
+the other 18 are blank. Unlike earlier seasons, **returning pitchers aren't listed**: the
+study only uses debuts.
+
+- **Who:** English Wikipedia's
+  [List of foreign KBO League players](https://en.wikipedia.org/wiki/List_of_foreign_KBO_League_players)
+  (CC BY-SA 4.0), checked against Yonhap's preseason table of all 40 foreign
+  players and season roundups in Sports Donga, Sports Kyunghyang, Star News and
+  Money Today. Korean Wikipedia's 2026 season page has no foreign-player section.
+- **`source`** has each pitcher's KBO page and the name registered
+  with the KBO. `scripts/04_data_todo.R` turns them into links in `TODO.md`. They're for
+  you to open; no script reads that site. Korean spellings are Wikipedia's, with
+  Japanese names put family name first.
+- **MLB IDs** were matched by name and birth date. Ten pitchers, nine from Japan
+  and one from Taiwan, aren't in MLB's database and are in `no_mlb_record.csv`.
+- **Matt Manning** (삼성) has a zero line: an elbow injury in spring training, and no
+  KBO game pitched. **Drew VerHagen** is listed under NC only, because SSG
+  cancelled the first contract before the season.
+- `released` is blank for 2026.
+- **The 16 lines the model uses were entered on 2026-12-29**, after the forecasts
+  in `boards/2026/` were saved, from the user's screenshots of the KBO player
+  pages (기본기록 tab). Each one agrees with the page's own ERA, WHIP and AVG.
+- **That tab doesn't show HBP.** It was worked out as TBF − BB − SAC − SF − AB, with
+  AB the only whole number that gives the page's AVG from H. (A batter who
+  reached on catcher's interference would be counted in it.) For White, Taylor,
+  Veneziano and Rodríguez two values fit, so `hbp` is blank; the 통산기록 tab has it.
+- **League totals for 2026** came from the user's screenshots of the KBO team pages.
+  The ten teams add up to the total row on both pages, and PA equals
+  AB + BB + HBP + SAC + SF.
 
 ## league_season/kbo_league_pitching.csv
 
@@ -191,14 +223,14 @@ HR totals equal the pitching table's.
 The scouting board (`scripts/05_scouting_board.R`) learns who is available
 from MLB's transactions feed, which shows signings with MLB clubs only. A
 free agent who signs in Korea, Japan or Taiwan goes here by hand, one row
-each, and the next run marks him as signed.
+each, and the next run marks the pitcher as signed.
 
 | Column | Meaning |
 |---|---|
-| `mlbam_id` | The number at the end of his MLB.com URL (it's also in the board's CSV) |
-| `name` | His name, for reading |
+| `mlbam_id` | The number at the end of the player's MLB.com URL (it's also in the board's CSV) |
+| `name` | The pitcher's name, for reading |
 | `league` | KBO, NPB, CPBL... |
-| `team` | The club that signed him |
+| `team` | The club that signed the pitcher |
 | `date` | When, as `2026-12-03` (may be blank) |
 | `source` | Where you read it: the club's announcement, a news article |
 
@@ -222,7 +254,7 @@ nine in 2022 and 2023.
 
 ## foreign_players/signing_timing.csv
 
-When each KBO debut of 2020–2025 was signed: `offseason` (before the
+When each KBO debut of 2020–2026 was signed: `offseason` (before the
 season) or `mid-season` (usually a replacement for an injured or released
 pitcher). The scouting-board backtest uses it, because a November board can
 only fairly be judged on the offseason signings.
@@ -237,14 +269,18 @@ only fairly be judged on the offseason signings.
 Sources: Korean Wikipedia's season pages (선수 이동: 시즌 전 / 시즌 중) for
 2020–2024; English Wikipedia for the three 2024 KIA pickups missing from
 them; English-language reports (MLB Trade Rumors, the Korea Times,
-Wikipedia) for 2025, looked up on 2026-11-18. Add a row when a new season's
-debuts are entered.
+Wikipedia) for 2025, looked up on 2026-11-18; English Wikipedia and Korean
+news reports for 2026, looked up on 2026-12-29. Add a row when a new season's
+debuts are entered. Two 2026 cases sit near the line: Jack O'Loughlin signed on
+March 16 to cover for the injured Manning, which counts as `offseason`, and
+Drew VerHagen signed with NC on Opening Day (March 28), which counts as
+`mid-season`.
 
 ### Fixes found by the backtest review (2026-11-24)
 
 - **Two hitters were seeded as pitchers** and now have zero lines: Mac
-  Williamson (삼성 2019, his Wikipedia entry is a batting line) and DJ
-  Peters (롯데 2022, an outfielder then; MLB lists him as a pitcher only
+  Williamson (삼성 2019, whose Wikipedia entry is a batting line) and DJ
+  Peters (롯데 2022, an outfielder then; listed by MLB as a pitcher only
   since 2023). Zero lines keep them from coming back on a reseed.
 - **Nick Kingham's 2022 season** was in the file twice under two spellings
   (닉 킹험, 닉 킹엄). It's one row now, and the load check also rejects the

@@ -4,7 +4,7 @@
 # predictions made for them turned out.
 
 # Where a value would stand on a list of others; rank 1 is the highest.
-# pctile is the share of the others he beats: 1 at the top, 0 at the bottom.
+# pctile is the share of the others beaten: 1 at the top, 0 at the bottom.
 list_place <- function(value, others) {
   n <- length(others) + 1L
   rank <- sum(others > value) + 1L
@@ -29,8 +29,8 @@ read_signing_timing <- function(path = here::here("data-raw", "foreign_players",
 # results are used for one thing, scoring the predictions afterwards.
 #
 # The board is about who could be signed, so a pitcher counts as on the
-# board only if he was unsigned on its date, and he is ranked against the
-# other unsigned pitchers on his list.
+# board only if unsigned on its date, and is ranked against the other unsigned
+# pitchers on the same list.
 backtest_board <- function(inputs, kbo, kbo_pro, kbo_people, league, env, min_aaa_bf = 100,
                            recent_seasons = 5, ...) {
   target <- inputs$target_season
@@ -80,7 +80,7 @@ backtest_board <- function(inputs, kbo, kbo_pro, kbo_people, league, env, min_aa
       line_k   = unname(stats::predict(line_k, newdata = signings)),
       line_bb  = unname(stats::predict(line_bb, newdata = signings)),
       line_kbb = unname(stats::predict(line_kbb, newdata = signings)),
-      # 80% interval for the season he actually pitched (his own batters faced).
+      # 80% interval for the season actually pitched (the pitcher's own batters faced).
       kbb_half = z * sqrt(b$kbb_noise$tau2 + b$kbb_noise$sigma2 / bf),
       out_reason = profile_reason(aaa_bf, age, ip_window, ip_last, b$profile, min_aaa_bf),
       in_profile = is.na(out_reason),
@@ -88,11 +88,11 @@ backtest_board <- function(inputs, kbo, kbo_pro, kbo_people, league, env, min_aa
       # In MLB's feed as a free agent by the board's date...
       in_pool  = mlbam_id %in% pool$mlbam_id,
       available = dplyr::coalesce(available, FALSE),
-      # ...and still unsigned that day, so the board could have offered him.
+      # ...and still unsigned that day, so the board could have offered the pitcher.
       on_board = in_pool & available & in_profile
     )
 
-  # His place on the list he would belong to, among that winter's unsigned
+  # The place on the list the pitcher would belong to, among that winter's unsigned
   # free agents: by the model, and by raw Triple-A K-BB% (the naive sort).
   others <- function(grp, id) lists$group == grp & !lists$mlbam_id %in% id
   place <- purrr::pmap(list(signings$pred_kbb, signings$group, signings$mlbam_id), function(v, grp, id) {

@@ -12,7 +12,7 @@ if (!length(files)) cli::cli_abort("No CSVs found in {.path data-raw/team_season
 team_season <- purrr::map(files, read_team_season_csv) |> purrr::list_rbind()
 
 # League pitching totals (data-raw/league_season/), used by the
-# foreign-pitcher study to compare each pitcher with his league that year.
+# foreign-pitcher study to compare each pitcher with the league that year.
 league <- read_league_pitching_csv(here::here("data-raw", "league_season", "kbo_league_pitching.csv"))
 
 con <- kbo_connect()

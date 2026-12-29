@@ -58,6 +58,23 @@ env_seasons <- setdiff(seq(study_start - 2L, max(kbo$season)), 2020L)  # no mino
 cli::cli_alert_info("Fetching Triple-A league averages for {length(env_seasons)} seasons.")
 aaa_env <- purrr::map(env_seasons, aaa_team_pitching) |> purrr::list_rbind() |> aaa_league_env()
 
+# For Triple-A FIP and xFIP (R/fip.R): each pitcher's batted balls by type (one
+# more request each, only for pitchers with Triple-A time in the two seasons
+# before a debut the study can use), and the same league totals.
+league_first <- min(read_league_pitching_csv(here::here("data-raw", "league_season", "kbo_league_pitching.csv"))$season)
+fip_rows <- kbo_debuts(kbo) |>
+  dplyr::filter(debut_season >= league_first, !is.na(mlbam_id), !is.na(bf), bf > 0) |>
+  dplyr::select(mlbam_id, debut_season) |>
+  dplyr::inner_join(pro, by = "mlbam_id", relationship = "many-to-many") |>
+  dplyr::filter(level == "AAA", season < debut_season, season >= debut_season - 2)
+cli::cli_alert_info("Fetching Triple-A batted balls for {dplyr::n_distinct(fip_rows$mlbam_id)} pitchers.")
+batted <- purrr::map(sort(unique(fip_rows$mlbam_id)), mlb_batted_balls, .progress = TRUE) |> purrr::list_rbind()
+fip_seasons <- sort(unique(fip_rows$season))
+fip_env <- aaa_fip_env(
+  purrr::list_rbind(purrr::map(fip_seasons, aaa_team_pitching)),
+  purrr::list_rbind(purrr::map(fip_seasons, aaa_team_batted_balls))
+)
+
 con <- kbo_connect()
 # Keep league averages another script added for other seasons (the scouting
 # board adds the newest one); replace only the seasons fetched here.
@@ -70,6 +87,8 @@ db_replace(con, "kbo_foreign_pitching", kbo)
 db_replace(con, "mlb_milb_pitching", pro)
 db_replace(con, "mlb_people", people)
 db_replace(con, "aaa_league_env", aaa_env)
+db_replace(con, "mlb_batted_balls", batted)
+db_replace(con, "aaa_fip_env", fip_env)
 DBI::dbDisconnect(con)
 
 debuts <- kbo_debuts(kbo)

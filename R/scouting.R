@@ -3,7 +3,7 @@
 #
 # Availability comes from MLB's own transactions feed: everyone who was
 # declared a free agent or released since the season began, and whether a
-# club has signed him since. One request covers the whole window. Signings
+# club has signed the pitcher since. One request covers the whole window. Signings
 # in Korea or Japan aren't in that feed; data-raw/scouting/known_signings.csv
 # is where those get added by hand.
 
@@ -61,7 +61,7 @@ free_agent_pitchers <- function(tx, teams) {
       )
     )
 
-  # His latest signing on or after the day he became free, if there is one.
+  # The latest signing on or after the day the pitcher became free, if there is one.
   # (A signing from before that day belongs to an earlier stint.)
   signed <- tx |>
     dplyr::filter(type_code == "SFA", !is.na(mlbam_id)) |>
@@ -161,7 +161,7 @@ signing_profile <- function(past) {
   )
 }
 
-# Why a pitcher falls outside the profile of past signings; NA if he fits.
+# Why a pitcher falls outside the profile of past signings; NA if inside it.
 profile_reason <- function(aaa_bf, age, ip_window, ip_last, profile, min_aaa_bf = 100) {
   dplyr::case_when(
     dplyr::coalesce(aaa_bf, 0) < min_aaa_bf ~ sprintf("fewer than %d Triple-A batters faced in the two seasons before", min_aaa_bf),
@@ -175,18 +175,24 @@ profile_reason <- function(aaa_bf, age, ip_window, ip_last, profile, min_aaa_bf 
 }
 
 # The board. Trains the final K% and BB% models on every past debut, then
-# scores each pitcher in `pool` as if next season were his KBO debut.
+# scores each pitcher in `pool` as if next season were the KBO debut.
 #   pool:   free_agent_pitchers() |> board_status()
 #   pro, people: the pool's MLB/MiLB records and bios
 #   kbo, kbo_pro, kbo_people, league: the study's data (Stage A)
+#   fix_2019: train without MLB's faulty 2019 Triple-A ground outs (see
+#     correct_ground_balls()). Off by default, because the dated 2027 boards
+#     were made with them. To reproduce those boards, also pass only the KBO
+#     seasons through 2025 in `kbo`, as scripts/05 does.
 build_board <- function(pool, pro, people, env, kbo, kbo_pro, kbo_people, league, target_season,
-                        study_first = 2012L, min_aaa_bf = 100, bf_assumed = 600, recent_seasons = 5) {
+                        study_first = 2012L, min_aaa_bf = 100, bf_assumed = 600, recent_seasons = 5,
+                        fix_2019 = FALSE) {
   # --- Stage A: past signings and the final models ---------------------------
   study <- kbo_debuts(kbo) |>
     pre_kbo_features(kbo_pro, kbo_people, env = env) |>
     kbo_outcomes(league) |>
     dplyr::filter(debut_season >= study_first, debut_season < target_season,
                   dplyr::coalesce(aaa_bf, 0) >= min_aaa_bf, !is.na(bf), bf > 0)
+  if (fix_2019) study <- correct_ground_balls(study, kbo_pro, kbo_people)
   seasons <- sort(unique(study$debut_season))
   mf <- model_frame(study)
   k_model  <- fit_final(mf, "kbo_k_rel", seasons)

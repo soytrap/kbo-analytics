@@ -1,4 +1,4 @@
-# Milestone 4: predict a foreign pitcher's KBO debut season from what he did
+# Milestone 4: predict a foreign pitcher's KBO debut season from the record
 # before Korea. Small data (about 160 pitchers), so the main model is a
 # weighted ridge regression written out here in base R: easy to read, and
 # the shrinkage is the point (it pulls every prediction toward the average
@@ -8,7 +8,7 @@
 # set predicts best is an empirical question, settled with the training
 # years only (choose_feature_set()).
 #   raw:      Triple-A rates as recorded
-#   adjusted: Triple-A rates minus his own league that year
+#   adjusted: Triple-A rates minus the pitcher's own league that year
 #   both:     raw rates plus the adjusted K% and BB%
 # Each set adds age, handedness (lefty = 1) and log(1 + career MLB innings).
 feature_sets <- list(

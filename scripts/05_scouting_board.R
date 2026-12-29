@@ -10,7 +10,7 @@
 #   - three requests: team lists (which level each team is)
 #   - two requests per season: Triple-A league totals for the two seasons
 #     before the target season
-#   - one request per free-agent pitcher: his year-by-year record, the same
+#   - one request per free-agent pitcher: the year-by-year record, the same
 #     request the KBO roster uses, cached forever
 # Raw MLB data stays in data/ (not in git). The dated board, which is this
 # study's own output, is written to boards/.
@@ -18,6 +18,8 @@
 invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
 
 target_season <- 2027L                       # the KBO season being scouted
+train_last    <- 2025L                       # last KBO season the models learn from. The 2027 board was first saved
+                                             # before any 2026 line was entered, and its forecasts don't change.
 args  <- commandArgs(trailingOnly = TRUE)
 as_of <- if (length(args)) as.Date(args[[1]]) else Sys.Date()   # the board's date; also the cache tag
 
@@ -53,12 +55,13 @@ DBI::dbDisconnect(con)
 known <- read_known_signings(here::here("data-raw", "scouting", "known_signings.csv"))
 board <- build_board(
   pool = board_status(pool, known), pro = pro, people = people, env = env,
-  kbo = kbo, kbo_pro = kbo_pro, kbo_people = kbo_people, league = league,
+  kbo = dplyr::filter(kbo, season <= train_last), kbo_pro = kbo_pro, kbo_people = kbo_people, league = league,
   target_season = target_season
 )
+board$board$former_kbo <- board$board$mlbam_id %in% kbo$mlbam_id   # 2026 pitchers have been there too
 
 # The dated record of the forecast: every scored pitcher and what the model
-# predicted for him, which is this study's own output. His MLB and Triple-A
+# predicted, which is this study's own output. The pitchers' MLB and Triple-A
 # statistics are left out on purpose (MLB's data isn't republished here);
 # they stay in data/ and can be rebuilt. Rates are fractions relative to the
 # KBO league (0.052 = 5.2 points above it).

@@ -12,7 +12,7 @@ aaa_rows <- function(...) {
   utils::modifyList(base, list(...)) |> tibble::as_tibble()
 }
 
-test_that("a pitcher at his league's rates is 0 points relative", {
+test_that("a pitcher at the league's rates is 0 points relative", {
   r <- aaa_relative_rates(aaa_rows(), env_fixture())
   expect_equal(r$aaa_k_rel, 0)
   expect_equal(r$aaa_bb_rel, 0)

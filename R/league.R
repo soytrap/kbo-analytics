@@ -1,7 +1,7 @@
 # KBO league pitching totals, one row per season, hand-entered from the
 # 합계 (total) row of KBO's team pitching table: data-raw/league_season/
 # kbo_league_pitching.csv. The study uses these to compare a pitcher with
-# his league that year (K%, BB%, HR% and ERA all move with the run
+# the league that year (K%, BB%, HR% and ERA all move with the run
 # environment).
 #
 # bf (batters faced) isn't on the pitching table. The league total equals

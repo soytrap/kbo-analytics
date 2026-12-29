@@ -39,6 +39,14 @@ theme_kbo <- function(base_size = 16, base_family = kbo_font()) {
     )
 }
 
+# In a report the figure caption is the title ("Figure 2: Relationship between
+# ..."), so charts carry none of their own. The copy saved for use elsewhere
+# gets the same words as its title, taken from the chunk's fig-cap.
+caption_title <- function(plot, title = knitr::opts_current$get("fig.cap")) {
+  if (is.language(title)) title <- eval(title, knitr::knit_global())   # a fig-cap written with !expr
+  plot + ggplot2::labs(title = title)
+}
+
 # Saves a 1920x1080 PNG (16:9, ready for a video timeline) into figures/.
 save_kbo_plot <- function(plot, filename, dir = here::here("figures"),
                           width = 1920, height = 1080, dpi = 144) {
@@ -52,3 +60,15 @@ save_kbo_plot <- function(plot, filename, dir = here::here("figures"),
 
 # Baseball-style rate: 0.5903 -> ".590"
 fmt_rate <- function(x) sub("^0", "", sprintf("%.3f", x))
+
+# Axis labels for rates in points above or below the league: 0.05 -> "+5 pts".
+# When the gridlines fall on half points (0.025), every label gets a decimal,
+# so 2.5 is never printed as 2.
+label_pts <- function(x, suffix = " pts") {
+  p <- round(100 * x, 6)
+  digits <- if (all(p == round(p), na.rm = TRUE)) 0 else if (all(10 * p == round(10 * p), na.rm = TRUE)) 1 else 2
+  out <- paste0(formatC(p, format = "f", digits = digits, flag = "+"), suffix)
+  out[!is.na(p) & p == 0] <- paste0("0", suffix)
+  out[is.na(p)] <- NA_character_
+  out
+}

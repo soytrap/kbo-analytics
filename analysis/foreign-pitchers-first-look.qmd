@@ -1,10 +1,12 @@
 ---
 title: "Foreign pitchers in the KBO: what carries over from Triple-A"
-subtitle: "Milestone 3 of the foreign-pitcher study"
+subtitle: "Milestone 3 of the foreign-pitcher study. Corrected 29 December 2026"
 format:
   html:
     embed-resources: true
     theme: cosmo
+    css: report.css
+    fig-cap-location: top
     toc: true
 execute:
   echo: false
@@ -19,6 +21,7 @@ params:
 ```{r}
 #| label: setup
 invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+knitr::opts_chunk$set(dev = "ragg_png")   # draws accented names; the default device prints boxes
 library(ggplot2)
 
 con <- kbo_connect(read_only = TRUE)
@@ -26,16 +29,24 @@ kbo    <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM kbo_foreign_pitc
 pro    <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM mlb_milb_pitching"))
 people <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM mlb_people"))
 league <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM league_pitching"))
+batted  <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM mlb_batted_balls"))
+fip_env <- tibble::as_tibble(DBI::dbGetQuery(con, "SELECT * FROM aaa_fip_env"))
 DBI::dbDisconnect(con)
 
-study <- kbo_debuts(kbo) |>
+eligible <- kbo_debuts(kbo) |>
   pre_kbo_features(pro, people) |>
   kbo_outcomes(league) |>
   dplyr::filter(
     debut_season >= params$first_season, debut_season <= params$last_season,
-    dplyr::coalesce(aaa_bf, 0) >= params$min_aaa_bf,
-    !is.na(bf), bf > 0
+    dplyr::coalesce(aaa_bf, 0) >= params$min_aaa_bf
   )
+no_line <- dplyr::filter(eligible, is.na(bf) | bf == 0)
+stopifnot("the missing three are KIA's of 2024" = nrow(no_line) == 3 && all(no_line$debut_season == 2024 & no_line$team_code == "HT"))
+study <- dplyr::filter(eligible, !is.na(bf), bf > 0) |>
+  correct_ground_balls(pro, people)   # leaves out MLB's faulty 2019 Triple-A ground outs
+study <- dplyr::left_join(study, aaa_fip_features(study, pro, batted, fip_env), by = "player_key") |>
+  dplyr::mutate(aaa_era_minus = 100 * aaa_era / aaa_lg_era)
+stopifnot("every pitcher has FIP and xFIP" = !anyNA(study$aaa_xfip_minus) && !anyNA(study$aaa_fip_minus))
 
 n <- nrow(study)
 pct  <- function(x, acc = 1) scales::percent(x, accuracy = acc)
@@ -48,6 +59,52 @@ transfer <- list(
   kbb = boot_wcor(study$aaa_kbb_pct, study$kbo_kbb_rel, study$bf),
   hr  = boot_wcor(study$aaa_hr_pct,  study$kbo_hr_rel,  study$bf),
   era = boot_wcor(study$aaa_era,     study$kbo_fip_minus, study$bf)
+)
+# The same links among pitchers who debuted in the same season, so a trend that
+# both columns share counts for nothing.
+within <- list(
+  k   = boot_wcor_within(study$aaa_k_pct,  study$kbo_k_rel,     study$bf, study$debut_season),
+  bb  = boot_wcor_within(study$aaa_bb_pct, study$kbo_bb_rel,    study$bf, study$debut_season),
+  era = boot_wcor_within(study$aaa_era,    study$kbo_fip_minus, study$bf, study$debut_season)
+)
+slope_k_within <- with(study, wslope(remove_group_mean(aaa_k_pct, debut_season, bf),
+                                     remove_group_mean(kbo_k_rel, debut_season, bf), bf))
+stopifnot(within$bb$r > within$k$r, within$k$r < transfer$k$r, within$bb$r > transfer$bb$r)   # the text says so
+# Three ways to sum up a Triple-A record in runs, each against its own league,
+# and how each goes with KBO FIP-.
+run_stats <- c("ERA" = "aaa_era_minus", "FIP" = "aaa_fip_minus", "xFIP" = "aaa_xfip_minus")
+run_r <- purrr::map(run_stats, function(v) boot_wcor(study[[v]], study$kbo_fip_minus, study$bf))
+run_r_within <- purrr::map(run_stats, function(v) boot_wcor_within(study[[v]], study$kbo_fip_minus, study$bf, study$debut_season))
+kbb_r <- boot_wcor(study$aaa_kbb_pct, study$kbo_fip_minus, study$bf)
+raw_xfip_r <- boot_wcor(study$aaa_xfip, study$kbo_fip_minus, study$bf)
+# Raw FIP on both sides, before any comparison with a league.
+raw_fip_r      <- boot_wcor(study$aaa_fip, study$kbo_fip, study$bf)
+raw_fip_within <- boot_wcor_within(study$aaa_fip, study$kbo_fip, study$bf, study$debut_season)
+raw_fip_gap    <- boot_wcor_gap(study$aaa_fip_minus, study$aaa_fip, study$kbo_fip_minus, study$bf, y2 = study$kbo_fip, signed = TRUE)
+# Average league ERA behind these pitchers' records, in Triple-A and in the KBO.
+lg_level <- function(from, to) {
+  d <- dplyr::filter(study, debut_season >= from, debut_season <= to)
+  c(aaa = stats::weighted.mean(d$aaa_lg_era, d$bf), kbo = stats::weighted.mean(d$lg_era, d$bf))
+}
+early <- lg_level(2014, 2018)
+late  <- lg_level(2020, params$last_season)
+kbo_era <- function(yr) with(dplyr::filter(league, season == yr), er * 27 / outs)
+xfip_line <- stats::lm(kbo_fip_minus ~ aaa_xfip_minus, data = study, weights = bf)
+fip_line  <- stats::lm(kbo_fip_minus ~ aaa_fip_minus, data = study, weights = bf)
+slope_fip <- unname(stats::coef(fip_line)[2])
+closer <- function(a, b) boot_wcor_gap(study[[a]], study[[b]], study$kbo_fip_minus, study$bf)
+steps <- list(closer("aaa_fip_minus", "aaa_era_minus"), closer("aaa_xfip_minus", "aaa_fip_minus"),
+              closer("aaa_xfip_minus", "aaa_era_minus"), closer("aaa_xfip_minus", "aaa_kbb_pct"))
+slope_xfip <- unname(stats::coef(xfip_line)[2])
+stopifnot(
+  "xFIP, then FIP, then ERA" = run_r$xFIP$r > run_r$FIP$r && run_r$FIP$r > run_r$ERA$r,
+  "no gap is beyond chance"  = all(vapply(steps, function(g) g$lo < 0 && g$hi > 0, logical(1))),
+  "xFIP level with K-BB%"    = abs(run_r$xFIP$r - abs(kbb_r$r)) < 0.1,
+  "raw xFIP much weaker"     = raw_xfip_r$r < run_r$xFIP$r / 2,
+  "raw FIP shows no link"    = abs(raw_fip_r$r) < 0.05 && raw_fip_r$lo < 0 && raw_fip_r$hi > 0,
+  "raw FIP level with FIP- in one season" = abs(raw_fip_within$r - run_r_within$FIP$r) < 0.05,
+  "FIP- beats raw FIP beyond chance" = raw_fip_gap$lo > 0,
+  "scoring moved in opposite directions" = early[["kbo"]] - early[["aaa"]] > 0.5 && late[["aaa"]] - late[["kbo"]] > 0.5
 )
 slope_k   <- wslope(study$aaa_k_pct,   study$kbo_k_rel,   study$bf)
 slope_kbb <- wslope(study$aaa_kbb_pct, study$kbo_kbb_rel, study$bf)
@@ -75,40 +132,33 @@ caption_dots <- if (nrow(tiny)) paste0(
 
 ## In short
 
-- **`r n` foreign pitchers** debuted in the KBO between
-  `r params$first_season` and `r params$last_season` after at least
-  `r params$min_aaa_bf` Triple-A batters faced in the two seasons before.
-  Every KBO line was copied from the KBO's own records and checked.
-- **Strikeout rate carries over best.** Triple-A K% and KBO K% (relative to
-  the league that year) correlate at `r ci(transfer$k)`. Each extra point of
-  Triple-A K% comes with about **`r sprintf("%.2f", slope_k)` points** in
-  Korea, so a gap between two pitchers shrinks by about half.
-- **Walk rate carries over almost as well** (`r sprintf("%.2f", transfer$bb$r)`).
-  **Home-run rate doesn't** (`r sprintf("%.2f", transfer$hr$r)`), and
-  **Triple-A ERA says nothing** about KBO run prevention
-  (`r sprintf("%.2f", transfer$era$r)` with FIP-).
-- **Clubs release on results, not on Triple-A numbers.** `r pct(release_rate)` of
-  debuting pitchers were let go mid-season. The release rate falls from the
-  weakest to the strongest third by Triple-A K-BB%, but it falls far more
-  steeply by what the pitcher actually did in Korea.
+Strikeout and walk rates both carry over from Triple-A to the KBO, although neither carries over in full. Across all seasons, Triple-A K% and KBO K% (measured against the league that year) correlate at `r ci(transfer$k)`, and walk rates correlate at `r ci(transfer$bb)`. Home-run rate, however, carries almost nothing (`r sprintf("%.2f", transfer$hr$r)`).
+
+Walks carry over at least as well as strikeouts once pitchers are compared within one season. These pitchers' Triple-A strikeout rates rose over the years, and so did their lead over the KBO's rate, which strengthens the strikeout link when all seasons are pooled. Among pitchers who debuted in the same season, it falls to `r sprintf("%.2f", within$k$r)` while the walk link rises to `r sprintf("%.2f", within$bb$r)`. A pitcher with 10 more points of Triple-A K% than another newcomer of the same year has had a KBO K% about `r sprintf("%.0f", 10 * slope_k_within)` points higher.
+
+Of the run measures, xFIP follows KBO results most closely, but every one of them is a weak guide to a single pitcher. Run prevention in Korea is measured here by FIP-, a pitcher's FIP as a percentage of the league average. Triple-A ERA as recorded says little about it (a correlation of `r sprintf("%.2f", transfer$era$r)`, and `r sprintf("%.2f", within$era$r)` within a season). Compared with the pitcher's own Triple-A league, xFIP correlates with KBO FIP- at `r ci(run_r$xFIP)`, against `r sprintf("%.2f", run_r$FIP$r)` for FIP and `r sprintf("%.2f", run_r$ERA$r)` for ERA. K-BB% does about as well (`r sprintf("%.2f", abs(kbb_r$r))`), and none of the gaps between these last four figures is beyond chance at the 95% level, though xFIP over ERA comes close.
+
+Clubs release pitchers on results in Korea and not on Triple-A numbers. Of the `r nrow(released_known)` pitchers whose outcome is known, `r pct(release_rate)` were let go mid-season in their debut year. The release rate falls from the weakest to the strongest third by Triple-A K-BB%; however, it falls far more steeply by what the pitcher did in Korea.
+
+These findings rest on `r n` debuts. Between `r params$first_season` and `r params$last_season`, `r nrow(eligible)` foreign pitchers debuted in the KBO after at least `r params$min_aaa_bf` Triple-A batters faced in the two seasons before, and those with a full KBO line are studied here. Three who joined KIA in 2024 are still missing. The lines were copied from the KBO's own records, and innings and earned runs were checked against each pitcher's published ERA, while strikeouts and walks had only weaker checks.
 
 ## How to read the numbers
 
-Every KBO rate is **relative to that season's league**: a pitcher with
-"+3 pts" of K% struck out 3 percentage points more batters than the KBO as
-a whole that year. That removes the 2014 hitters' league, the 2019 ball
-change and ABS (2024) from the comparison. FIP- is 100 at league average;
-lower is better.
+Every KBO rate is measured against that season's league, so a pitcher with "+3 pts" of K% struck out 3 percentage points more batters than the KBO as a whole that year. The comparison removes changes in the league itself, such as the hitters' league of 2014, the ball change of 2019 and the automated strike zone of 2024.
 
-Correlations are **weighted by batters faced** in the KBO season, so a
-40-batter cameo counts less than a 700-batter season. The intervals come
-from resampling pitchers 2,000 times. With about 160 pitchers, anything
-under ±0.15 is hard to tell from noise.
+FIP- is a pitcher's FIP as a percentage of the league average, so 100 is average and lower is better. FIP itself counts only strikeouts, walks, hit batters and home runs, and it reads like an ERA because it is scaled each season so that the league's FIP equals the league's ERA. In the KBO, a FIP of 4.00 was a FIP- of `r sprintf("%.0f", 400 / kbo_era(2024))` in 2024, when the league average was `r sprintf("%.2f", kbo_era(2024))`, and a FIP- of `r sprintf("%.0f", 400 / kbo_era(2025))` in 2025, when it was `r sprintf("%.2f", kbo_era(2025))`. The same FIP can thus be worth more in one season than in another. Unlike the version on FanGraphs, the one here makes no adjustment for ballparks.
+
+A correlation measures how closely two numbers move together, from 0 (no link) to 1 (one number gives the other exactly), or to −1 when one goes up as the other goes down. In baseball data of this kind, 0.4 is a moderate link, which is useful on average yet often wrong about one pitcher.
+
+Longer KBO seasons count for more, because each correlation is weighted by batters faced in the KBO season: a 40-batter trial counts for less than a 700-batter season. The intervals come from resampling the pitchers 2,000 times, and with about 160 pitchers anything under ±0.15 is hard to tell from noise.
 
 ## What carries over from Triple-A
 
+Strikeouts and walks survive the move to Korea in part, and home runs do not. Strikeouts and walks are the parts of pitching that a pitcher controls most directly, while home runs depend on the ball, the park and a handful of swings. Over one season, home runs are thus mostly noise, in Triple-A and in Korea alike.
+
 ```{r}
 #| label: fig-transfer
+#| fig-cap: "Relationship between Triple-A and first-season KBO strikeout, walk and home-run rates"
 #| fig-width: 13.33
 #| fig-height: 7.5
 long <- dplyr::bind_rows(
@@ -124,11 +174,7 @@ labels <- c(
 )
 long$metric <- factor(long$metric, levels = names(labels))
 
-title_transfer <- if (transfer$k$lo > 0.15 && transfer$hr$hi < 0.25) {
-  "Strikeouts and walks carry over to Korea. Home runs don't."
-} else {
-  "How Triple-A rates carry over to the KBO"
-}
+stopifnot("strikeouts carry over, home runs don't" = transfer$k$lo > 0.15 && transfer$hr$hi < 0.25)
 
 p1 <- ggplot(long, aes(aaa, kbo)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.4) +
@@ -137,10 +183,9 @@ p1 <- ggplot(long, aes(aaa, kbo)) +
               colour = "grey20", fill = "grey80", linewidth = 0.9) +
   facet_wrap(~ metric, scales = "free", labeller = as_labeller(labels)) +
   scale_x_continuous(labels = scales::label_percent(accuracy = 1)) +
-  scale_y_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  scale_y_continuous(labels = label_pts) +
   scale_size_area(max_size = 5, guide = "none") +
   labs(
-    title = title_transfer,
     subtitle = "Each dot is a foreign pitcher's KBO debut. Dot size: batters faced in Korea. Above 0 = higher than the KBO that year.",
     x = "Triple-A rate, two seasons before the KBO debut",
     y = "KBO rate minus league rate",
@@ -149,18 +194,16 @@ p1 <- ggplot(long, aes(aaa, kbo)) +
   theme_kbo() +
   theme(strip.text = element_text(face = "bold", size = rel(1)))
 p1
-invisible(save_kbo_plot(p1, "foreign-pitchers-what-carries-over.png"))
+invisible(save_kbo_plot(caption_title(p1), "foreign-pitchers-what-carries-over.png"))
 ```
-
-Strikeouts and walks are the parts of pitching a pitcher controls most
-directly, and they are the parts that survive the move. Home runs depend on
-the ball, the park and a handful of swings, and over one season they are
-mostly noise, in Triple-A and in Korea.
 
 ## The headline number: K-BB%
 
+K-BB% is the natural single number, because it combines the two skills that carry over; however, it predicts less well than K% alone across all seasons (`r sprintf("%.2f", transfer$kbb$r)` against `r sprintf("%.2f", transfer$k$r)`), since subtracting one noisy rate from another adds their noise. The [model](foreign-pitchers-model.html) thus keeps the two rates separate.
+
 ```{r}
 #| label: fig-kbb
+#| fig-cap: "Relationship between Triple-A K-BB% and first-season KBO K-BB%"
 #| fig-width: 13.33
 #| fig-height: 7.5
 plot_df <- study |>
@@ -181,9 +224,8 @@ p2 <- ggplot(plot_df, aes(aaa_kbb_pct, kbo_kbb_rel)) +
   ), name = NULL) +
   scale_size_area(max_size = 7, guide = "none") +
   scale_x_continuous(labels = scales::label_percent(accuracy = 1)) +
-  scale_y_continuous(labels = function(x) sprintf("%+.0f pts", 100 * x)) +
+  scale_y_continuous(labels = label_pts) +
   labs(
-    title = sprintf("Triple-A K-BB%% predicts KBO K-BB%%, but only partly (r = %.2f)", transfer$kbb$r),
     subtitle = sprintf("Each point of Triple-A K-BB%% comes with about %.2f points in Korea. Dot size: KBO batters faced.", slope_kbb),
     x = "Triple-A K-BB% (strikeout rate minus walk rate), two seasons before",
     y = "KBO K-BB% minus league",
@@ -191,13 +233,119 @@ p2 <- ggplot(plot_df, aes(aaa_kbb_pct, kbo_kbb_rel)) +
   ) +
   theme_kbo()
 p2
-invisible(save_kbo_plot(p2, "foreign-pitchers-aaa-kbb-vs-kbo-kbb.png"))
+invisible(save_kbo_plot(caption_title(p2), "foreign-pitchers-aaa-kbb-vs-kbo-kbb.png"))
 ```
 
-K-BB% combines the two skills that carry over, so it's the natural single
-number. It predicts less well than K% alone (`r sprintf("%.2f", transfer$kbb$r)`
-vs `r sprintf("%.2f", transfer$k$r)`) because subtracting two noisy rates
-adds their noise. The model in the next milestone will keep them separate.
+## ERA, FIP and xFIP
+
+ERA, FIP and xFIP all describe a pitcher in runs, but each leaves out more luck than the one before. ERA counts every earned run, so it includes fielding, the ballpark and luck. FIP keeps only what fielders do not touch: strikeouts, walks, hit batters and home runs. xFIP then replaces the pitcher's home runs with the number an average pitcher in the same league would allow on the same fly balls, and since home runs per fly ball swing widely from year to year, this last step takes out more luck.
+
+Raw FIP in Triple-A shows no link with raw FIP in the KBO, mainly because scoring rose in Triple-A while it fell in the KBO. The correlation is `r ci(raw_fip_r)`. Debuts of 2014–2018 came from a Triple-A with an average ERA of `r sprintf("%.1f", early[["aaa"]])` into a KBO at `r sprintf("%.1f", early[["kbo"]])`, while those of 2020–`r params$last_season` went from `r sprintf("%.1f", late[["aaa"]])` to `r sprintf("%.1f", late[["kbo"]])`. The same raw FIP thus meant different things in different years, on both sides of the move.
+
+```{r}
+#| label: fig-raw-fip
+#| fig-cap: "Relationship between Triple-A FIP and KBO FIP, raw and measured against each league"
+#| fig-width: 13.33
+#| fig-height: 7.5
+views <- c(sprintf("Raw FIP: r = %.2f", raw_fip_r$r), sprintf("FIP- (100 = league average): r = %.2f", run_r$FIP$r))
+periods <- c("Debuts of 2014–2018", sprintf("Debuts of 2020–%d", params$last_season), "Other debuts")
+raw_long <- dplyr::bind_rows(
+  dplyr::transmute(study, view = views[1], aaa = aaa_fip, kbo = kbo_fip, bf, debut_season),
+  dplyr::transmute(study, view = views[2], aaa = aaa_fip_minus, kbo = kbo_fip_minus, bf, debut_season)
+) |>
+  dplyr::mutate(view = factor(view, levels = views),
+                period = factor(dplyr::case_when(debut_season %in% 2014:2018 ~ periods[1],
+                                                 debut_season >= 2020 ~ periods[2], TRUE ~ periods[3]), levels = periods))
+p_raw <- ggplot(raw_long, aes(aaa, kbo)) +
+  geom_smooth(aes(weight = bf), method = "lm", formula = y ~ x, colour = "grey20", fill = "grey80", linewidth = 0.9) +
+  geom_point(data = function(d) d[d$bf >= min_dot_bf, ], aes(size = bf, colour = period, shape = period), alpha = 0.65) +
+  facet_wrap(~ view, scales = "free") +
+  scale_colour_manual(values = stats::setNames(c(kbo_colors[["unlucky"]], kbo_colors[["lucky"]], "grey60"), periods), name = NULL) +
+  scale_shape_manual(values = stats::setNames(c(17, 16, 1), periods), name = NULL) +
+  scale_size_area(max_size = 5, guide = "none") +
+  labs(
+    subtitle = "Each mark is a foreign pitcher's KBO debut; lower is better on both axes. Size: KBO batters faced.",
+    x = "Triple-A, two seasons before the KBO debut", y = "KBO, debut season", caption = caption_dots
+  ) +
+  theme_kbo() +
+  theme(strip.text = element_text(face = "bold", size = rel(1)))
+p_raw
+invisible(save_kbo_plot(caption_title(p_raw), "foreign-pitchers-raw-fip.png"))
+```
+
+A link appears once each FIP is measured against its league. As FIP-, the correlation is `r sprintf("%.2f", run_r$FIP$r)`, and the difference from raw FIP is beyond chance (`r sprintf("%.2f, with a 95%% interval of %.2f to %.2f", raw_fip_gap$gap, raw_fip_gap$lo, raw_fip_gap$hi)`). Among pitchers who debuted in the same season, however, raw FIP (`r sprintf("%.2f", raw_fip_within$r)`) does as well as FIP- (`r sprintf("%.2f", run_r_within$FIP$r)`). The raw number thus does carry information, and its link vanishes only when seasons with different levels of scoring are pooled.
+
+In the next figure, ERA, FIP and xFIP are therefore each set against the pitcher's own Triple-A league and season, where 100 is average and lower is better. xFIP needs the comparison as well, since raw xFIP correlates with KBO FIP- at only `r sprintf("%.2f", raw_xfip_r$r)`, against `r sprintf("%.2f", run_r$xFIP$r)` once it is adjusted.
+
+```{r}
+#| label: fig-fip
+#| fig-cap: "Relationship between KBO FIP- and league-adjusted Triple-A ERA, FIP and xFIP"
+#| fig-width: 13.33
+#| fig-height: 7.5
+fip_long <- purrr::imap(run_stats, function(v, nm) {
+  dplyr::transmute(study, stat = sprintf("Triple-A %s: r = %.2f", nm, run_r[[nm]]$r), aaa = .data[[v]], kbo = kbo_fip_minus, bf)
+}) |> purrr::list_rbind()
+fip_long$stat <- factor(fip_long$stat, levels = unique(fip_long$stat))
+p_fip <- ggplot(fip_long, aes(aaa, kbo)) +
+  geom_hline(yintercept = 100, colour = "grey60", linewidth = 0.4) +
+  geom_vline(xintercept = 100, colour = "grey60", linewidth = 0.4) +
+  geom_point(data = function(d) d[d$bf >= min_dot_bf, ], aes(size = bf), colour = kbo_colors[["lucky"]], alpha = 0.45) +
+  geom_smooth(aes(weight = bf), method = "lm", formula = y ~ x, colour = "grey20", fill = "grey80", linewidth = 0.9) +
+  facet_wrap(~ stat, scales = "free_x") +
+  scale_size_area(max_size = 5, guide = "none") +
+  labs(
+    subtitle = "Each dot is a foreign pitcher's KBO debut. 100 = league average on both axes, and lower is better.",
+    x = "Triple-A number, relative to the pitcher's own Triple-A league (100 = average)", y = "KBO FIP- in the debut season",
+    caption = caption_dots
+  ) +
+  theme_kbo() +
+  theme(strip.text = element_text(face = "bold", size = rel(1)))
+p_fip
+invisible(save_kbo_plot(caption_title(p_fip), "foreign-pitchers-fip-xfip.png"))
+```
+
+xFIP goes with KBO results a little more closely than FIP (`r sprintf("%.2f", run_r$xFIP$r)` against `r sprintf("%.2f", run_r$FIP$r)`), and FIP a little more closely than ERA (`r sprintf("%.2f", run_r$ERA$r)`). That order is plausible but not proven. Each step takes out something a pitcher does not control, so one would expect xFIP to come first, then FIP, then ERA. With `r n` pitchers, however, none of the gaps between the three is beyond chance at the 95% level.
+
+The gap between two pitchers in Triple-A shrinks, on average, in the KBO. Ten points better in Triple-A xFIP- has meant about `r sprintf("%.0f", 10 * slope_xfip)` points better in KBO FIP-, while ten points of FIP- have meant about `r sprintf("%.0f", 10 * slope_fip)`. FIP converts less well, probably because part of it is home-run luck that does not follow the pitcher to Korea.
+
+```{r}
+#| label: tbl-convert
+levels_in <- c(85, 100, 115)
+last_lg <- league_rates(league) |> dplyr::slice_max(season, n = 1)
+from_xfip <- unname(stats::predict(xfip_line, tibble::tibble(aaa_xfip_minus = levels_in)))
+from_fip  <- unname(stats::predict(fip_line,  tibble::tibble(aaa_fip_minus = levels_in)))
+# How far one pitcher lands from the xFIP line: the middle 80% of every debut,
+# short stints included, because nobody knows at signing who will last.
+off <- unname(stats::quantile(study$kbo_fip_minus - stats::fitted(xfip_line), c(0.10, 0.90)))
+gap <- max(from_xfip) - min(from_xfip)
+near_100 <- dplyr::filter(study, aaa_xfip_minus >= 95, aaa_xfip_minus <= 105)
+stopifnot(
+  "one pitcher's range is far wider than the table" = diff(off) > 2 * gap,
+  "average in Triple-A, better than average in Korea" = mean(near_100$kbo_fip_minus < 100) > 0.6,
+  "FIP converts more weakly than xFIP" = slope_fip < slope_xfip
+)
+as_runs <- function(x) sprintf("%.0f  (%.2f)", x, x * last_lg$lg_era / 100)
+tibble::tibble(
+  who = c("Among the best signed", "Average in Triple-A", "Among the weakest signed"),
+  aaa = levels_in, xfip = as_runs(from_xfip), fip = as_runs(from_fip),
+  range = sprintf("%.0f to %.0f", from_xfip + off[1], from_xfip + off[2])
+) |>
+  gt::gt() |>
+  gt::cols_label(who = "", aaa = "Triple-A number", xfip = "KBO FIP- if that is a Triple-A xFIP-", fip = "KBO FIP- if that is a Triple-A FIP-",
+                 range = "80% range for one pitcher (xFIP-)") |>
+  gt::cols_align("right", columns = -who) |>
+  gt::tab_header(title = "From Triple-A to the KBO",
+                 subtitle = sprintf("100 = league average, lower is better. In brackets: the same as a FIP in the %d KBO", last_lg$season)) |>
+  gt::tab_source_note(sprintf(
+    "Straight lines on all %d debuts, %d–%d, weighted by KBO batters faced. For xFIP-, 85 and 115 are close to the 5th and 95th percentiles of the pitchers clubs signed. The range is where the middle 80%% of all debuts landed around the xFIP- line, including pitchers let go early.",
+    n, params$first_season, params$last_season))
+```
+
+xFIP can tilt a decision between two pitchers, but it cannot forecast a season. From best to worst, the expected results from xFIP- span only `r sprintf("%.0f", gap)` points. The range for a single pitcher is `r sprintf("%.0f", diff(off))` points wide. Most of what separates two pitchers in Korea thus lies outside this number.
+
+Among the pitchers whom clubs signed, one who was merely average in Triple-A has usually been better than average in the KBO. The middle row of the table puts a pitcher at 100 in Triple-A at about `r sprintf("%.0f", from_xfip[2])` in Korea, on either measure. The result comes only from pitchers whom clubs signed, however, and it says nothing about the rest of Triple-A.
+
+xFIP cannot be calculated properly for the KBO season itself, because the KBO's pages list fly-ball outs but not every fly ball allowed. The [model report](foreign-pitchers-model.html#fip-and-xfip) tests whether FIP or xFIP improves the forecasts.
 
 ## Which pre-KBO numbers matter
 
@@ -211,6 +359,10 @@ rows <- list(
   list("Triple-A HR per batter",     study$aaa_hr_pct,   study),
   list("Triple-A ground-ball rate",  study$aaa_gb_rate,  study),
   list("Triple-A ERA",               study$aaa_era,      study),
+  list("Triple-A FIP",               study$aaa_fip,      study),
+  list("Triple-A ERA- (vs league)", study$aaa_era_minus, study),
+  list("Triple-A FIP- (vs league)", study$aaa_fip_minus, study),
+  list("Triple-A xFIP- (vs league)", study$aaa_xfip_minus, study),
   list("MLB K-BB% (100+ MLB batters)", mlb_ok$mlb_kbb_pct, mlb_ok),
   list("Career MLB innings",         study$mlb_career_ip, study),
   list("Age in debut season",        study$age,          study)
@@ -229,20 +381,20 @@ tbl <- purrr::map(rows, function(r) {
 gt::gt(tbl) |>
   gt::tab_header(title = "Correlation with the KBO debut season",
                  subtitle = "Weighted by KBO batters faced; 90% intervals from 2,000 resamples") |>
-  gt::tab_source_note("For FIP-, negative is good: a higher pre-KBO number goes with fewer runs allowed in Korea. An interval that crosses 0 means no detectable link.")
+  gt::tab_source_note("For KBO FIP-, negative is good: a higher pre-KBO number goes with fewer runs allowed in Korea. The Triple-A run numbers (ERA, FIP and the versions set against the pitcher's Triple-A league) are the other way around, because low is good before Korea too. An interval that crosses 0 means no detectable link. Ground-ball rates leave out 2019, when MLB's Triple-A ground outs are undercounted, so pitchers with no other recent Triple-A season are missing from that row.")
 ```
 
-Three things stand out:
+Triple-A ERA says little about a first KBO season. It mixes defence, park and luck in a hitters' league, and not much of that mixture travels. Raw FIP says about as little (`r sprintf("%.2f", wcor(study$aaa_fip, study$kbo_fip_minus, study$bf))` here, where only the KBO side is measured against its league). Measured against the pitcher's own league, ERA says a little more. FIP- and xFIP- say a little more again, though their lead over league-adjusted ERA is within chance.
 
-- **Triple-A ERA is useless here.** It mixes defense, park and luck in a
-  hitters' league, and none of that travels.
-- **MLB numbers add little** for pitchers with an MLB stint. Those stints
-  are short, often in relief, and against much better hitters.
-- **Ground-ball pitchers strike out fewer KBO batters** but don't allow more
-  runs (FIP- near 0), which is what you'd expect: they get outs a different
-  way.
+Triple-A walk rate seems to have no link with KBO results in the table, yet it does carry over. It goes with KBO walk rate at `r sprintf("%.2f", transfer$bb$r)`. In this sample, however, pitchers who walked more batters in Triple-A also struck out more in Korea (`r sprintf("%.2f", wcor(study$aaa_bb_pct, study$kbo_k_rel, study$bf))`), and the two cancel out in K-BB%.
+
+Major-league numbers add little, even for pitchers with an MLB stint. Such stints are short, often in relief, and they come against much better hitters.
+
+Ground-ball pitchers strike out fewer KBO batters but do not allow more runs, as their near-zero link with FIP- shows. Such a pattern is what one would expect, because these pitchers get their outs in a different way.
 
 ## Is the link stable over time?
+
+The link between Triple-A and KBO rates shows no clear change over time. Debuts from 2012–2019 and from 2020–`r params$last_season` agree within their uncertainty. The agreement matters because the next step trains a model on the earlier debuts and tests it on the later ones, the way a club would use it.
 
 ```{r}
 #| label: tbl-eras
@@ -262,14 +414,13 @@ purrr::map(eras, function(e) {
   gt::tab_source_note("2020–2025 is the test period for the model in the next milestone: train on the earlier debuts, predict the later ones.")
 ```
 
-The two periods agree within their uncertainty. That matters: the next step
-trains a model on 2012–2019 and tests it on 2020–2025, the way a club
-would use it.
-
 ## Who gets released?
+
+The KBO season itself decides who is released. A weak Triple-A K-BB% does raise the risk, but far less than a weak first season in Korea does. Release is still a useful second outcome for the model, because it answers what a club actually cares about: whether the signing lasted.
 
 ```{r}
 #| label: fig-release
+#| fig-cap: "Relationship between K-BB%, in Triple-A or in the KBO, and mid-season release"
 #| fig-width: 13.33
 #| fig-height: 7.5
 tiers <- function(d, col, side) {
@@ -297,7 +448,6 @@ p3 <- ggplot(rel, aes(released, label)) +
   scale_x_continuous(labels = scales::label_percent(), limits = c(0, 0.62),
                      breaks = c(0, 0.2, 0.4), expand = expansion(mult = c(0, 0))) +
   labs(
-    title = "Clubs release pitchers on what they do in Korea, not on their Triple-A record",
     subtitle = sprintf("Share released mid-season in their debut year (overall %s, n = %d with a known outcome)",
                        pct(release_rate), nrow(released_known)),
     x = NULL, y = NULL, caption = caption
@@ -306,36 +456,23 @@ p3 <- ggplot(rel, aes(released, label)) +
   theme(panel.grid.major.y = element_blank(), strip.text = element_text(face = "bold", size = rel(1)),
         panel.spacing = grid::unit(3, "lines"))
 p3
-invisible(save_kbo_plot(p3, "foreign-pitchers-release.png"))
+invisible(save_kbo_plot(caption_title(p3), "foreign-pitchers-release.png"))
 ```
-
-A weak Triple-A K-BB% does raise the release risk, but the KBO season
-itself decides it. Release is a useful second outcome for the model because
-it's what a club actually cares about: did the signing last?
 
 ## Caveats
 
-- **Selection.** These are pitchers KBO clubs chose to sign, using scouting,
-  video and medicals this study doesn't have. The links hold *among signed
-  pitchers*; they may be weaker for the pitchers clubs passed on.
-- **Small samples.** One KBO season is 50 to 900 batters faced. Weighting
-  helps, but a single season's K% still has real noise.
-- **Triple-A environment.** These Triple-A rates are as recorded, not
-  adjusted for league and year. The [Milestone 4 report](foreign-pitchers-model.html)
-  tests the adjustment. It strengthens the walk link but weakens the
-  strikeout link: recent foreign pitchers really do strike out more KBO
-  batters, and only the raw Triple-A rate rose with them.
-- **Walk definitions differ slightly.** Triple-A BB% excludes intentional
-  walks; the KBO lines include them. This shifts levels, not the ranking.
-- **Released flags for 2025** are missing for `r sum(is.na(study$released))`
-  pitchers, so they're left out of the release chart.
+The findings describe only the pitchers whom KBO clubs chose to sign. Those clubs used scouting, video and medical reports that this study does not have, and the links may be weaker for the pitchers they passed on.
 
-## What comes next
+One KBO season is a small sample, usually between 50 and 900 batters faced. Weighting helps, but a single season's K% still contains real noise.
 
-1. **Milestone 4, the model** ([report](foreign-pitchers-model.html)).
-   Predict KBO K%, BB% and FIP- from Triple-A rates, age and handedness. Train on
-   2012–2019 debuts, test on 2020–2025, and compare against two baselines:
-   every pitcher is average, and a one-variable line on K-BB%.
-2. **Milestone 5, stuff.** Add Statcast velocity and movement for pitchers
-   who threw in MLB or in Triple-A from 2023 on.
-3. **Milestone 6, the scouting board** for this offseason, with a backtest.
+The Triple-A rates here are as recorded, and not adjusted for league and year. The [model report](foreign-pitchers-model.html) tests the adjustment, which helps with walks. For strikeouts the raw rate looks better across all seasons, but only because it rose over the same years as foreign pitchers' KBO strikeouts.
+
+FIP and xFIP were added late, so their results deserve extra caution. They were calculated on 29 December 2026, after the other numbers here had been seen, and with this many comparisons at least one was likely to look good partly by chance.
+
+Two things in the first version of this report were corrected on 29 December 2026. It said that strikeout rate carries over best, which holds only when every season is pooled. The ground-ball row also used MLB's faulty 2019 counts, and these are now left out.
+
+Two smaller points about the data also matter. Triple-A BB% excludes intentional walks while the KBO lines include them, which shifts the levels but not the ranking. Release records for 2025 are missing for `r sum(is.na(study$released))` pitchers, who are left out of the release chart.
+
+## What came next
+
+The model built on these findings has not been shown to forecast strikeouts better than Triple-A K% alone, and it failed its test on the 2026 debuts ([model report](foreign-pitchers-model.html)). The same model ranks this winter's free agents on the [2027 scouting board](scouting-board-2027.html), and a [backtest](scouting-board-backtest.html) rebuilds that board for four past offseasons. Statcast velocity and movement remain to be added, for pitchers who threw in MLB or in Triple-A from 2023 on.
