@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KBO Analytics</title>
+<meta name="description" content="How much of a foreign pitcher's Triple-A record carries over to a first KBO season, and a forecasting model that failed its test on the 2026 debuts.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1d1d1b; --muted: #5f5e59; --line: #e3e0d8;
+    --card: #ffffff; --accent: #1f5fa8; --tag: #eef2f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --text: #ecebe6; --muted: #a3a29b; --line: #2f2e2b;
+      --card: #1d1d1b; --accent: #7fb0ea; --tag: #22303f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 40px 0 12px; }
+  a { color: var(--accent); }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card .step { display: inline-block; font-size: 0.75rem; background: var(--tag); color: var(--accent);
+                border-radius: 4px; padding: 1px 7px; margin-bottom: 6px; }
+  .card strong { display: block; font-size: 1.05rem; line-height: 1.35; }
+  .card span.desc { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KBO Analytics</h1>
+  <p class="lede">Strikeout and walk rates carry over in part from Triple-A to the KBO. Every winter, KBO clubs sign
+    foreign pitchers on the strength of their records in Triple-A and the majors, and this study asks which parts of those
+    records survive the move. A model that adds home runs, ground balls, age, throwing hand and major-league innings
+    to those two rates has not been shown to forecast strikeouts better than the Triple-A strikeout rate alone, and it failed its test on the
+    2026 debuts. The code and data are on <a href="https://github.com/soytrap/kbo-analytics">GitHub</a>.</p>
+
+  <h2>The foreign-pitcher study</h2>
+  <a class="card" href="foreign-pitchers-first-look.html">
+    <span class="step">1 · First look</span>
+    <strong>What carries over from Triple-A</strong>
+    <span class="desc">How each part of a pitcher's Triple-A and MLB record relates to a first KBO season, and which pitchers clubs release.</span>
+  </a>
+  <a class="card" href="foreign-pitchers-model.html">
+    <span class="step">2 · Model</span>
+    <strong>Predicting a foreign pitcher's first KBO season</strong>
+    <span class="desc">A model tested on seasons it never saw. It has not been shown to beat Triple-A strikeout rate alone, and it failed on the 2026 debuts.</span>
+  </a>
+  <a class="card" href="scouting-board-2027.html">
+    <span class="step">3 · Scouting board</span>
+    <strong>Foreign pitchers for 2027</strong>
+    <span class="desc">This offseason's free agents, ranked by the same model's predicted strikeout-minus-walk rate. It is a screening list, and not a proven forecast.</span>
+  </a>
+  <a class="card" href="scouting-board-backtest.html">
+    <span class="step">4 · Backtest</span>
+    <strong>Would the board have found the right pitchers?</strong>
+    <span class="desc">The board rebuilt for four past offseasons. It agrees with clubs about as well as a plain Triple-A sort does.</span>
+  </a>
+
+  <h2>Fielding</h2>
+  <a class="card" href="kbo-catchers-2026.html">
+    <strong>Which KBO catchers stopped the running game in 2026?</strong>
+    <span class="desc">Runs saved by throwing, estimated from box scores with a method tested on MLB. Of twelve regulars, three finished clearly above average and two clearly below.</span>
+  </a>
+
+  <h2>Also</h2>
+  <a class="card" href="2025-pythag-luck.html">
+    <strong>Which KBO team was the unluckiest in 2025?</strong>
+    <span class="desc">Each club's record against the one its runs scored and allowed would predict.</span>
+  </a>
+
+  <footer>
+    <p>KBO statistics were entered by hand from the KBO's own record pages and the KBO Encyclopedia 2015, for non-commercial study.
+      MLB and minor-league records come from MLB's Stats API and are not republished here: the public scouting board shows the model's
+      predictions only. The catcher estimate was tested on the Lahman Baseball Database (SABR,
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) and Baseball Savant. Rosters and signing dates draw on Wikipedia (CC BY-SA 4.0).
+      Every source is listed in <a href="https://github.com/soytrap/kbo-analytics/blob/main/data-raw/README.md">data-raw/README.md</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
