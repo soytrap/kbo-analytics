@@ -1,0 +1,271 @@
+---
+title: "Which KBO catchers stopped the running game in 2026?"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    css: report.css
+    fig-cap-location: top
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+invisible(lapply(list.files(here::here("R"), pattern = "\\.R$", full.names = TRUE), source))
+knitr::opts_chunk$set(dev = "ragg_png")
+library(ggplot2)
+
+# English spellings of the catchers' names, for reading only.
+name_en <- c(
+  "허인서" = "Heo In-seo", "김형준" = "Kim Hyung-jun", "김건희" = "Kim Gun-hee", "조형우" = "Cho Hyeong-woo",
+  "손성빈" = "Son Seong-bin", "한승택" = "Han Seung-taek", "윤준호" = "Yun Jun-ho", "김태군" = "Kim Tae-gun",
+  "양의지" = "Yang Eui-ji", "강민호" = "Kang Min-ho", "한준수" = "Han Jun-su", "박동원" = "Park Dong-won",
+  "김도환" = "Kim Do-hwan", "최재훈" = "Choi Jae-hoon", "이주헌" = "Lee Ju-heon", "박건우" = "Park Geon-woo",
+  "조대현" = "Cho Dae-hyun", "장승현" = "Jang Seung-hyun", "안중열" = "Ahn Jung-yeol", "이지영" = "Lee Ji-young",
+  "김기연" = "Kim Ki-yeon", "유강남" = "Yoo Kang-nam", "김동헌" = "Kim Dong-heon", "장성우" = "Jang Sung-woo",
+  "박세혁" = "Park Sei-hyok"
+)
+
+fielders <- read_kbo_fielding(here::here("data-raw", "fielding", "players_2026.csv"))
+totals   <- readr::read_csv(here::here("data-raw", "fielding", "teams_2026.csv"), show_col_types = FALSE)
+check_kbo_catchers(fielders, totals)
+second <- kbo_catcher_runs(share_pitcher_cs(fielders, totals)) |>
+  dplyr::select(player, team, runs_2 = throw_runs, lo_2 = throw_lo, verdict_2 = verdict, rank_2 = rank)
+runs <- kbo_catcher_runs(fielders) |>
+  dplyr::left_join(second, by = c("player", "team")) |>
+  dplyr::mutate(en = unname(name_en[player]), club = sub(" .*", "", kbo_teams$team[match(team, kbo_teams$code)]),
+                tries = sb + cs, rate = cs / tries, per9 = tries * 27 / inn_outs)
+stopifnot("every catcher has an English name" = !anyNA(runs$en))
+reg <- dplyr::filter(runs, role == "regular")
+one <- function(name) { x <- reg[reg$player == name, ]; stopifnot(nrow(x) == 1); x }
+heo <- one("허인서"); hyung <- one("김형준"); geon <- one("김건희"); park <- one("박동원"); han <- one("한준수")
+son <- one("손성빈"); cho <- one("조형우"); kang <- one("강민호"); yun <- one("윤준호"); yang <- one("양의지")
+
+lg <- dplyr::filter(fielders, pos == "C") |> dplyr::summarise(sb = sum(sb), cs = sum(cs), outs = sum(inn_outs), n = dplyr::n())
+lg_tries <- lg$sb + lg$cs; lg_rate <- lg$cs / lg_tries; lg_per9 <- lg_tries * 27 / lg$outs
+uncredited <- sum(totals$cs) - lg$cs
+
+# The same line with some of its runners scored the other way: does the verdict hold?
+flip <- function(name, k, d = fielders) {
+  i <- which(d$player == name & d$pos == "C"); stopifnot(length(i) == 1)
+  d$cs[i] <- d$cs[i] + k; d$sb[i] <- d$sb[i] - k
+  r <- kbo_catcher_runs(d); r$verdict[r$player == name]
+}
+
+# The MLB test: regular catchers, estimate against Statcast's real throwing runs.
+mlb <- dplyr::filter(readRDS(here::here("data", "fielding_test.rds"))$matched, pos == "C") |>
+  dplyr::inner_join(dplyr::filter(lahman_fielders(2018:2025), pos == "C") |>
+                      dplyr::summarise(tries = sum(sb + cs), caught = sum(cs), .by = c("season", "player")), by = c("season", "player")) |>
+  dplyr::mutate(real = above_position(frv_throw, inn_outs, pos, season), est = est_throw_runs * catcher_rules$throw_scale[1]) |>
+  dplyr::filter(inn_outs >= 1500, !is.na(real))
+test <- dplyr::filter(mlb, season >= 2022) |> dplyr::mutate(half = z80 * throw_miss(tries), clear = abs(est) > half)
+r_est  <- stats::cor(test$est_throw_runs, test$frv_throw)
+r_rate <- stats::cor(test$caught / test$tries, test$frv_throw)
+clear_share <- mean(test$clear); clear_right <- mean(sign(test$est[test$clear]) == sign(test$real[test$clear]))
+held <- mean(abs(test$real - test$est) <= test$half)
+r_block <- stats::cor(test$est_block_runs, test$frv_block)
+r_mlb_tries <- stats::cor(test$tries * 27 / test$inn_outs, test$caught / test$tries)
+r_mlb_tries_runs <- stats::cor(test$tries * 27 / test$inn_outs, test$frv_throw / test$tries)
+shared <- share_pitcher_cs(fielders, totals)
+# What became of the regulars called above average, one season later.
+later <- dplyr::filter(test, clear, est > 0) |> dplyr::select(player, season, real) |> dplyr::mutate(season = season + 1L) |>
+  dplyr::inner_join(dplyr::select(test, player, season, next_real = real), by = c("player", "season"))
+
+# What the text says, checked against the data.
+stopifnot(
+  "three above, two below" = identical(reg$player[reg$verdict == "above average"], c("허인서", "김형준", "김건희")) &&
+    identical(reg$player[reg$verdict == "below average"], c("한준수", "박동원")),
+  "twelve regulars" = nrow(reg) == 12,
+  "the top three change places in the second count" = identical(reg$player[order(reg$rank_2)][1:3], c("김건희", "김형준", "허인서")),
+  "Son is the only regular whose verdict changes" = identical(reg$player[reg$verdict != reg$verdict_2], "손성빈"),
+  "one runner moves Han Jun-su" = flip("한준수", 1) == "can't tell",
+  "three runners do not move Park Dong-won, four do" = flip("박동원", 3) == "below average" && flip("박동원", 4) == "can't tell",
+  "how many runners each verdict above average rests on" =
+    flip("허인서", -2) == "above average" && flip("허인서", -3) == "can't tell" &&
+    flip("김형준", -2) == "above average" && flip("김형준", -3) == "can't tell" &&
+    flip("김건희", -1) == "above average" && flip("김건희", -2) == "can't tell",
+  "in the second count, Heo rests on one runner and Han on four" =
+    flip("허인서", -1, shared) == "can't tell" && flip("한준수", 3, shared) == "below average" && flip("한준수", 4, shared) == "can't tell",
+  "every pair of neighbours overlaps" = all(utils::head(reg$throw_lo, -1) < utils::tail(reg$throw_hi, -1)),
+  "two part-time verdicts change" = setequal(runs$player[runs$role != "regular" & runs$verdict != runs$verdict_2], c("최재훈", "김도환")),
+  "a smaller share, two places higher" = yun$rate < yang$rate && yun$rank == yang$rank - 2,
+  "blocking passed narrowly" = abs(r_block - 0.50) < 0.005,
+  "Son was tested least" = son$per9 == min(reg$per9),
+  "Son and Cho caught the same share" = abs(son$rate - cho$rate) < 1e-9,
+  "no blocking range leaves zero out" = all(reg$block_lo < 0 & reg$block_hi > 0),
+  "the estimate beats the plain rate" = r_est > r_rate
+)
+
+num  <- function(x, d = 1) sub("-", "\u2212", formatC(x, format = "f", digits = d), fixed = TRUE)
+sgn  <- function(x, d = 1) sub("-", "\u2212", formatC(x, format = "f", digits = d, flag = "+"), fixed = TRUE)
+pct  <- function(x, d = 0) sprintf(paste0("%.", d, "f%%"), 100 * x)
+rng  <- function(x) sprintf("%s to %s", num(x$throw_lo), num(x$throw_hi))
+word <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+as_verdict <- function(v) factor(sub("can't", "cannot", v), c("above average", "cannot tell", "below average"))
+verdict_cols <- c("above average" = kbo_colors[["lucky"]], "cannot tell" = kbo_colors[["neutral"]], "below average" = kbo_colors[["unlucky"]])
+verdict_pch  <- c("above average" = 16, "cannot tell" = 1, "below average" = 17)
+kbo_source <- "Data: KBO record pages (koreabaseball.com), copied by hand. Catchers with 500 or more innings."
+```
+
+## In short
+
+Three of the twelve regular catchers (500 or more innings) finished clearly above average against the running game in 2026: Heo In-seo (허인서) of Hanwha, Kim Hyung-jun (김형준) of NC and Kim Gun-hee (김건희) of Kiwoom. Each caught nearly a third of the runners who tried to steal, while KBO catchers as a whole caught `r pct(lg_rate, 1)`. The gap was worth an estimated three runs to each club over the season, although the pitchers may deserve part of the credit, and their share cannot be separated. The order of the three is not settled, because it changes with the way a caught runner is counted.
+
+Two regulars finished clearly below average: Park Dong-won (박동원) of LG[^doosan] and Han Jun-su (한준수) of KIA. The KBO credited Park Dong-won with catching `r park$cs` of the `r park$tries` runners who tried to steal, which puts the estimate at `r num(abs(park$throw_runs))` runs below an average catcher. The verdict on Han Jun-su is less firm on the KBO's own count. It would have been withdrawn had just one of the `r han$sb` successful steals ended in a caught runner instead.
+
+[^doosan]: Clubs are those of the 2026 season. Park Dong-won signed with Doosan on 21 December 2026 ([The Korea Times](https://www.koreatimes.co.kr/sports/20261221/bears-sign-free-agent-catcher-park-dong-won)).
+
+One season is not enough to separate the other `r word[sum(reg$verdict == "can't tell")]` regulars from an average catcher. Their estimates run from `r sgn(min(reg$throw_runs[reg$verdict == "can't tell"]))` to `r sgn(max(reg$throw_runs[reg$verdict == "can't tell"]))` runs, and the margin of error around each one includes zero. A verdict of "cannot tell" thus means that the season left the question open, and not that the catcher was average.
+
+These figures are estimates from box scores, and the method could be tested only on MLB. Public tracking data for the KBO was found for pitches but not for catchers' throws, so nothing here measures arm strength or the speed of a throw. MLB has both box scores and Statcast, a camera system that tracks every play. There the same method came close to Statcast's own estimate of the runs a catcher saves by throwing (a correlation of `r num(r_est, 2)`, where 1 is a perfect match).
+
+## The 2026 ranking
+
+Heo In-seo ranks first among the twelve regulars at `r sgn(heo$throw_runs)` runs, and Park Dong-won last at `r sgn(park$throw_runs)`. The distance between the two is close to seven runs, or roughly two thirds of a win by MLB's rule of thumb of ten runs to a win. Neighbours in the ranking are hard to tell apart, however, and the ranges of every neighbouring pair in Figure 1 overlap. In random groups of 13 catchers from the MLB test, the higher of two neighbours also had the higher Statcast number only about six times in ten.
+
+```{r}
+#| label: fig-ranking
+#| fig-cap: "Relationship between regular KBO catchers and estimated throwing runs, 2026"
+#| fig-width: 13.33
+#| fig-height: 7.5
+rank_df <- dplyr::mutate(reg, verdict = as_verdict(verdict),
+                         who = paste0(en, " (", player, ")", ifelse(verdict_2 == sub("cannot", "can't", verdict), "", "*"), ", ", club))
+p_rank <- ggplot(rank_df, aes(throw_runs, stats::reorder(who, throw_runs), colour = verdict)) +
+  geom_vline(xintercept = 0, colour = "grey55") +
+  geom_linerange(aes(xmin = throw_lo, xmax = throw_hi), linewidth = 1.1, alpha = 0.55) +
+  geom_point(aes(shape = verdict), size = 4.2, stroke = 1.4) +
+  geom_text(aes(x = ifelse(throw_runs > 0, throw_hi, throw_lo), label = sgn(throw_runs), hjust = ifelse(throw_runs > 0, -0.35, 1.35)),
+            colour = "grey20", family = kbo_font(), size = 4.8) +
+  scale_colour_manual(values = verdict_cols, name = NULL) +
+  scale_shape_manual(values = verdict_pch, name = NULL) +
+  scale_x_continuous(breaks = seq(-6, 6, 2), labels = function(x) ifelse(x == 0, "0", sgn(x, 0)), limits = c(-6.9, 6)) +
+  labs(
+    subtitle = "Mark = estimate, line = 80% range. Right of zero: more runs saved than an average KBO catcher.",
+    x = "Throwing runs above or below an average KBO catcher", y = NULL,
+    caption = paste0(kbo_source, "\n* Above average in the second count, which shares each club's uncredited caught runners among its catchers.")
+  ) +
+  theme_kbo() +
+  theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(colour = "grey15"))
+p_rank
+invisible(save_kbo_plot(caption_title(p_rank), "kbo-catchers-2026.png"))
+```
+
+Both the caught-stealing rate and the number of attempts shape the order. Yun Jun-ho (윤준호) caught a smaller share than Yang Eui-ji (양의지), at `r pct(yun$rate, 1)` against `r pct(yang$rate, 1)`, yet ranks two places higher after facing `r yun$tries` attempts against `r yang$tries`. Attempts also explain much of the distance between Park Dong-won and Kang Min-ho (강민호), who caught similar shares (`r pct(park$rate, 1)` and `r pct(kang$rate, 1)`) but faced `r park$tries` and `r kang$tries` attempts. Table 1 lists the twelve regulars, followed by the catchers with 100 to 499 innings, who are not ranked because their samples are small.
+
+```{r}
+#| label: tbl-catchers
+#| tbl-cap: "Estimated throwing and blocking runs, KBO catchers, 2026"
+runs |>
+  dplyr::mutate(
+    group = ifelse(role == "regular", "Regulars (500 or more innings)", "Part-time catchers (100 to 499 innings), not ranked"),
+    mark = ifelse(verdict == verdict_2, "", "*")
+  ) |>
+  dplyr::transmute(
+    group, ` ` = rank, Catcher = paste0(en, "<br>", player), Club = club, Innings = round(inn_outs / 3),
+    Caught = sprintf("%d of %d<br>(%s)", as.integer(cs), as.integer(tries), pct(rate, 1)), `Attempts per 9` = num(per9, 2),
+    `Throwing runs` = sub("^[+\u2212]0\\.0$", "0.0", sgn(throw_runs)), `80% range` = sprintf("%s to %s", num(throw_lo), num(throw_hi)),
+    Verdict = paste0(sub(" ", "<br>", as_verdict(verdict)), mark), `Blocking runs` = ifelse(is.na(block_runs), "", sgn(block_runs))
+  ) |>
+  gt::gt(groupname_col = "group", id = "catchers") |>
+  gt::sub_missing(missing_text = "") |>
+  gt::fmt_markdown(columns = c(Catcher, Caught, Verdict)) |>
+  gt::tab_style(gt::cell_text(whitespace = "nowrap"), gt::cells_body()) |>
+  gt::tab_options(table.font.size = 14, data_row.padding = 4) |>
+  gt::cols_align("center", columns = -Catcher) |>
+  gt::cols_align("left", columns = Catcher) |>
+  gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_row_groups()) |>
+  gt::tab_source_note(sprintf("Blocking runs: 80%% range of %s runs either way, so none differs clearly from zero.", num(z80 * catcher_rules$block_miss[1]))) |>
+  gt::tab_source_note("* The verdict differs in the second count, explained under \"Two ways to count a caught runner\".") |>
+  gt::tab_source_note("Data: KBO record pages (koreabaseball.com), copied by hand.")
+```
+
+On the KBO's own count, the five clear verdicts on regulars are not equally firm. Park Dong-won would still have been below average with three more caught runners in place of steals, and only a fourth would have withdrawn the verdict. Heo In-seo and Kim Hyung-jun would have lost theirs with three fewer caught runners, Kim Gun-hee with two fewer, and Han Jun-su with a single additional one.
+
+Blocking separates nobody.[^block] The estimates run from `r sgn(min(reg$block_runs))` to `r sgn(max(reg$block_runs))` runs, and every one of them lies within its own margin of error. They count passed balls only, and passed balls are a small part of blocking. In MLB, most balls that get past a catcher are scored as wild pitches and charged to the pitcher.
+
+[^block]: Blocking runs compare a catcher's passed balls with the number expected at the league rate. They passed the MLB test only narrowly: the correlation with Statcast's blocking runs was `r num(r_block, 2)`, and it falls to 0.38 without the three most helpful seasons.
+
+## How a caught runner becomes runs
+
+Throwing runs compare the runners a catcher caught with the number an average KBO catcher would have caught from the same attempts. Heo In-seo faced `r heo$tries` attempts, from which the league rate of `r pct(lg_rate, 1)` would have produced about `r round(lg_rate * heo$tries)` caught runners. The actual count was `r heo$cs`. [Statcast](https://baseballsavant.mlb.com/leaderboard/fielding-run-value) values each steal prevented at 0.65 runs, so the `r word[round(heo$cs - lg_rate * heo$tries)]` additional runners come to `r num(0.65 * (heo$cs - lg_rate * heo$tries))` runs before the last step.
+
+The last step pulls every estimate towards zero, because part of any lead comes from luck, the pitchers or the runners. In MLB between 2018 and 2021, one run of this raw estimate corresponded to about `r num(catcher_rules$throw_scale[1], 2)` of Statcast's runs (`r num(catcher_rules$throw_scale[2], 2)` for part-time catchers). Multiplying by that factor brings Heo In-seo to `r sgn(heo$throw_runs)`.
+
+The 80% range is the estimate with a margin of error on each side. In the MLB test, about eight such ranges in ten contained Statcast's number. The margin widens with the number of attempts, and for `r heo$tries` attempts it is `r num((heo$throw_hi - heo$throw_lo) / 2)` runs either way. A catcher is called above or below average only when the whole range lies on one side of zero.
+
+Throwing deserves separate attention in the KBO, because one of a catcher's other skills no longer counts there. Since 2024 an automated system has called balls and strikes, and a catcher thus cannot gain strikes by the way a pitch is received. MLB's Fielding Run Value, which adds up the parts of a player's defence from tracking data, still includes that skill, known as framing. The numbers here are not called Fielding Run Value, because they are estimates from box scores and the ranking covers throwing alone.
+
+## The test on MLB
+
+The method comes close to Statcast's throwing runs, partly because the two share most of their caught runners. Statcast leaves out some that the box score counts. It then judges how hard each attempt was to stop, for example from the runner's distance to second base, which a box score does not record. The test covered the `r nrow(test)` seasons of 500 or more innings by `r dplyr::n_distinct(test$player)` MLB catchers between 2022 and 2025. The correlation is `r num(r_est, 2)`, compared with `r num(r_rate, 2)` for the plain caught-stealing rate. The scale of the estimate was set beforehand on the seasons of 2018 to 2021, which are not among them.
+
+A clear verdict has rarely been wrong, although most seasons do not produce one. In the MLB test, `r sum(test$clear)` of the `r nrow(test)` seasons (`r pct(clear_share)`) were called above or below average, and `r round(clear_right * sum(test$clear))` of those `r sum(test$clear)` calls fell on the same side of zero as Statcast. The 80% range contained Statcast's number in `r pct(held)` of the seasons.[^width]
+
+[^width]: The width of the ranges was set on these same seasons, so a figure close to 80% is expected. With widths set on 2018–2021 instead, the ranges held for 79% of the regular catchers of 2022–2025.
+
+Only the catchers are reported, because nothing else in the test gave a clear verdict in even one season out of ten. Estimates of the ground covered by infielders failed the test.[^range] Those for outfielders passed, as did double plays, yet a single season rarely settled anything.
+
+The pass mark came before the MLB results, and the rule for the verdicts came after them.[^rules] The test and its pass mark were written down before the Statcast numbers were loaded. The 80% range and the verdicts were added after the MLB test, but before any KBO catcher's result was calculated.
+
+[^range]: Each part of fielding needed a correlation of at least 0.40 with Statcast's number and had to beat fielding percentage and range factor (plays made per nine innings). First base, second base and shortstop fell short of 0.40 on ground covered, while third base reached 0.45 but did worse than both simple measures.
+
+[^rules]: Two details also changed after the MLB test was first run and before any KBO number was entered. Errors were measured from the average at each position instead of from zero, which leaves the factor for regular catchers at 0.67. The width of the range, first the same for every regular, was made to grow with the number of attempts, because a fixed width held too rarely for the busiest MLB catchers. No outside record shows the order of these steps.
+
+## What the ranking leaves out
+
+Runners who never try to steal are missing from these numbers, and Son Seong-bin (손성빈) of Lotte is the clearest case. Only `r num(son$per9, 2)` runners per nine innings tried against Son Seong-bin, the fewest of the twelve and well below the league's `r num(lg_per9, 2)`. Son Seong-bin and Cho Hyeong-woo (조형우) of SSG caught the same share (`r pct(son$rate, 1)`), yet Cho Hyeong-woo ranks higher because more runners tried.
+
+```{r}
+#| label: fig-attempts
+#| fig-cap: "Relationship between steal attempts and caught-stealing rate, KBO regulars, 2026"
+#| fig-width: 13.33
+#| fig-height: 7.5
+r_tries <- stats::cor(reg$per9, reg$rate)
+p_try <- ggplot(rank_df, aes(per9, rate)) +
+  geom_hline(yintercept = lg_rate, colour = "grey60", linetype = "dashed") +
+  geom_vline(xintercept = lg_per9, colour = "grey60", linetype = "dashed") +
+  geom_point(aes(colour = verdict, shape = verdict), size = 4.4, stroke = 1.4) +
+  ggrepel::geom_text_repel(aes(label = paste0(en, " ", player)), family = kbo_font(), size = 4.8, seed = 2, box.padding = 0.4, colour = "grey20", min.segment.length = Inf,
+                           direction = "y", hjust = ifelse(rank_df$per9 > 0.8, 0, 1), nudge_x = ifelse(rank_df$per9 > 0.8, 0.014, -0.014)) +
+  scale_colour_manual(values = verdict_cols, name = "Throwing runs:") +
+  scale_shape_manual(values = verdict_pch, name = "Throwing runs:") +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  scale_x_continuous(expand = expansion(mult = 0.24)) +
+  labs(
+    subtitle = "Dashed lines: all KBO catchers. Further left, fewer runners tried; further up, more of them were caught.",
+    x = "Steal attempts per nine innings", y = "Share of runners caught", caption = kbo_source
+  ) +
+  theme_kbo()
+p_try
+invisible(save_kbo_plot(caption_title(p_try), "kbo-catchers-attempts.png"))
+```
+
+Few attempts may be a compliment to the arm. In Figure 2, the catchers who faced fewer attempts per nine innings tended to catch a larger share of them. The correlation is `r num(r_tries, 2)`, where −1 is a perfect opposite, although twelve catchers are too few to fix the strength of the link. MLB shows a similar link (`r num(r_mlb_tries, 2)`).[^tries] A remark by Son Seong-bin in July also fits the idea: only stolen-base specialists and fast runners seemed to be running ([Star News](https://www.starnewskorea.com/sports/2026/07/06/2026070519022641262)). Pitchers who hold runners well could produce the same pattern, however, so the box score cannot say how much of it belongs to the catcher.
+
+[^tries]: This is the same correlation across the `r nrow(test)` MLB seasons of the test. It is `r num(r_mlb_tries_runs, 2)` when Statcast's throwing runs per attempt replace the share caught.
+
+## Two ways to count a caught runner
+
+The KBO credits its catchers with fewer caught runners than its clubs. The clubs caught `r sum(totals$cs)` in 2026, but the lines of the `r lg$n` catchers add up to `r lg$cs`. The other `r uncredited` were most likely caught by a throw from the pitcher, though no published rule on this was found. The KBO does draw a similar line elsewhere, since its fielding award uses a caught-stealing rate that leaves out steals judged unrelated to the catcher ([award criteria](https://www.fnewstv.com/news/newsview.php?ncode=1065599784395620)).
+
+The main ranking keeps the KBO's own count, because it appears to leave out plays in which the catcher had little part. The MLB test used a wider count, since the [Lahman Baseball Database](https://sabr.org/lahman-database/) (SABR, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) credits every caught runner to a catcher. The pull towards zero and the width of the ranges were carried over from that wider count unchanged. A second count therefore imitates MLB's by sharing each club's missing runners among its catchers according to innings. The choice between the two was made before any catcher's result was calculated.
+
+The five clear verdicts on regulars hold in both counts, yet the order shifts and one regular's verdict changes. Heo In-seo and Kim Gun-hee trade places, with Kim Gun-hee first at `r sgn(geon$runs_2)` and Heo In-seo third at `r sgn(heo$runs_2)`. The verdict on Heo In-seo then rests on a single caught runner, while the verdict on Han Jun-su becomes firmer, at `r sgn(han$runs_2)` runs. Son Seong-bin moves from "cannot tell" to above average, at `r sgn(son$runs_2)` runs, although the range only just clears zero. Among the part-time catchers, Choi Jae-hoon (최재훈) falls to "cannot tell" and Kim Do-hwan (김도환) rises to above average.
+
+## An outside check
+
+The KBO's own fielding award also put Heo In-seo first. The 2026 award at catcher was won with 17.24 points, ahead of Son Seong-bin (16.37) and Cho Hyeong-woo (14.61) ([MK Sports](https://www.mksports.co.kr/news/sports/12212215)). Kim Hyung-jun and Kim Gun-hee, second and third here, were not among the three named.
+
+The award is only a rough check on throwing. Votes by managers, coaches and general managers make up 75% of the points, and the remaining 25% come from records that also cover blocking, fielding percentage and range factor. The agreement on Heo In-seo is thus weak support for the estimate and does not prove it right.
+
+## Limits
+
+A verdict describes one season and not a catcher's ability. In `r nrow(later)` cases of the MLB test, a regular called above average was also a regular in the following year. By Statcast's measure, these catchers averaged `r sgn(mean(later$real))` runs in the first season and only `r sgn(mean(later$next_real))` in the next. Pitchers who hold runners badly or deliver slowly also cost the catcher behind the plate, and the estimate cannot take their share out.
+
+The size of the numbers depends on MLB. The value of a steal prevented, the pull towards zero and the width of the ranges were all measured there, where the runners, the pitchers and some of the rules differ. Attempts per nine innings in the KBO (`r num(lg_per9, 2)`) did at least fall within the range of the MLB seasons used for the test.
+
+The ranking covers throwing alone. Calling a game, handling pitchers and hitting are all left out, so it should not be read as a list of the KBO's best catchers.

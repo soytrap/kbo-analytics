@@ -16,7 +16,8 @@ Checked 2026-11-09:
 | Wikipedia | Allowed (MediaWiki API) | Content is CC BY-SA 4.0. Credit it. |
 | Wikidata | Allowed (API) | CC0. |
 | statsapi.mlb.com (MLB Stats API) | No robots.txt. Terms: "individual, non-commercial, non-bulk use" only | Fetch only the players you need, cache, never commit or republish the raw data. Monetized use needs MLBAM's permission. |
-| baseballsavant.mlb.com | robots.txt allows everything | Same MLBAM terms as above. |
+| baseballsavant.mlb.com | robots.txt allows everything | Same MLBAM terms as above. The fielding file is downloaded by hand to `data/savant/`, which isn't in git, and its numbers are neither listed nor plotted here. |
+| Lahman database (R package `Lahman`) | Allowed: installed from CRAN | MLB season totals through 2025, used only to test the fielding estimate. The package is GPL; the data are copyright SABR under CC BY-SA 3.0, so anything published from them needs credit, the licence and a note that the numbers were changed. |
 
 Reading a page yourself and typing numbers into a CSV is ordinary use.
 Writing a program that pulls the same pages is exactly what these sites
@@ -287,3 +288,21 @@ Drew VerHagen signed with NC on Opening Day (March 28), which counts as
   same MLB ID twice for one team and season.
 - **Three 2025 MLB IDs** found by name search (Cody Ponce, Anders Tolhurst,
   Vince Velasquez) are written into the file; their records fit.
+
+## fielding/
+
+For the KBO catchers (`docs/kbo-fielding-runs.md`, `scripts/11_kbo_catchers.R`). Copied by hand from the KBO's
+pages, like everything else here.
+
+| File | What goes in it | Where it comes from |
+|---|---|---|
+| `players_<season>.csv` | One line per player, team and position: `season, team_code, player, pos, g, gs, ip, e, pko, po, a, dp, fpct, pb, sb, cs, cs_pct` | [Player fielding](https://www.koreabaseball.com/Record/Player/Defense/Basic.aspx) |
+| `teams_<season>.csv` | One line per team. `ip, h, hr, bb, hbp, so` from team pitching; `pb, sb, cs` from team fielding | [Team pitching](https://www.koreabaseball.com/Record/Team/Pitcher/Basic1.aspx), [team fielding](https://www.koreabaseball.com/Record/Team/Defense/Basic.aspx) |
+
+The catchers must add up to the teams' totals, so every catcher is needed, not only the regulars. If one name is
+on two teams, add a `traded` column: `TRUE` on both lines if it's one player, `FALSE` if it's two. The teams' `cs` is higher
+than the catchers' sum: it includes runners no catcher is credited with.
+
+2026 was entered from screenshots of those pages: pitching on 2026-12-28, team fielding and all 44 catchers on 2026-12-30. The
+teams add up to the league row, and the catchers to every team's innings, passed balls and steals. Other positions
+aren't entered.

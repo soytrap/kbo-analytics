@@ -61,6 +61,45 @@
       "Maintainer": "Kirill Müller <kirill@cynkra.com>",
       "Repository": "CRAN"
     },
+    "Lahman": {
+      "Package": "Lahman",
+      "Version": "14.0-0",
+      "Source": "Repository",
+      "Priority": null,
+      "Depends": [
+        "R (>= 3.5.0)"
+      ],
+      "Imports": [
+        "dplyr"
+      ],
+      "LinkingTo": [
+        null
+      ],
+      "Suggests": [
+        "lattice",
+        "ggplot2",
+        "googleVis",
+        "data.table",
+        "vcd",
+        "reshape2",
+        "tidyr",
+        "knitr",
+        "rmarkdown",
+        "car",
+        "plyr",
+        "tidyverse"
+      ],
+      "Enhances": [
+        null
+      ],
+      "License": "GPL",
+      "License_is_FOSS": null,
+      "License_restricts_use": null,
+      "OS_type": null,
+      "NeedsCompilation": "no",
+      "Repository": "CRAN",
+      "Type": "source"
+    },
     "R6": {
       "Package": "R6",
       "Version": "2.6.1",

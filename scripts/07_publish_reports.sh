@@ -5,7 +5,8 @@
 #   bash scripts/07_publish_reports.sh            render, check, then publish
 #   bash scripts/07_publish_reports.sh --no-push  render into _site/ only, to look first
 #
-# The reports read data/kbo.duckdb, so run scripts 01-06 first. The scouting
+# The reports read data/kbo.duckdb, so run scripts 01-06 first; the catcher
+# report reads data/fielding_test.rds, made by script 10. The scouting
 # board renders with mlb_stats=false: its public tables show the model's
 # predictions but not each pitcher's Triple-A and MLB numbers, because MLB's
 # terms allow only individual, non-commercial, non-bulk use of its data.
@@ -14,7 +15,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 QUARTO="${QUARTO:-$(command -v quarto || echo /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto)}"
-reports=(foreign-pitchers-first-look foreign-pitchers-model scouting-board-2027 scouting-board-backtest 2025-pythag-luck)
+reports=(foreign-pitchers-first-look foreign-pitchers-model scouting-board-2027 scouting-board-backtest kbo-catchers-2026 2025-pythag-luck)
 
 rm -rf _site && mkdir -p _site
 for r in "${reports[@]}"; do

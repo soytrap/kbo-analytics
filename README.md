@@ -54,6 +54,19 @@ Triple-A strikeout rate alone, and it failed its test on the 2026 debuts
    minor-league history into DuckDB. Rerun it after adding pitchers; only
    new players are fetched.
 
+### KBO catchers, 2026
+
+How many runs did each catcher save or cost by throwing out runners? The
+estimate comes from box scores and was tested first on MLB, where Statcast
+gives a number to compare with. The rules, the test and the results are in
+[`docs/kbo-fielding-runs.md`](docs/kbo-fielding-runs.md).
+
+- `Rscript scripts/11_kbo_catchers.R` calculates the runs from the two
+  tables in `data-raw/fielding/`.
+- `Rscript scripts/10_test_fielding_runs.R` repeats the MLB test, which
+  `analysis/kbo-catchers-2026.qmd` needs. Its Baseball Savant file isn't in
+  git; the document above says how to download it.
+
 ## Layout
 
 | Path | What's there |
