@@ -1,6 +1,6 @@
 ---
 title: "Foreign pitchers in the KBO: what carries over from Triple-A"
-subtitle: "Milestone 3 of the foreign-pitcher study. Corrected 29 December 2026"
+subtitle: "Milestone 3 of the foreign-pitcher study"
 format:
   html:
     embed-resources: true
@@ -134,7 +134,9 @@ caption_dots <- if (nrow(tiny)) paste0(
 
 Strikeout and walk rates both carry over from Triple-A to the KBO, although neither carries over in full. Across all seasons, Triple-A K% and KBO K% (measured against the league that year) correlate at `r ci(transfer$k)`, and walk rates correlate at `r ci(transfer$bb)`. Home-run rate, however, carries almost nothing (`r sprintf("%.2f", transfer$hr$r)`).
 
-Walks carry over at least as well as strikeouts once pitchers are compared within one season. These pitchers' Triple-A strikeout rates rose over the years, and so did their lead over the KBO's rate, which strengthens the strikeout link when all seasons are pooled. Among pitchers who debuted in the same season, it falls to `r sprintf("%.2f", within$k$r)` while the walk link rises to `r sprintf("%.2f", within$bb$r)`. A pitcher with 10 more points of Triple-A K% than another newcomer of the same year has had a KBO K% about `r sprintf("%.0f", 10 * slope_k_within)` points higher.
+Walks carry over at least as well as strikeouts once pitchers are compared within one season.[^best] These pitchers' Triple-A strikeout rates rose over the years, and so did their lead over the KBO's rate, which strengthens the strikeout link when all seasons are pooled. Among pitchers who debuted in the same season, it falls to `r sprintf("%.2f", within$k$r)` while the walk link rises to `r sprintf("%.2f", within$bb$r)`. A pitcher with 10 more points of Triple-A K% than another newcomer of the same year has had a KBO K% about `r sprintf("%.0f", 10 * slope_k_within)` points higher.
+
+[^best]: Corrected on 29 December 2026. The first version of this report said that strikeout rate carries over best, which holds only when every season is pooled.
 
 Of the run measures, xFIP follows KBO results most closely, but every one of them is a weak guide to a single pitcher. Run prevention in Korea is measured here by FIP-, a pitcher's FIP as a percentage of the league average. Triple-A ERA as recorded says little about it (a correlation of `r sprintf("%.2f", transfer$era$r)`, and `r sprintf("%.2f", within$era$r)` within a season). Compared with the pitcher's own Triple-A league, xFIP correlates with KBO FIP- at `r ci(run_r$xFIP)`, against `r sprintf("%.2f", run_r$FIP$r)` for FIP and `r sprintf("%.2f", run_r$ERA$r)` for ERA. K-BB% does about as well (`r sprintf("%.2f", abs(kbb_r$r))`), and none of the gaps between these last four figures is beyond chance at the 95% level, though xFIP over ERA comes close.
 
@@ -381,7 +383,7 @@ tbl <- purrr::map(rows, function(r) {
 gt::gt(tbl) |>
   gt::tab_header(title = "Correlation with the KBO debut season",
                  subtitle = "Weighted by KBO batters faced; 90% intervals from 2,000 resamples") |>
-  gt::tab_source_note("For KBO FIP-, negative is good: a higher pre-KBO number goes with fewer runs allowed in Korea. The Triple-A run numbers (ERA, FIP and the versions set against the pitcher's Triple-A league) are the other way around, because low is good before Korea too. An interval that crosses 0 means no detectable link. Ground-ball rates leave out 2019, when MLB's Triple-A ground outs are undercounted, so pitchers with no other recent Triple-A season are missing from that row.")
+  gt::tab_source_note("For KBO FIP-, negative is good: a higher pre-KBO number goes with fewer runs allowed in Korea. The Triple-A run numbers (ERA, FIP and the versions set against the pitcher's Triple-A league) are the other way around, because low is good before Korea too. An interval that crosses 0 means no detectable link. Ground-ball rates leave out 2019, when MLB's Triple-A ground outs are undercounted, so pitchers with no other recent Triple-A season are missing from that row. In the first version of this table, that row included 2019.")
 ```
 
 Triple-A ERA says little about a first KBO season. It mixes defence, park and luck in a hitters' league, and not much of that mixture travels. Raw FIP says about as little (`r sprintf("%.2f", wcor(study$aaa_fip, study$kbo_fip_minus, study$bf))` here, where only the KBO side is measured against its league). Measured against the pitcher's own league, ERA says a little more. FIP- and xFIP- say a little more again, though their lead over league-adjusted ERA is within chance.
@@ -468,8 +470,6 @@ One KBO season is a small sample, usually between 50 and 900 batters faced. Weig
 The Triple-A rates here are as recorded, and not adjusted for league and year. The [model report](foreign-pitchers-model.html) tests the adjustment, which helps with walks. For strikeouts the raw rate looks better across all seasons, but only because it rose over the same years as foreign pitchers' KBO strikeouts.
 
 FIP and xFIP were added late, so their results deserve extra caution. They were calculated on 29 December 2026, after the other numbers here had been seen, and with this many comparisons at least one was likely to look good partly by chance.
-
-Two things in the first version of this report were corrected on 29 December 2026. It said that strikeout rate carries over best, which holds only when every season is pooled. The ground-ball row also used MLB's faulty 2019 counts, and these are now left out.
 
 Two smaller points about the data also matter. Triple-A BB% excludes intentional walks while the KBO lines include them, which shifts the levels but not the ranking. Release records for 2025 are missing for `r sum(is.na(study$released))` pitchers, who are left out of the release chart.
 

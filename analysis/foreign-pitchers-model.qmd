@@ -1,6 +1,6 @@
 ---
 title: "Predicting a foreign pitcher's first KBO season"
-subtitle: "Milestone 4 of the foreign-pitcher study: a model, tested on seasons it never saw. Corrected 29 December 2026"
+subtitle: "Milestone 4 of the foreign-pitcher study: a model, tested on seasons it never saw"
 format:
   html:
     embed-resources: true
@@ -42,7 +42,7 @@ debuts <- kbo_debuts(kbo) |>
   dplyr::filter(debut_season %in% c(train, test, 2026), dplyr::coalesce(aaa_bf, 0) >= params$min_aaa_bf,
                 !is.na(bf), bf > 0)
 # MLB's 2019 Triple-A ground outs are undercounted (R/evaluate.R), so they're left
-# out. `first` keeps the data as first used, for the correction note only.
+# out. `first` keeps the data as first used, for the notes on what changed.
 all_fixed <- model_frame(correct_ground_balls(debuts, pro, people))
 all_first <- model_frame(debuts)
 study <- dplyr::filter(all_fixed, debut_season %in% c(train, test))
@@ -125,21 +125,21 @@ caption <- paste0(
   "Trained on ", params$train_first, "–", params$train_last, " debuts (n = ", k$n_train, "), tested on ",
   params$test_first, "–", params$test_last, " (n = ", k$n_test, ")."
 )
+# For the charts that the 2019 fault touched.
+caption_2019 <- paste0(caption, "\nThe raw ground-ball rate leaves out 2019, when MLB undercounted Triple-A ground outs. In the first version of this chart it included that season.")
 ```
-
-::: {.callout-important title="Corrected 29 December 2026"}
-The first version of this report overstated the model. It said that the model's strikeout errors were `r pct(skill(k_first))` smaller, in squared terms, than guessing the average. With the faulty 2019 ground-out counts left out, the figure is `r pct(skill(k))`. Every number below uses the corrected data unless it says otherwise.
-
-The fault lies in MLB's records for 2019. They credit Triple-A pitchers with `r sprintf("%.2f", go_2019)` ground outs per batter that year, against `r sprintf("%.2f", go_others)` in other seasons. Many pitchers who debuted in 2020 and 2021 therefore looked like extreme fly-ball pitchers. The model raised their strikeout forecasts, and those two classes happened to do well.
-
-Two other claims have changed as well, and the model has since failed its test on the 2026 debuts. The first version compared the model with a line on Triple-A K-BB% and not with the fairer line on Triple-A K%, which gets `r pct(skill(k, "one_var"))` on its own. It also reported that a pitcher's raw Triple-A strikeout rate is what carries over. That finding came from a trend over time: among pitchers of the same season, the raw and league-adjusted rates do equally well.
-:::
 
 ## In short
 
-Triple-A strikeout rate says something about a first KBO season, and the model has not been shown to add to it. A model trained only on the `r k$n_train` foreign pitchers who debuted in `r params$train_first`–`r params$train_last` predicted the `r k$n_test` who debuted in `r params$test_first`–`r params$test_last`, much as a club has to learn from past signings to judge the next one. Its strikeout errors were `r pct(skill(k))` smaller, in squared terms, than calling everyone an average foreign pitcher, but a straight line on Triple-A K% alone gets `r pct(skill(k, "one_var"))`. When each debut season is forecast from the debuts before it, the way a club would do it, the model does worse than the line (`r err(yr_past, "fixed")` points of error against `r err(yr_past, "line")`).
+Triple-A strikeout rate says something about a first KBO season, and the model has not been shown to add to it. A model trained only on the `r k$n_train` foreign pitchers who debuted in `r params$train_first`–`r params$train_last` predicted the `r k$n_test` who debuted in `r params$test_first`–`r params$test_last`, much as a club has to learn from past signings to judge the next one. Its strikeout errors were `r pct(skill(k))` smaller, in squared terms, than calling everyone an average foreign pitcher,[^first] but a straight line on Triple-A K% alone gets `r pct(skill(k, "one_var"))`.[^line] When each debut season is forecast from the debuts before it, the way a club would do it, the model does worse than the line (`r err(yr_past, "fixed")` points of error against `r err(yr_past, "line")`).
 
-The model also failed on the 2026 debuts. Forecasts for `r nrow(k26)` pitchers were saved after the 2026 season had ended, but before any of their results were entered. The model's strikeout error was `r err(k26, "model")` points, against `r err(k26, "recent")` for the average of the last five debut seasons and `r err(k26, "line")` for the line. Those forecasts were saved before the 2019 fault was found, so they still include it. Corrected, the error would have been `r err(k26, "fixed")`, which still loses to the line.
+[^first]: Corrected on 29 December 2026. The first version of this report gave `r pct(skill(k_first))`, because it used MLB's 2019 Triple-A ground-out counts, which are [too low](#the-setup). They raised the model's strikeout forecasts for pitchers who debuted in 2020 and 2021, and those two classes happened to do well.
+
+[^line]: The first version of this report compared the model with a line on Triple-A K-BB%, and not with this fairer one.
+
+The model also failed on the 2026 debuts. Forecasts for `r nrow(k26)` pitchers were saved after the 2026 season had ended, but before any of their results were entered. The model's strikeout error was `r err(k26, "model")` points,[^k26] against `r err(k26, "recent")` for the average of the last five debut seasons and `r err(k26, "line")` for the line.
+
+[^k26]: These forecasts were saved before the fault in MLB's 2019 Triple-A ground-out counts was found, so they still include it. Without those counts the error would have been `r err(k26, "fixed")` points, which still loses to the line.
 
 Walk rate can be forecast to a small degree, once it is measured against the pitcher's own Triple-A league. In squared terms the model did `r pct(skill(b))` better than the average on the test years, and `r pct(b$loso)` better when each season is held out in turn. The gain is small, however, and in 2026 the walk forecasts did no better than the recent average (`r bb26("pred_bb")` points of error against `r bb26("base5_bb")`).
 
@@ -152,6 +152,8 @@ The model may use only what a club knows when it signs a pitcher. Its inputs are
 The model itself is cautious by design: it is a ridge regression, a straight-line model that pulls every prediction towards the average foreign pitcher unless the Triple-A record clearly says otherwise. With about a hundred training pitchers, that caution is what keeps it from chasing noise. Every pitcher counts in proportion to batters faced in Korea.
 
 The form of the Triple-A numbers was chosen on the training years only. Three versions were tried: as recorded, relative to the pitcher's own league that year, and both together. The adjustment could matter because the International and Pacific Coast leagues differ, and because Triple-A changed considerably after 2019. Each version was scored by holding out one training season at a time, and the smallest version within 1% of the best won.
+
+The raw ground-ball rate leaves out 2019, because MLB's records undercount Triple-A ground outs that season. They credit pitchers with `r sprintf("%.2f", go_2019)` ground outs per batter, against `r sprintf("%.2f", go_others)` in other seasons, and many pitchers who debuted in 2020 and 2021 would therefore wrongly look like extreme fly-ball pitchers. The league-adjusted rate keeps 2019, because the undercount lowers the pitcher's rate and the league's alike. Every result in this report is calculated this way, except the forecasts saved for 2026 and the table row marked "as first run".
 
 The test years are not an untouched test, however. No model choice used them, but the [first-look report](foreign-pitchers-first-look.html) had already examined correlations that included them, and the original plan was to test from 2021.
 
@@ -188,7 +190,7 @@ p1 <- ggplot(sk, aes(skill, outcome, fill = model)) +
   labs(
     subtitle = sprintf("How much smaller the squared errors are than guessing 'average foreign pitcher', %d–%d debuts",
                        params$test_first, params$test_last),
-    x = "Improvement over the average (0% = no better; negative = worse)", y = NULL, caption = caption
+    x = "Improvement over the average (0% = no better; negative = worse)", y = NULL, caption = caption_2019
   ) +
   theme_kbo() +
   theme(panel.grid.major.y = element_blank())
@@ -229,7 +231,7 @@ One result for FIP- looks better than it is. The one-line baseline (`r pct(skill
 
 ## Season by season, and the 2026 test {#the-2026-test}
 
-The corrected model loses to the simple line when it is tested one season at a time. The test above trains once, on `r params$train_first`–`r params$train_last`, but a club would update the model every winter. The version below therefore forecasts each debut season from all the debuts before it, and it chooses its inputs again each time.
+The model loses to the simple line when it is tested one season at a time, once MLB's faulty 2019 Triple-A ground-out counts are left out. The test above trains once, on `r params$train_first`–`r params$train_last`, but a club would update the model every winter. The version below therefore forecasts each debut season from all the debuts before it, and it chooses its inputs again each time.
 
 The 2026 column was scored under a rule fixed before any of that season's results were entered. The forecasts were saved after the season had ended, and the rule was written down with them: the model does well if its strikeout error beats both the recent-seasons average and the line.
 
@@ -247,7 +249,7 @@ tibble::tibble(Forecast = names(rows),
   gt::cols_align("right", columns = c(a, b)) |>
   gt::tab_header(title = "Strikeout-rate error, in percentage points",
                  subtitle = "Root-mean-square, weighted by KBO batters faced; lower is better") |>
-  gt::tab_source_note("The corrected model was fitted after the 2026 results were known, so its 2026 figure is not part of the test.")
+  gt::tab_source_note("'As first run' uses MLB's 2019 Triple-A ground-out counts, which are too low; '2019 data corrected' leaves them out. The corrected model was fitted after the 2026 results were known, so its 2026 figure is not part of the test.")
 ```
 
 One season explains most of the gap for `r params$test_first`–`r params$test_last`. The corrected model was slightly ahead of the line in the one-time test above, and here it falls behind. Most of the difference comes from 2022, when the corrected model switched to a larger set of inputs. Without that season its error is `r err(no22, "fixed")`, against `r err(no22, "line")` for the line.
@@ -285,7 +287,7 @@ p2 <- ggplot(kp, aes(ridge, actual)) +
   labs(
     subtitle = sprintf("KBO K%% minus league. Grey bars: 80%% prediction intervals, which caught %s of pitchers. Dashed line: perfect prediction.",
                        pct(k$coverage)),
-    x = sprintf("Predicted from %d–%d debuts", params$train_first, params$train_last), y = "What happened", caption = caption
+    x = sprintf("Predicted from %d–%d debuts", params$train_first, params$train_last), y = "What happened", caption = caption_2019
   ) +
   theme_kbo()
 p2
@@ -329,7 +331,9 @@ p3
 invisible(save_kbo_plot(caption_title(p3), "foreign-pitchers-model-drift.png"))
 ```
 
-Within one season, the two rates do equally well. Compared only with others who debuted in the same season, raw Triple-A K% correlates with KBO K% at `r sprintf("%.2f", within_k)` and adjusted K% at `r sprintf("%.2f", within_k_rel)`, against `r sprintf("%.2f", pooled_k)` for the raw rate across all seasons together. The shared rise is thus no evidence that the raw rate is what carries over.
+Within one season, the two rates do equally well. Compared only with others who debuted in the same season, raw Triple-A K% correlates with KBO K% at `r sprintf("%.2f", within_k)` and adjusted K% at `r sprintf("%.2f", within_k_rel)`, against `r sprintf("%.2f", pooled_k)` for the raw rate across all seasons together. The shared rise is thus no evidence that the raw rate is what carries over.[^raw]
+
+[^raw]: Corrected on 29 December 2026. The first version of this report said that a pitcher's raw Triple-A strikeout rate is what carries over. That finding came from a rise over time that Triple-A and KBO strikeout rates share.
 
 The rise did not continue in 2026. That year's debuts finished `r sprintf("%.1f", 100 * weighted.mean(k26$actual, k26$bf))` points above the KBO, while the saved forecasts had said `r sprintf("%.1f", 100 * weighted.mean(k26$model, k26$bf))`.
 
@@ -370,7 +374,7 @@ p4 <- ggplot(coefs, aes(effect, term, fill = effect > 0)) +
   scale_x_continuous(labels = function(x) sprintf("%+.1f pts", 100 * x)) +
   labs(
     subtitle = "Change in the predicted KBO rate for a one-standard-deviation higher value, everything else equal. Fit on all 2012–2025 debuts.",
-    x = "Effect on the predicted KBO rate", y = NULL, caption = caption
+    x = "Effect on the predicted KBO rate", y = NULL, caption = caption_2019
   ) +
   theme_kbo() +
   theme(strip.text = element_text(face = "bold", size = rel(1)), panel.grid.major.y = element_blank())

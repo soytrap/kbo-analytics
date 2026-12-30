@@ -1,6 +1,6 @@
 ---
 title: "Backtest: would the scouting board have found the right pitchers?"
-subtitle: "The board rebuilt for four past offseasons from what was known each November, then checked against what KBO clubs did. Corrected 29 December 2026"
+subtitle: "The board rebuilt for four past offseasons from what was known each November, then checked against what KBO clubs did"
 format:
   html:
     embed-resources: true
@@ -64,10 +64,9 @@ boot_diff <- function(a, b, reps = 5000) {
 pl_off <- placement(on_off); pl_off_raw <- placement(on_off, "pctile_raw"); pl_mid <- placement(on_mid)
 board_vs_raw <- boot_diff(on_off$pctile, on_off$pctile_raw)
 
-# The first run's figures, for the correction note, and strikeout errors in points.
+# The first run's figures, for the notes on what changed, and strikeout errors in points.
 first_scored <- dplyr::filter(first_run, scored, !is.na(bf), bf > 0)
 first_r     <- wcor(first_scored$pred_k, first_scored$kbo_k_rel, first_scored$bf)
-first_place <- mean(dplyr::filter(first_run, signed_when == "offseason", on_board)$pctile)
 k_err <- function(d, col) rmse_pts(d$kbo_k_rel, d[[col]], d$bf)
 e22 <- function(d) k_err(dplyr::filter(d, target_season == 2022), "pred_k")
 
@@ -122,25 +121,21 @@ cov_hit <- abs(s$kbo_kbb_rel - s$pred_kbb) <= s$kbb_half
 cov_band <- cut(s$bf, c(0, 350, 600, Inf), labels = c("Under 350 batters", "350–600", "Over 600"))
 ```
 
-::: {.callout-important title="Corrected 29 December 2026"}
-The first version of this report overstated the signal in the board's strikeout predictions. That version gave a correlation of `r num(first_r)` with what happened, level with a one-line forecast from Triple-A K%. The models had been trained on a fault in MLB's 2019 Triple-A ground-out counts, explained in the [model report](foreign-pitchers-model.html). With those counts left out, the correlation is `r num(oc$r[1])`.
-
-Nearly all of the change comes from the `r sum(!later)` debuts of 2022. The corrected data led the model to a larger set of inputs that year, and its error rose from `r sprintf("%.1f", e22(first_scored))` to `r sprintf("%.1f", e22(s))` points. Where the board placed clubs' signings barely moved (`r num(first_place)` before, `r num(pl_off$mean_pct)` now). Every number below uses the corrected data unless it says otherwise.
-:::
-
 ## In short
 
 The board agrees with KBO clubs, but it does not show that the model sees something they miss. The offseason signings that the board could have shown sat above the middle of their list, on average at the `r num(pl_off$mean_pct)` mark, where 0.50 is what random picks would give (luck alone would do this well about `r pct(pl_off$p_value)` of the time). However, sorting the same lists on raw Triple-A K-BB% places those signings at `r num(pl_off_raw$mean_pct)`, about the same. The board thus leans the way clubs do, towards pitchers with good Triple-A strikeout and walk numbers. Mid-season pickups, whom clubs chose months later, sat at `r num(pl_mid$mean_pct)`.
 
 The board covers a minority of signings. Of the `r nrow(offseason)` foreign pitchers clubs signed in the offseason for `r span`, the November board could have shown `r nrow(on_off)`. Some of the others were not free agents yet (clubs paid to release them later). The rest had too little recent Triple-A to score (most came from Japan or the majors), had already signed with an MLB club, or fell outside the profile of past signings.
 
-The board's predictions were not shown to beat simple ones. The model's strikeout error was `r num(k_err(s, "pred_k"))` points, against `r num(k_err(s, "line_k"))` for a line on Triple-A K% alone and `r num(k_err(s, "base5_k"))` for the average of the last five debut seasons. For K-BB%, the number the board ranks on, predictions and results showed no link (`r num(oc$r[3])`, 90% interval `r num(oc$lo[3])` to `r num(oc$hi[3])`). For walks the evidence is too thin to say either way.
+The board's predictions were not shown to beat simple ones.[^first] The model's strikeout error was `r num(k_err(s, "pred_k"))` points, against `r num(k_err(s, "line_k"))` for a line on Triple-A K% alone and `r num(k_err(s, "base5_k"))` for the average of the last five debut seasons. For K-BB%, the number the board ranks on, predictions and results showed no link (`r num(oc$r[3])`, 90% interval `r num(oc$lo[3])` to `r num(oc$hi[3])`). For walks the evidence is too thin to say either way.
+
+[^first]: Corrected on 29 December 2026. The first version of this report said that the strikeout predictions did as well as the line on Triple-A K%, and that they correlated with the results at `r num(first_r)`. The models had learned from MLB's 2019 Triple-A ground-out counts, which are [too low](foreign-pitchers-model.html#the-setup). With those counts left out, the correlation is `r num(oc$r[1])`.
 
 The 2027 board should therefore be used as a screening list that leans the way the market does. It has not earned trust as a way to beat clubs' choices, or as a better forecast than Triple-A K% itself. Pitch-tracking data (Milestone 5) is the obvious place to look for information that box scores do not show.
 
 ## How the backtest works
 
-The backtest rebuilds the board from what was known at the time. For each KBO season from `r min(seasons)` to `r max(seasons)`, the board is made as it would have looked on 17 November of the year before, the same calendar date as the first 2027 board. The pool is every pitcher whom MLB's transactions feed shows becoming a free agent, or being released, since 1 March of that same year, with the same filters as the live board. A pitcher already signed by an MLB club by 17 November is shown as signed and left out of the rankings.
+The backtest rebuilds the board from what was known at the time. For each KBO season from `r min(seasons)` to `r max(seasons)`, the board is made as it would have looked on 17 November of the year before, the same calendar date as the first 2027 board. The pool is every pitcher whom MLB's transactions feed shows becoming a free agent, or being released, since 1 March of that same year, with the same filters as the live board. A pitcher already signed by an MLB club by 17 November is shown as signed and left out of the rankings. The strikeout models do use one later finding, since they leave out MLB's 2019 Triple-A ground-out counts. Those counts are [too low](foreign-pitchers-model.html#the-setup), which was found only in December 2026.
 
 Nothing from the target season reaches the board. The models are trained only on foreign pitchers who debuted in the KBO before that season, and so are the profile of past signings, the "typical signing" benchmark and the list of former KBO pitchers. A test in the project rewrites every result of the target season and checks that no prediction or rank on its board changes.
 
@@ -330,14 +325,17 @@ p2 <- ggplot(scored, aes(pred_k, kbo_k_rel)) +
   scale_y_continuous(labels = label_pts) +
   labs(
     subtitle = "KBO K% vs league: predicted each November from earlier seasons only, against what happened. Dashed: perfect prediction.",
-    x = "Predicted", y = "Actual", caption = caption
+    x = "Predicted", y = "Actual",
+    caption = paste0(caption, "\nThe models leave out MLB's 2019 Triple-A ground-out counts, which are too low. The first version of this chart included them.")
   ) +
   theme_kbo()
 p2
 invisible(save_kbo_plot(caption_title(p2), "scouting-backtest-strikeouts.png"))
 ```
 
-The strikeout predictions showed no clear gain over the simple forecasts. The overall link is weak mostly because of the 2022 debuts, and over 2023–2025 it is `r num(r_later)`. Inside each season the model put pitchers in a partly right order (`r num(oc$r_within[1])`), but Triple-A K% alone did that just as well.
+The strikeout predictions showed no clear gain over the simple forecasts. The overall link is weak mostly because of the 2022 debuts,[^y2022] and over 2023–2025 it is `r num(r_later)`. Inside each season the model put pitchers in a partly right order (`r num(oc$r_within[1])`), but Triple-A K% alone did that just as well.
+
+[^y2022]: Leaving out MLB's 2019 Triple-A ground-out counts changed the forecasts for the `r sum(!later)` debuts of 2022 most. It led the model to a larger set of inputs that year, and its error rose from `r sprintf("%.1f", e22(first_scored))` to `r sprintf("%.1f", e22(s))` points.
 
 The backtest cannot tell whether the walk and K-BB% predictions help. Against the average of recent seasons, the intervals run from clearly negative to clearly positive, so with `r nrow(scored)` pitchers neither answer can be ruled out.
 
