@@ -291,13 +291,14 @@ Drew VerHagen signed with NC on Opening Day (March 28), which counts as
 
 ## fielding/
 
-For the KBO catchers (`docs/kbo-fielding-runs.md`, `scripts/11_kbo_catchers.R`). Copied by hand from the KBO's
+For the KBO catchers (`docs/kbo-fielding-runs.md`, `scripts/11_kbo_catchers.R` for one season, `scripts/12_kbo_catchers_seasons.R` for 2024-2026). Copied by hand from the KBO's
 pages, like everything else here.
 
 | File | What goes in it | Where it comes from |
 |---|---|---|
 | `players_<season>.csv` | One line per player, team and position: `season, team_code, player, pos, g, gs, ip, e, pko, po, a, dp, fpct, pb, sb, cs, cs_pct` | [Player fielding](https://www.koreabaseball.com/Record/Player/Defense/Basic.aspx) |
-| `teams_<season>.csv` | One line per team. `ip, h, hr, bb, hbp, so` from team pitching; `pb, sb, cs` from team fielding | [Team pitching](https://www.koreabaseball.com/Record/Team/Pitcher/Basic1.aspx), [team fielding](https://www.koreabaseball.com/Record/Team/Defense/Basic.aspx) |
+| `teams_<season>.csv` | One line per team. 2024 and 2025: `po, pb, sb, cs, cs_pct` from team fielding. 2026: `pb, sb, cs` from there and `ip, h, hr, bb, hbp, so` from team pitching | [Team pitching](https://www.koreabaseball.com/Record/Team/Pitcher/Basic1.aspx), [team fielding](https://www.koreabaseball.com/Record/Team/Defense/Basic.aspx) |
+| `movers.csv` | Catchers whose name shows up with another team in another season: `player, same, source`. `same` is `TRUE` for one catcher, `FALSE` for two who both stayed with their own team (if one of them moved, give them different names in the files) | News reports, named in `source` |
 
 The catchers must add up to the teams' totals, so every catcher is needed, not only the regulars. If one name is
 on two teams, add a `traded` column: `TRUE` on both lines if it's one player, `FALSE` if it's two. The teams' `cs` is higher

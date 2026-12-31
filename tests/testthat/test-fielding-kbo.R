@@ -160,3 +160,208 @@ test_that("the scales and misses are the ones the MLB test gives", {
   expect_equal(c(catcher_rules$block_scale[1], catcher_rules$block_miss[1]), c(block$scale, sqrt(mean(block$left^2))), tolerance = 1e-4)
   expect_equal(throw_miss(1), sqrt(sum(c(reg$left, part$left)^2) / sum(c(reg$tries, part$tries))), tolerance = 1e-3)
 })
+
+# --- Several seasons ---
+
+three <- function() dplyr::bind_rows(lapply(2097:2099, function(y) dplyr::mutate(catchers(), season = y)))
+
+test_that("the teams' putouts can stand in for their innings", {
+  d <- catchers(); t <- totals(d)
+  by_po <- dplyr::mutate(t, po = parse_ip_outs(ip), ip = NULL)
+  expect_silent(check_kbo_catchers(d, by_po))
+  expect_error_unwrapped(check_kbo_catchers(d[-4, ], by_po), "don't add up.*HH")
+  # Seasons copied from different pages sit together in one table.
+  mixed <- dplyr::bind_rows(t, dplyr::mutate(by_po, season = 2098L))
+  expect_silent(check_kbo_catchers(dplyr::bind_rows(d, dplyr::mutate(d, season = 2098L)), mixed))
+  expect_error_unwrapped(check_kbo_catchers(d, dplyr::mutate(t, po = 1)), "putouts don't match")
+  expect_error_unwrapped(check_kbo_catchers(d, dplyr::mutate(t, ip = NULL)), "aren't filled in")
+})
+
+test_that("a team's caught stealing has to fit the percentage beside it", {
+  t <- dplyr::mutate(totals(catchers()), po = parse_ip_outs(ip), ip = NULL)
+  expect_error_unwrapped(check_team_rows(t), "isn't filled in.*2099 LG")
+  t$cs_pct <- round(100 * t$cs / (t$sb + t$cs), 1)
+  expect_silent(check_team_rows(t))
+  expect_error_unwrapped(check_team_rows(dplyr::mutate(t, cs = cs + c(1, rep(0, 9)))), "doesn't match.*2099 LG")
+  # Not asked of a season whose innings came from the pitching page.
+  expect_silent(check_team_rows(totals(catchers())))
+})
+
+test_that("mistakes in two seasons can't cancel, and the message says which season", {
+  d <- three(); t <- dplyr::bind_rows(lapply(2097:2099, function(y) totals(d[d$season == y, ])))
+  expect_silent(check_kbo_catchers(d, t))
+  bad <- d; bad$pb[1] <- bad$pb[1] + 1; bad$pb[21] <- bad$pb[21] - 1
+  expect_error_unwrapped(check_kbo_catchers(bad, t), "passed balls.*2097 LG.*2098 LG")
+  # Each season's uncredited runners stay in that season.
+  t$cs[t$season == 2098] <- t$cs[t$season == 2098] + 6
+  s <- share_pitcher_cs(d, t)
+  expect_equal(unique(s$cs[s$season != 2098]), c(20, 10)); expect_equal(unique(s$cs[s$season == 2098]), c(24, 12))
+})
+
+test_that("a total is the sum of the seasons, each against its own average", {
+  d <- three(); i <- d$player == "c1"
+  d$cs[i] <- c(30, 35, 40); d$sb[i] <- c(50, 45, 40)
+  t <- kbo_catcher_totals(d); best <- t[1, ]; s <- kbo_catcher_runs(d)
+  expect_equal(best$player, "c1")
+  expect_equal(best$throw_runs, sum(s$throw_runs[s$player == "c1"]))
+  # Three seasons of 80 tries: six ordered pairs share season_link of a season's miss.
+  expect_equal(best$throw_hi - best$throw_runs, stats::qnorm(0.9) * 0.1791 * sqrt(240 + 0.36 * 6 * 80))
+  expect_equal(best$verdict, "above average")
+  expect_equal(nrow(t), 20)
+  # The two seasons before stand beside it, with a range of their own.
+  expect_equal(best$before_runs, sum(s$throw_runs[s$player == "c1" & s$season < 2099]))
+  expect_equal(best$before_hi - best$before_runs, stats::qnorm(0.9) * 0.1791 * sqrt(160 + 0.36 * 2 * 80))
+  # One season gives the one-season range.
+  expect_equal(total_miss(80), throw_miss(80))
+  # A season in which everyone catches more changes nobody's total.
+  up <- three(); k <- up$season == 2098; up$cs[k] <- up$cs[k] * 2; up$sb[k] <- up$sb[k] - up$cs[k] / 2
+  expect_equal(kbo_catcher_totals(up)$throw_runs, rep(0, 20))
+  low <- three(); i <- low$player == "c1"; low$cs[i] <- 0; low$sb[i] <- 80
+  expect_equal(dplyr::last(kbo_catcher_totals(low)$verdict), "below average")
+})
+
+test_that("short seasons count in a total, but not toward its two seasons", {
+  d <- three()
+  d <- dplyr::filter(d, !(player == "c2" & season < 2099)); d$ip[d$player == "c2"] <- "1000"; d$inn_outs[d$player == "c2"] <- 3000
+  expect_false("c2" %in% kbo_catcher_totals(d)$player)
+  cameo <- function(ip) dplyr::bind_rows(d, dplyr::mutate(d[d$player == "c2", ], season = 2098L, ip = as.character(!!ip), inn_outs = 3 * !!ip, sb = 5, cs = 0))
+  expect_false("c2" %in% kbo_catcher_totals(cameo(99))$player)
+  t <- kbo_catcher_totals(cameo(100))
+  expect_equal(t$seasons[t$player == "c2"], 2); expect_equal(t$sb[t$player == "c2"], 35)
+  # A third season of 50 innings adds its runs and its runners.
+  short <- three(); k <- short$player == "c1" & short$season == 2097
+  short$ip[k] <- "50"; short$inn_outs[k] <- 150; short$sb[k] <- 9; short$cs[k] <- 0
+  all <- catcher_seasons(short); t <- kbo_catcher_totals(short); t <- t[t$player == "c1", ]
+  expect_equal(t$seasons, 2); expect_equal(t$sb + t$cs, 169); expect_equal(t$throw_runs, sum(all$throw_runs[all$player == "c1"]))
+  expect_lt(all$throw_runs[all$player == "c1" & all$season == 2097], 0)
+  # 999 2/3 innings aren't enough.
+  d <- three(); d$inn_outs[d$player == "c2"] <- c(1000, 1000, 999)
+  expect_false("c2" %in% kbo_catcher_totals(d)$player)
+})
+
+test_that("a total that is mostly the season already known gets no verdict", {
+  d <- three(); i <- d$player == "c1"
+  d$cs[i & d$season == 2099] <- 60; d$sb[i & d$season == 2099] <- 20
+  d <- d[!(i & d$season == 2097), ]; k <- d$player == "c1" & d$season == 2098
+  d$inn_outs[k] <- 1499
+  expect_equal(kbo_catcher_totals(d)$verdict[1], "mostly 2099"); expect_equal(verdicts_before(d, 2099)$compared, "too little to compare")
+  d$inn_outs[k] <- 1500
+  expect_equal(kbo_catcher_totals(d)$verdict[1], "above average"); expect_false(verdicts_before(d, 2099)$compared == "too little to compare")
+})
+
+test_that("a name with another team in another season has to be settled by hand", {
+  d <- three(); d$team_code[d$player == "c1" & d$season == 2099] <- "HH"
+  expect_error_unwrapped(kbo_catcher_totals(d), "c1.*changed teams")
+  yes <- tibble::tibble(player = "c1", same = TRUE); no <- tibble::tibble(player = "c1", same = FALSE)
+  t <- kbo_catcher_totals(d, yes)
+  expect_equal(sum(t$player == "c1"), 1); expect_equal(t$team[t$player == "c1"], "HH"); expect_equal(t$seasons[t$player == "c1"], 3)
+  # Two catchers: only the one with two seasons is left.
+  t <- kbo_catcher_totals(d, no)
+  expect_equal(t$team[t$player == "c1"], "LG"); expect_equal(t$seasons[t$player == "c1"], 2)
+  expect_error_unwrapped(kbo_catcher_totals(d, tibble::tibble(player = "c1", same = NA)), "c1.*changed teams")
+  expect_error_unwrapped(kbo_catcher_totals(d, dplyr::bind_rows(yes, no)), "twice")
+  expect_error_unwrapped(kbo_catcher_totals(d, tibble::tibble(player = "c1", same = "yes")), "must be TRUE or FALSE")
+  # Two of one name, and one of them on a third team.
+  third <- d; third$team_code[third$player == "c1" & third$season == 2098] <- "KT"
+  expect_error_unwrapped(kbo_catcher_totals(third, no), "one of them changed teams")
+  split <- d; split$traded <- NA; k <- which(split$player == "c1" & split$season == 2098)
+  split <- dplyr::bind_rows(split, dplyr::mutate(split[k, ], team_code = "HH")); split$traded[split$player == "c1" & split$season == 2098] <- TRUE
+  expect_error_unwrapped(kbo_catcher_totals(split, no), "one of them changed teams")
+  # The list of movers can hold the name in the other way of storing Hangul.
+  hangul <- d; hangul$player[hangul$player == "c1"] <- "가나다"
+  expect_true("가나다" %in% kbo_catcher_totals(hangul, tibble::tibble(player = stringi::stri_trans_nfd("가나다"), same = TRUE))$player)
+  # Two lines for one name in one season can't be added up as one catcher.
+  extra <- dplyr::mutate(d[1, ], team_code = "HH", traded = FALSE); d$traded <- d$player != "c1" | d$season != 2097
+  d$traded[d$player == "c1" & d$season == 2097] <- FALSE
+  expect_error_unwrapped(kbo_catcher_totals(dplyr::bind_rows(d, extra), yes), "two lines in one season")
+})
+
+test_that("a name typed differently in one season is listed, and Hangul is stored one way", {
+  d <- three()
+  expect_equal(nrow(names_missing(d)), 0)
+  d$player[d$player == "c1" & d$season == 2098] <- "c1x"
+  m <- names_missing(d)
+  expect_equal(m$player, c("c1", "c1x")); expect_equal(m$missing, c("2098", "2097, 2099"))
+  # 100 innings in one season, over two teams if need be.
+  only <- function(outs) dplyr::bind_rows(three(), dplyr::mutate(d[1:2, ], player = "guest", team_code = c("LG", "HH"), inn_outs = outs))
+  expect_equal(nrow(names_missing(only(c(150, 149)))), 0); expect_equal(names_missing(only(c(150, 150)))$innings, 100)
+  path <- withr::local_tempfile(fileext = ".csv")
+  row <- parse_kbo_fielding(paste(made_up[[1]], collapse = " "), 2099)
+  readr::write_csv(dplyr::mutate(row, player = stringi::stri_trans_nfd(player)), path)
+  expect_identical(read_kbo_fielding(path)$player, stringi::stri_trans_nfc("가나다"))
+})
+
+test_that("season pairs and earlier seasons line up with the right year", {
+  d <- three(); i <- d$player == "c1"
+  d$cs[i] <- c(10, 20, 45); d$sb[i] <- c(70, 60, 35)
+  p <- repeat_pairs(d); s <- kbo_catcher_runs(d)
+  expect_equal(nrow(p), 20)     # ten regulars, two steps
+  mine <- dplyr::arrange(p[p$player == "c1", ], season); per_try <- s$throw_runs[s$player == "c1"][order(s$season[s$player == "c1"])] / 80
+  expect_equal(mine$per_try, per_try[1:2]); expect_equal(mine$next_per_try, per_try[2:3])
+  v <- verdicts_before(d, 2099)
+  expect_equal(v$player, "c1"); expect_equal(v$before_runs, sum(per_try[1:2]) * 80); expect_equal(v$compared, "other side")
+  # A catcher who wasn't there before is shown, not dropped.
+  v <- verdicts_before(d[!(i & d$season < 2099), ], 2099)
+  expect_equal(v$compared, "too little to compare"); expect_true(is.na(v$before_runs))
+  # Part-time catchers' clear verdicts are kept apart, and a second count looks at the same names.
+  k <- d$player == "c2" & d$season == 2099; d$cs[k] <- 30; d$sb[k] <- 10
+  expect_equal(verdicts_before(d, 2099)$role, c("regular", "part-time"))
+  flat <- three()
+  expect_equal(verdicts_before(flat, 2099, clear = clear_verdicts(d, 2099))$player, c("c1", "c2"))
+})
+
+test_that("two entries of one table have to be the same", {
+  d <- catchers()
+  expect_silent(check_second_entry(d, d[20:1, ]))
+  swap <- d; swap$ip[1:2] <- swap$ip[2:1]
+  expect_error_unwrapped(check_second_entry(d, swap, "players"), "players: the two entries differ.*c1.*c2")
+  expect_error_unwrapped(check_second_entry(d, d[-1, ]), "differ.*c1")
+})
+
+test_that("the script for several seasons runs to the end on made-up files", {
+  root <- withr::local_tempdir(); file.create(file.path(root, ".here"))
+  for (f in c("data-raw/fielding", "data-raw/league_season", "data/second_entry", "scripts")) dir.create(file.path(root, f), recursive = TRUE)
+  file.copy(here::here("R"), root, recursive = TRUE); file.copy(here::here("scripts", "12_kbo_catchers_seasons.R"), file.path(root, "scripts"))
+  d <- dplyr::mutate(three(), season = season - 73L, g = 100, gs = 80, e = 0, po = 100, a = 0, fpct = 1)
+  i <- d$player == "c1"; d$cs[i] <- 40; d$sb[i] <- 40
+  d$cs_pct <- round(d$cs / (d$sb + d$cs), 3)
+  t <- dplyr::mutate(totals(d), cs_pct = round(100 * cs / (sb + cs), 1))
+  for (y in 2024:2026) {
+    p <- dplyr::filter(d, season == y) |> dplyr::select(-inn_outs); tt <- dplyr::filter(t, season == y)
+    if (y < 2026) tt <- dplyr::mutate(tt, po = parse_ip_outs(ip), ip = NULL)
+    for (dir in c("data-raw/fielding", if (y < 2026) "data/second_entry")) {
+      readr::write_csv(p, file.path(root, dir, paste0("players_", y, ".csv")), na = ""); readr::write_csv(tt, file.path(root, dir, paste0("teams_", y, ".csv")), na = "")
+    }
+  }
+  readr::write_csv(tibble::tibble(player = "nobody", same = TRUE, source = "-"), file.path(root, "data-raw/fielding/movers.csv"))
+  readr::write_csv(tibble::tibble(season = 2024:2026, ip = "12000"), file.path(root, "data-raw/league_season/kbo_league_pitching.csv"))
+  run <- function(...) withr::with_dir(root, withr::with_envvar(c(R_LIBS = paste(.libPaths(), collapse = ":"), R_PROFILE_USER = ""), suppressWarnings(
+    system2(file.path(R.home("bin"), "Rscript"), c("scripts/12_kbo_catchers_seasons.R", ...), stdout = TRUE, stderr = TRUE))))
+  first <- run()
+  expect_null(attr(first, "status")); expect_match(first, "add up for all three seasons", all = FALSE); expect_false(any(grepl("average", first)))
+  out <- file.path(root, "data", "kbo_catchers_seasons.rds"); expect_false(file.exists(out))
+  second <- run("checked")
+  expect_null(attr(second, "status")); expect_match(second, "20 pairs of seasons", all = FALSE)
+  r <- readRDS(out)
+  expect_equal(r$totals$player[1], "c1"); expect_equal(r$totals$verdict_2[1], "above average")
+  expect_equal(r$before$compared, "same side"); expect_equal(nrow(r$runs), 60)
+  # Without a second entry nothing runs.
+  file.remove(file.path(root, "data/second_entry/players_2025.csv"))
+  expect_match(run("checked"), "typed a second time", all = FALSE)
+})
+
+test_that("the link between seasons is the one the MLB totals give", {
+  path <- here::here("data", "fielding_test.rds")
+  skip_if_not(file.exists(path)); skip_if_not_installed("Lahman")
+  tries <- dplyr::filter(lahman_fielders(2018:2025), pos == "C") |> dplyr::summarise(tries = sum(sb + cs), .by = c("season", "player"))
+  m <- dplyr::filter(readRDS(path)$matched, pos == "C") |> dplyr::left_join(tries, by = c("season", "player")) |>
+    dplyr::mutate(real = above_position(frv_throw, inn_outs, pos, season), est = est_throw_runs * catcher_rules$throw_scale[ifelse(inn_outs >= 1500, 1, 2)]) |>
+    dplyr::filter(!is.na(real))
+  totals <- dplyr::bind_rows(lapply(list(2022:2024, 2023:2025), function(y) {
+    dplyr::filter(m, season %in% y) |>
+      dplyr::summarise(seasons = sum(inn_outs >= 300), outs = sum(inn_outs), miss = sum(real) - sum(est), n = sum(tries),
+                       shared = sum(sqrt(tries))^2 - sum(tries), half = z80 * total_miss(tries), .by = "player")
+  })) |> dplyr::filter(outs >= total_rules$min_outs, seasons >= total_rules$min_seasons)
+  expect_equal(season_link, (sum(totals$miss^2) / throw_miss(1)^2 - sum(totals$n)) / sum(totals$shared), tolerance = 0.02)
+  expect_gt(mean(abs(totals$miss) <= totals$half), 0.75)
+})

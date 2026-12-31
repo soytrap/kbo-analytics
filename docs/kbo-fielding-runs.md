@@ -282,6 +282,79 @@ never happened are in neither number. For 손성빈 they might be worth another 
 reported top three. Votes by managers, coaches and general managers are 75% of the points, so this isn't a clean check on
 throwing. No outside check was found for 한준수.
 
+## Rules for past seasons: set before looking (December 31, 2026)
+
+These were written before any catcher's 2024 or 2025 numbers were entered. The 2026 results were already published.
+
+**The question.** One season left seven of the twelve regulars undecided. Do three seasons say more, and do the clear verdicts of
+2026 repeat?
+
+- **Seasons:** 2024, 2025 and 2026, all three or none. 2024 is the first season with the automated strike zone, larger bases and the
+  limit on shifts ([The Korea Times](https://www.koreatimes.co.kr/sports/20240322/return-of-ace-introduction-of-new-rules-to-define-2024-kbo-season)).
+  The rules weren't the same throughout: the pitch clock was a trial without penalties in 2024, official in 2025
+  ([Korea JoongAng Daily](https://www.koreajoongangdaily.com/sports/pitch-clock-and-abs-system-among-key-changes-for-kbo-in-2025/12384674))
+  and two seconds shorter in 2026 ([OSEN](https://osen.co.kr/article/G1112767654)). MLB's limit on pickoffs was never adopted (reports from
+  [2024](https://osen.co.kr/article/G1112262507), [2025](https://www.koreajoongangdaily.com/sports/pitch-clock-and-abs-system-among-key-changes-for-kbo-in-2025/12384674) and
+  [2026](https://www.sportsworldi.com/newsView/20260525504038)). The changes are one reason each season is measured against its own league rate.
+- **Each season alone** follows the rules for 2026 above, unchanged. The exact factors are 0.6716 for regulars and 0.6435 for everyone
+  else.
+- **Total:** the throwing runs of the three seasons added up. A season under 100 innings counts too, with the part-time factor. The
+  total is shown for catchers with 1,000 or more innings in the three seasons together and at least two seasons of 100 or more.
+  They're listed in order, but not ranked.
+- **Range of a total,** 80%, either way: 0.2295 x the square root of (all attempts + 0.36 x the sum over every ordered pair of
+  different seasons of the square root of the product of their attempts). 0.2295 is the single-season figure (0.1791 x 1.2816). The rest makes
+  it wider, because part of a catcher's miss comes back every year, the same pitchers for one. For three seasons of 80 attempts that's
+  4.7 runs, where the single-season rule would give 3.6.
+- **Verdict of a total:** "above average over 2024-2026" when the whole range is above zero, "below average" when it's all below,
+  otherwise "can't tell". **A catcher with under 500 innings in 2024 and 2025 together gets no verdict,** only "mostly 2026",
+  because the total would be the published result again.
+- **What's new and what isn't.** Every total stands beside the runs of 2024 and 2025 alone, with their own range. For the catchers
+  with a clear verdict in 2026, a clear total is partly the same verdict again. The 2024-2025 column is the new evidence, and
+  the text has to say so.
+- **The clear verdicts of 2026.** Among the regulars: 허인서, 김형준 and 김건희 above, 한준수 and 박동원 below. Among the part-time
+  catchers, kept apart: 최재훈 above, 장성우 and 박세혁 below. The names are fixed by the main count. Each is set beside its total of 2024 and
+  2025: "same side" of zero, "other side", or "too little to compare" under 500 innings. The runs and range are shown too, because
+  +0.1 and +4.0 are both the same side.
+- **Does it repeat?** One correlation: runs per attempt in one season against the next, for catchers with 500 or more innings in
+  both, with a 90% interval by Fisher's formula. A catcher in two pairs makes that interval slightly too narrow. It's reported whatever it is.
+- **Second count:** the seasons, totals, comparison and correlation are all calculated again with each team's uncredited caught
+  runners shared by innings. If a verdict differs, that is said beside the result.
+- **Who is who:** the page has no player numbers. A name that shows up with another team is looked up and written down in
+  `data-raw/fielding/movers.csv` with the source. A name with 100 or more innings in one season and no line in another is listed and read
+  before any result is shown, because a misspelt name would quietly lose a season.
+- **Checks before calculating:** 2024 and 2025 are entered twice from the screenshots and compared (the script won't run otherwise), because two catchers' numbers
+  swapped within a team would pass every sum. Then the same checks as for 2026. The teams' putouts stand in for their innings, because
+  every out is one putout (in 2026 the two agree for all ten teams), and must add up to the league's innings, entered earlier from the
+  pitching page. A team's caught stealing must fit the percentage beside it.
+- **After looking:** if a rule has to change, the change and its reason are written here.
+
+**What MLB says to expect.** Calculated on December 31, before any of the KBO's numbers:
+
+| MLB | Seasons | |
+|---|---|---|
+| Three-season totals with a verdict (from 61 catchers) | 2022-2024 and 2023-2025 | 104 |
+| Clear verdicts | the same | 23 (22%), 22 of them on the right side |
+| Regulars' clear verdicts with 500 or more innings in the two seasons before | 2020-2025 | 41 |
+| Of those, on the same side in the two seasons before | the same | 28 (68%) |
+| Runs per attempt, one season against the next | 2018-2025, 132 pairs | r = 0.25 (0.11 to 0.38) |
+| The same, test seasons only | 2022-2025, 82 pairs | r = 0.18 (0.00 to 0.35) |
+
+- **The 0.36 is uncertain.** It was set on the 112 totals of 2022-2024 and 2023-2025, before the "mostly" rule took out eight, so ranges that hold
+  80% of the time there are no surprise. With the single-season width they held 71%. On 2018-2020 and 2019-2021 the new width held 89% and
+  the single-season width 75%, so the right one probably lies between. The wider one was kept, because these are verdicts about named players.
+- **A third season doesn't settle most catchers.** Clear verdicts are no more common over three MLB seasons (22%) than over one
+  (31%), because the range grows and good seasons are followed by ordinary ones. "Can't tell" will stay the usual answer.
+- **The KBO can't show by itself whether results repeat.** There will be about 12 to 20 pairs of seasons. If the true correlation is
+  MLB's 0.25, the 90% interval from 16 pairs runs from -0.20 to 0.61.
+- **Some 2026 regulars have no past to add.** 허인서 played no first-team game
+  [in 2024](https://osen.co.kr/article/G1112559060) and [20 in 2025](https://www.xportsnews.com/article/2123455), so at most four of the five regulars' verdicts can be compared. By chance
+  alone, three or more of four would land on the same side 31% of the time. 윤준호 was in military service from [June 2024 to December 2025](https://osen.co.kr/article/G1112711665).
+- **Catchers who reach 1,000 innings are a slightly better group than all catchers,** so somewhat more totals above zero than below are expected.
+
+**What an independent review changed the same day, before any number was entered:** the range formula had been written without
+its 1.2816; "mostly 2026", the 2024-2025 column and the part-time catchers' verdicts were added; the code now lists missing names, runs the second
+count on everything, and checks each team's caught stealing. The numbers above were recalculated from the text alone and agreed.
+
 ## Steps
 
 1. **Test on MLB first (done).** The KBO has nothing public to check the answer against, but MLB has both the box scores and the
